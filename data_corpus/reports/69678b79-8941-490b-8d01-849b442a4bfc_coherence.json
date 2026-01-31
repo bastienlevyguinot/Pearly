@@ -1,0 +1,55 @@
+{
+  "report_id": "c01a1b11-693b-41f2-9acc-5b02aecb77d2",
+  "generated_at": "2026-01-31T12:17:02.048909",
+  "documents_checked": [
+    "69678b79-8941-490b-8d01-849b442a4bfc"
+  ],
+  "trees_checked": [
+    "data_corpus/decision_trees/69678b79-8941-490b-8d01-849b442a4bfc_.json"
+  ],
+  "kg_version": "data_corpus/knowledge_graphs/69678b79-8941-490b-8d01-849b442a4bfc_kg.json",
+  "issues": [
+    {
+      "issue_id": "b047cc3f-69f8-4de0-9225-bf21c769b361",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "description": "Couverture insuffisante: 0.0% (seuil: 80.0%)",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [
+        "guarantee_1e45c8f2-83f9-49e5-9b10-94b85446f8f3",
+        "guarantee_6e1f2737-96eb-4eb9-9ffe-bde34aff3a02",
+        "guarantee_3cb28707-fb94-41ea-ae65-5d177138ecef",
+        "guarantee_2a6195c2-9dda-4bab-a4c1-1b30376b1b4d",
+        "guarantee_72a424b7-7b6f-4a68-af93-5d0ecef6edfd",
+        "guarantee_b7648cca-e892-4bfd-a454-6956d712e546",
+        "guarantee_a0a0a268-540a-44c8-8a7e-4998c93c8829",
+        "guarantee_bee8b8af-e6b1-4b5d-96aa-a16951e46c50",
+        "guarantee_14105909-9241-4f42-9589-e5c40a329065"
+      ],
+      "affected_documents": [],
+      "suggested_resolution": "Enrichir l'arbre de décision avec les garanties manquantes",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    },
+    {
+      "issue_id": "1b9c7257-a837-4537-bd5c-44997fa09772",
+      "issue_type": "duplicate",
+      "severity": "info",
+      "description": "Doublons potentiels détectés: delai, delai",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Fusionner les entités dupliquées",
+      "auto_resolvable": true,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    }
+  ],
+  "total_checks": 4,
+  "passed_checks": 2,
+  "failed_checks": 2,
+  "is_coherent": true
+}

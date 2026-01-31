@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-01-31T12:21:33.812396",
+  "corpus_path": "Corpus_Offres-Produits_AGRICA",
+  "total_documents": 21,
+  "results": {
+    "success": 14,
+    "partial": 0,
+    "failed": 7
+  },
+  "extractions": {
+    "total_guarantees": 93,
+    "total_exclusions": 16,
+    "total_missing": 128
+  },
+  "documents": [
+    {
+      "doc_id": "fa009c34-29eb-4053-8bae-245b43e0ad61",
+      "filename": "202201_CG_CCN 52_PREV SANTE_Ref314.txt",
+      "product_name": "Régime de protection sociale complémentaire des ingénieurs et cadres des entreprises et exploitations de la production agricole",
+      "product_code": "CCN 1952 (Avenant 51)",
+      "guarantees": 9,
+      "exclusions": 1,
+      "missing": 9,
+      "confidence": 0.4
+    },
+    {
+      "doc_id": "69678b79-8941-490b-8d01-849b442a4bfc",
+      "filename": "202201_TG_CCN52 Av51_Ref131.txt",
+      "product_name": "",
+      "product_code": "",
+      "guarantees": 0,
+      "exclusions": 0,
+      "missing": 12,
+      "confidence": 0.65
+    },
+    {
+      "doc_id": "c92ccc93-3215-45b5-981b-ce60551ff879",
+      "filename": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt",
+      "product_name": "Complémentaire Santé",
+      "product_code": "2558",
+      "guarantees": 1,
+      "exclusions": 0,
+      "missing": 8,
+      "confidence": 0.2
+    },
+    {
+      "doc_id": "510e82fa-8ab3-429d-b84b-32651b03c76b",
+      "filename": "202410_CCN 52_CG valant NI_118.txt",
+      "product_name": "Contrat individuel complémentaire santé Evin",
+      "product_code": "Avenant 52",
+      "guarantees": 2,
+      "exclusions": 4,
+      "missing": 6,
+      "confidence": 0.4
+    },
+    {
+      "doc_id": "85ab71fc-4992-430d-ad87-e6123f6c8a2e",
+      "filename": "202410_CCN 52_TG BAR_EVIN_177.txt",
+      "product_name": "Convention Collective Nationale de 1952 – Loi Évin",
+      "product_code": "177 – 10-2024",
+      "guarantees": 22,
+      "exclusions": 5,
+      "missing": 15,
+      "confidence": 0.5
+    },
+    {
+      "doc_id": "7161bc81-47d4-4430-a053-e9c7864f69da",
+      "filename": "202410_Ex Rembts_CCN 52_SANTE_2813.txt",
+      "product_name": "Contrat d’assurance santé responsable",
+      "product_code": "2813",
+      "guarantees": 22,
+      "exclusions": 0,
+      "missing": 9,
+      "confidence": 0.3
+    },
+    {
+      "doc_id": "9c498738-c3c7-4cf1-b067-85c0108df045",
+      "filename": "82468_ccpma_santé_oda_cg.txt",
+      "product_name": "Régime frais de santé",
+      "product_code": "2016/01-CC-0325-SA-CT",
+      "guarantees": 2,
+      "exclusions": 1,
+      "missing": 8,
+      "confidence": 0.3
+    },
+    {
+      "doc_id": "0c9ecf09-6857-423e-bc4a-de4f9998eb69",
+      "filename": "82469 Bareme de cotisation ODA RA 2021.txt",
+      "product_name": "N/A",
+      "product_code": "N/A",
+      "guarantees": 0,
+      "exclusions": 0,
+      "missing": 8,
+      "confidence": 0.0
+    },
+    {
+      "doc_id": "0a418639-c73a-447c-9fe6-197b502f08a6",
+      "filename": "82470 - ODA_Tableau de garanties_AM 2020.txt",
+      "product_name": "Frais de santé",
+      "product_code": "82470 -01/2020",
+      "guarantees": 18,
+      "exclusions": 4,
+      "missing": 12,
+      "confidence": 0.6
+    },
+    {
+      "doc_id": "4da5cf26-00eb-4259-9084-d5f5a31fa23e",
+      "filename": "82471 - ODA_Tableau de garanties_HAM 2020.txt",
+      "product_name": "",
+      "product_code": "",
+      "guarantees": 0,
+      "exclusions": 0,
+      "missing": 8,
+      "confidence": 0.6
+    },
+    {
+      "doc_id": "a67230c6-6184-4a02-9c2d-7dadc279de11",
+      "filename": "ccpma_santé_oda_ni 2018.txt",
+      "product_name": "Régime frais de santé",
+      "product_code": "2018/01-CC-0325-SA-CT",
+      "guarantees": 2,
+      "exclusions": 1,
+      "missing": 8,
+      "confidence": 0.3
+    },
+    {
+      "doc_id": "c02a4eab-38f6-41dc-931e-a13a26dc535d",
+      "filename": "202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt",
+      "product_name": "CCPMA PRÉVOYANCE Régime d’adhésion Chambre d’agriculture",
+      "product_code": "83928",
+      "guarantees": 5,
+      "exclusions": 0,
+      "missing": 8,
+      "confidence": 0.6
+    },
+    {
+      "doc_id": "df4de6e8-d881-4ead-9cc6-d4e7baf7294d",
+      "filename": "202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.txt",
+      "product_name": "CCPMA PRÉVOYANCE Régime d’adhésion Chambre d’agriculture",
+      "product_code": "113– 01-2024",
+      "guarantees": 4,
+      "exclusions": 0,
+      "missing": 9,
+      "confidence": 0.4
+    },
+    {
+      "doc_id": "f79a4ea2-a0db-420c-a039-a6a4fc326207",
+      "filename": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt",
+      "product_name": "CCPMA PRÉVOYANCE Régime d’adhésion",
+      "product_code": "1070– 01-2024",
+      "guarantees": 6,
+      "exclusions": 0,
+      "missing": 8,
+      "confidence": 0.5
+    }
+  ],
+  "knowledge_graph_path": "data_corpus/unified_knowledge_graph.json",
+  "decision_tree_path": "data_corpus/unified_decision_tree.json"
+}

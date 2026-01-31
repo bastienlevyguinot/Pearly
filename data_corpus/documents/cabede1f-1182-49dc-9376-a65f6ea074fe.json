@@ -1,0 +1,55 @@
+{
+  "doc_id": "cabede1f-1182-49dc-9376-a65f6ea074fe",
+  "filename": "82852_ccpma_sante evin_oda_tg et bar.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82852_ccpma_sante evin_oda_tg et bar.txt",
+  "file_hash": "bfda7810c77be934197775d6b99b4f22566d5d84a3dda1113ef3cd3cbbd3729c",
+  "state": "processing",
+  "current_stage": "tree_generation",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:19:25.355643",
+  "last_updated": "2026-01-31T12:19:45.601184",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:19:25.355754",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:25.363873",
+      "notes": "Extraction terminée: 51457 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:25.364917",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:19:45.599118",
+      "notes": "Extraction terminée: 22 éléments"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:19:45.601175",
+      "notes": "Auto-approved"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 51457,
+  "extraction": {
+    "product_name": "Santé Évin",
+    "product_code": null,
+    "insurer": "Organismes de Développement Agricole (ODA)",
+    "confidence": 0.6,
+    "extracted_count": 22,
+    "missing_count": 9
+  }
+}

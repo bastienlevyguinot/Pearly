@@ -1,0 +1,104 @@
+{
+  "doc_id": "95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+  "filename": "202201_NI_CCN 52_PREV SANTE_Ref31.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202201_NI_CCN 52_PREV SANTE_Ref31.txt",
+  "file_hash": "5fdfefe8d5590c31800bb3bfeb74ccece01f29ed737a632b25f885586ed1164b",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:18:08.829140",
+  "last_updated": "2026-01-31T12:18:21.729136",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:18:08.829279",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:18:08.848932",
+      "notes": "Extraction terminée: 149365 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:18:08.849317",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:18:21.722383",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:18:21.723632",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:21.723659",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:21.724024",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:21.724206",
+      "notes": "Arbre ignoré (erreur)"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:21.724232",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:21.727734",
+      "notes": "KG généré: 53 nœuds, 60 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:21.728088",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:18:21.729133",
+      "notes": "Cohérence validée: 1/3 checks"
+    }
+  ],
+  "error_log": [
+    {
+      "stage": "tree_generation",
+      "error": "'NoneType' object is not subscriptable",
+      "details": {},
+      "timestamp": "2026-01-31T12:18:21.724152"
+    }
+  ],
+  "decision_tree_path": null,
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/95fb303b-4e3f-49a3-bf17-8d0e78181d5f_kg.json",
+  "raw_text_length": 149365,
+  "extraction": {
+    "product_name": "CPCEA",
+    "product_code": null,
+    "insurer": "CPCEA",
+    "confidence": 0.4,
+    "extracted_count": 15,
+    "missing_count": 9
+  }
+}

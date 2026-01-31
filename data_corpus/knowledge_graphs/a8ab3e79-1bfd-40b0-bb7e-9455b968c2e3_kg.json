@@ -1,0 +1,499 @@
+{
+  "metadata": {
+    "doc_id": "a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+    "generated_at": "2026-01-31T12:17:53.357855",
+    "total_nodes": 22,
+    "total_edges": 21
+  },
+  "nodes": [
+    {
+      "id": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "properties": {
+        "type": "product",
+        "name": "Convention Collective Nationale de 1952 – Avenant 51",
+        "code": null,
+        "insurer": "AGRICA PREVOYANCE (CPCEA), OCIRP, CPCEA Retraite Supplémentaire",
+        "doc_id": "a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+        "effective_date": "01/01/2022"
+      }
+    },
+    {
+      "id": "guarantee_ac5148b5-6329-4a39-af63-eaf771045a5b",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 1",
+        "content": "Capital de 250 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "250% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_c2095840-854c-4b58-b108-25fb3d69e793",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 2 +",
+        "content": "Capital de 200 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "200% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_f5bf835a-9909-4beb-974f-35649afcde55",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 2",
+        "content": "Capital de 150 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "150% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_8c6d9818-5ab8-4342-a201-01e4614d0cce",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 3",
+        "content": "Capital de 50 % du salaire de référence + majoration enfant de 50 % du salaire de référence, doublement accident toutes causes et garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "50% du salaire de référence + majoration enfant de 50% du salaire de référence",
+        "conditions": [
+          "Doublement accident toutes causes",
+          "Garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_536441ca-bedb-41d8-803d-d2828734d1b1",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 4",
+        "content": "Capital de 150 % du salaire de référence en cas de décès accidentel uniquement.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "150% du salaire de référence",
+        "conditions": [
+          "Décès accidentel uniquement"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_ab3a2cd2-df8d-4b1b-947f-85b721728308",
+      "properties": {
+        "type": "guarantee",
+        "name": "Incapacité temporaire de travail Formule 1",
+        "content": "Versement d’indemnités journalières à compter du 1er jour d’arrêt de travail.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Incapacité de travail",
+        "amount": null,
+        "conditions": [
+          "Versement à compter du 1er jour d'arrêt"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_85399655-acd1-4a95-8f4b-f28a43efb3d6",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 1",
+        "content": "Rente temporaire 6 % du salaire de référence + rente viagère 12 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 6 % + rente viagère 12 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_ea34bb81-25b6-42e2-9ce6-52dd576910b0",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 2",
+        "content": "Rente temporaire 5 % du salaire de référence + rente viagère 8 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 % + rente viagère 8 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_d9d1406a-d25e-44e3-bb4f-0329428849f0",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 3",
+        "content": "Rente temporaire 5 % du salaire de référence + rente viagère 5 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 % + rente viagère 5 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_9c583488-fc78-4c1f-b1d7-1570d2062498",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 4",
+        "content": "Rente temporaire 10 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 10 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_dbe34101-4a0e-4263-92b1-75d04711a2db",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 5",
+        "content": "Rente temporaire 5 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % du capital substitutif (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_cc917552-7068-4e98-8f3e-f2803b06ec89",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 1",
+        "content": "Module Soins.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_9db1992c-5fc1-48aa-bcf8-8a41b49be2e8",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 2",
+        "content": "Module Soins + Module Hospitalisation et Transports.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_9eb96d05-6da8-401d-848a-72a95d1198ee",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 3",
+        "content": "Module Soins + Module Optique.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_cce86521-91b4-4b5b-bf74-d263c7e04647",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 4",
+        "content": "Module Soins + Module Dentaire.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_33a0b0b4-eaff-44e6-8ce1-37898e46db45",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 5",
+        "content": "Module Soins + Module Hospitalisation et Transports + Module Optique + Module Dentaire.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_187f2f9d-af6a-4b10-8a73-12da07fb51fd",
+      "properties": {
+        "type": "guarantee",
+        "name": "Retraite Supplémentaire",
+        "content": "Versement d’une rente viagère lors du départ à la retraite, réversible en cas de décès.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Retraite",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "franchise_a7dfbdd8-75eb-429e-a33f-f7879d5b14a4",
+      "properties": {
+        "type": "franchise",
+        "name": "franchise",
+        "content": "Cotisation Frais de Santé",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Forfaitaire mensuelle",
+        "applies_to": [
+          "Frais de Santé"
+        ]
+      }
+    },
+    {
+      "id": "plafond_e7b04ab6-775b-4873-8c79-1a0746ce3977",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche A",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Plafond de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    },
+    {
+      "id": "plafond_48011628-d384-449c-8731-7ecf37130eda",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche B",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Entre 1 et 4 plafonds de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    },
+    {
+      "id": "plafond_b4207942-424c-413e-93dd-219c653bca30",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche C",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Entre 4 et 8 plafonds de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ac5148b5-6329-4a39-af63-eaf771045a5b",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_c2095840-854c-4b58-b108-25fb3d69e793",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_f5bf835a-9909-4beb-974f-35649afcde55",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_8c6d9818-5ab8-4342-a201-01e4614d0cce",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_536441ca-bedb-41d8-803d-d2828734d1b1",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ab3a2cd2-df8d-4b1b-947f-85b721728308",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_85399655-acd1-4a95-8f4b-f28a43efb3d6",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ea34bb81-25b6-42e2-9ce6-52dd576910b0",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_d9d1406a-d25e-44e3-bb4f-0329428849f0",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9c583488-fc78-4c1f-b1d7-1570d2062498",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_dbe34101-4a0e-4263-92b1-75d04711a2db",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_cc917552-7068-4e98-8f3e-f2803b06ec89",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9db1992c-5fc1-48aa-bcf8-8a41b49be2e8",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9eb96d05-6da8-401d-848a-72a95d1198ee",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_cce86521-91b4-4b5b-bf74-d263c7e04647",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_33a0b0b4-eaff-44e6-8ce1-37898e46db45",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_187f2f9d-af6a-4b10-8a73-12da07fb51fd",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "franchise_a7dfbdd8-75eb-429e-a33f-f7879d5b14a4",
+      "properties": {
+        "relation_type": "has_franchise",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_e7b04ab6-775b-4873-8c79-1a0746ce3977",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_48011628-d384-449c-8731-7ecf37130eda",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_b4207942-424c-413e-93dd-219c653bca30",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "tree_id": "61c99fe8-c531-49dc-ae4e-a1532f133cb4",
+  "name": "Arbre de décision - ",
+  "description": "Arbre généré automatiquement depuis 82471 - ODA_Tableau de garanties_HAM 2020.txt",
+  "product_code": "",
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:21:35.731601",
+  "validated": false
+}

@@ -1,0 +1,43 @@
+{
+  "report_id": "a10498f9-05a2-4a28-9b1d-f3fd0010c8f1",
+  "generated_at": "2026-01-31T12:23:20.391092",
+  "documents_checked": [
+    "ff475a27-13bd-4c16-8671-d400432e58f6"
+  ],
+  "trees_checked": [],
+  "kg_version": "",
+  "issues": [
+    {
+      "issue_id": "71a51e7c-c79c-484b-97f2-755806fa174e",
+      "issue_type": "missing_link",
+      "severity": "warning",
+      "description": "Arbre de décision non trouvé",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Régénérer l'arbre de décision",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    },
+    {
+      "issue_id": "1ce84840-fe41-4269-9171-bfb8842da0e1",
+      "issue_type": "missing_link",
+      "severity": "warning",
+      "description": "Knowledge Graph non trouvé",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Régénérer le Knowledge Graph",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    }
+  ],
+  "total_checks": 2,
+  "passed_checks": 0,
+  "failed_checks": 2,
+  "is_coherent": true
+}

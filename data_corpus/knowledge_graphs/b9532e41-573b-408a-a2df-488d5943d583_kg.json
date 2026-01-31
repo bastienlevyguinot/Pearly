@@ -1,0 +1,1684 @@
+{
+  "metadata": {
+    "doc_id": "b9532e41-573b-408a-a2df-488d5943d583",
+    "generated_at": "2026-01-31T12:19:24.664116",
+    "total_nodes": 76,
+    "total_edges": 83
+  },
+  "nodes": [
+    {
+      "id": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "properties": {
+        "type": "product",
+        "name": "Convention Collective Nationale de 1952 – Avenant 51",
+        "code": null,
+        "insurer": "AGRICA PREVOYANCE (CPCEA), OCIRP, CPCEA Retraite Supplémentaire",
+        "doc_id": "a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+        "effective_date": "01/01/2022"
+      }
+    },
+    {
+      "id": "guarantee_ac5148b5-6329-4a39-af63-eaf771045a5b",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 1",
+        "content": "Capital de 250 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "250% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_c2095840-854c-4b58-b108-25fb3d69e793",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 2 +",
+        "content": "Capital de 200 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "200% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_f5bf835a-9909-4beb-974f-35649afcde55",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 2",
+        "content": "Capital de 150 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "150% du salaire de référence",
+        "conditions": [
+          "Montant doublé en cas de décès par accident",
+          "Montant doublé au titre de la garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_8c6d9818-5ab8-4342-a201-01e4614d0cce",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 3",
+        "content": "Capital de 50 % du salaire de référence + majoration enfant de 50 % du salaire de référence, doublement accident toutes causes et garantie double effet.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "50% du salaire de référence + majoration enfant de 50% du salaire de référence",
+        "conditions": [
+          "Doublement accident toutes causes",
+          "Garantie double effet"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_536441ca-bedb-41d8-803d-d2828734d1b1",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès Formule 4",
+        "content": "Capital de 150 % du salaire de référence en cas de décès accidentel uniquement.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Décès",
+        "amount": "150% du salaire de référence",
+        "conditions": [
+          "Décès accidentel uniquement"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_ab3a2cd2-df8d-4b1b-947f-85b721728308",
+      "properties": {
+        "type": "guarantee",
+        "name": "Incapacité temporaire de travail Formule 1",
+        "content": "Versement d’indemnités journalières à compter du 1er jour d’arrêt de travail.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Incapacité de travail",
+        "amount": null,
+        "conditions": [
+          "Versement à compter du 1er jour d'arrêt"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_85399655-acd1-4a95-8f4b-f28a43efb3d6",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 1",
+        "content": "Rente temporaire 6 % du salaire de référence + rente viagère 12 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 6 % + rente viagère 12 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_ea34bb81-25b6-42e2-9ce6-52dd576910b0",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 2",
+        "content": "Rente temporaire 5 % du salaire de référence + rente viagère 8 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 % + rente viagère 8 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_d9d1406a-d25e-44e3-bb4f-0329428849f0",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 3",
+        "content": "Rente temporaire 5 % du salaire de référence + rente viagère 5 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 % + rente viagère 5 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_9c583488-fc78-4c1f-b1d7-1570d2062498",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 4",
+        "content": "Rente temporaire 10 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 10 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif 50 % (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_dbe34101-4a0e-4263-92b1-75d04711a2db",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente de conjoint OCIRP Formule 5",
+        "content": "Rente temporaire 5 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % du capital substitutif (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Rente de conjoint",
+        "amount": "Rente temporaire 5 %",
+        "conditions": [
+          "Majoration enfant 10 % ou rente d’orphelin 10 %",
+          "Capital substitutif (si célibataire, veuf ou divorcé)"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_cc917552-7068-4e98-8f3e-f2803b06ec89",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 1",
+        "content": "Module Soins.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_9db1992c-5fc1-48aa-bcf8-8a41b49be2e8",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 2",
+        "content": "Module Soins + Module Hospitalisation et Transports.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_9eb96d05-6da8-401d-848a-72a95d1198ee",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 3",
+        "content": "Module Soins + Module Optique.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_cce86521-91b4-4b5b-bf74-d263c7e04647",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 4",
+        "content": "Module Soins + Module Dentaire.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_33a0b0b4-eaff-44e6-8ce1-37898e46db45",
+      "properties": {
+        "type": "guarantee",
+        "name": "Santé + Formule 5",
+        "content": "Module Soins + Module Hospitalisation et Transports + Module Optique + Module Dentaire.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_187f2f9d-af6a-4b10-8a73-12da07fb51fd",
+      "properties": {
+        "type": "guarantee",
+        "name": "Retraite Supplémentaire",
+        "content": "Versement d’une rente viagère lors du départ à la retraite, réversible en cas de décès.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Retraite",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "franchise_a7dfbdd8-75eb-429e-a33f-f7879d5b14a4",
+      "properties": {
+        "type": "franchise",
+        "name": "franchise",
+        "content": "Cotisation Frais de Santé",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Forfaitaire mensuelle",
+        "applies_to": [
+          "Frais de Santé"
+        ]
+      }
+    },
+    {
+      "id": "plafond_e7b04ab6-775b-4873-8c79-1a0746ce3977",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche A",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Plafond de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    },
+    {
+      "id": "plafond_48011628-d384-449c-8731-7ecf37130eda",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche B",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Entre 1 et 4 plafonds de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    },
+    {
+      "id": "plafond_b4207942-424c-413e-93dd-219c653bca30",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Tranche C",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Entre 4 et 8 plafonds de la Sécurité sociale",
+        "applies_to": [
+          "Cotisations"
+        ]
+      }
+    },
+    {
+      "id": "product_CPCEA",
+      "properties": {
+        "type": "product",
+        "name": "Contrat individuel complémentaire santé Evin",
+        "code": "CPCEA",
+        "insurer": "CPCEA, Institution de prévoyance",
+        "doc_id": "b9532e41-573b-408a-a2df-488d5943d583",
+        "effective_date": "Dépend des modalités de souscription (voir article 2.7)"
+      }
+    },
+    {
+      "id": "guarantee_48d295f1-ef4e-47d9-a597-b90efa9cde73",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prévoyance",
+        "content": "Prestations de prévoyance pour les salariés des entreprises et exploitations de la production agricole.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_276d62c5-4a9f-4133-9d39-cdf1d4959a95",
+      "properties": {
+        "type": "guarantee",
+        "name": "Frais de Santé",
+        "content": "Prestations de frais de santé pour les salariés des entreprises et exploitations de la production agricole.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": "Voir Titre 10",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_43b4f692-22a3-49dd-b0b9-22a8a9276a54",
+      "properties": {
+        "type": "guarantee",
+        "name": "Retraite Supplémentaire",
+        "content": "Prestations de retraite supplémentaire pour les salariés des entreprises et exploitations de la production agricole.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Retraite",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_6e291e74-229d-429f-81b1-66ae00d31a58",
+      "properties": {
+        "type": "guarantee",
+        "name": "Incapacité Temporaire de Travail",
+        "content": "Prestations en cas d'incapacité temporaire de travail.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_48e16baa-07df-4129-bc7d-0ab859a22450",
+      "properties": {
+        "type": "guarantee",
+        "name": "Incapacité Permanente de Travail",
+        "content": "Prestations en cas d'incapacité permanente de travail.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_dce6768e-7451-4f70-8cf1-c448d2f9574a",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital Décès",
+        "content": "Versement d'un capital en cas de décès.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_b16a6680-ebba-4a35-8a96-a8743ce97512",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente Education",
+        "content": "Versement d'une rente pour l'éducation des enfants en cas de décès.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_a47a735a-2e5d-4366-b2b3-7113ff283da3",
+      "properties": {
+        "type": "guarantee",
+        "name": "Indemnité Frais d’Obsèques",
+        "content": "Versement d'une indemnité pour les frais d'obsèques.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": "Non spécifié",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_c1c18d4b-7d9f-420f-9e35-f9157e175ab2",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie Assistance",
+        "content": "Services d'assistance.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Assistance",
+        "amount": "Voir Titre 12",
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_9b199101-8464-4e7a-975a-8317da50c827",
+      "properties": {
+        "type": "exclusion",
+        "name": "Exclusions des garanties de prévoyance",
+        "content": "Non spécifié",
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription des actions relatives aux garanties.",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans (cotisations, frais de santé, incapacité permanente de travail, décès si bénéficiaire est l'assuré), 5 ans (incapacité temporaire de travail), 10 ans (décès si bénéficiaire est différent de l'assuré)",
+        "applies_to": [
+          "Cotisations",
+          "Frais de santé",
+          "Incapacité temporaire de travail",
+          "Incapacité permanente de travail",
+          "Décès"
+        ]
+      }
+    },
+    {
+      "id": "procedure_1e48a1bd-62e2-4344-a8fc-8e5c3264c352",
+      "properties": {
+        "type": "procedure",
+        "name": "procedure",
+        "content": "Procédure de réclamation.",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Contact par courrier ou courriel. Accusé de réception dans les 10 jours, traitement dans un délai maximal de 2 mois.",
+        "applies_to": [
+          "Tous les domaines"
+        ]
+      }
+    },
+    {
+      "id": "delai_a4a5d42c-ab7a-4ee4-8bb3-39fb624eaf19",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de résiliation annuelle.",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 mois avant la date d'échéance (31 octobre)",
+        "applies_to": [
+          "Adhésion au contrat"
+        ]
+      }
+    },
+    {
+      "id": "delai_b69a4a53-62b6-4fce-94d6-7313c7c75539",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de résiliation infra annuelle des garanties frais de santé.",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "1 mois calendaire après réception de la notification, après un délai d'un an à compter de la date de signature du bulletin d'adhésion",
+        "applies_to": [
+          "Garanties frais de santé"
+        ]
+      }
+    },
+    {
+      "id": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "properties": {
+        "type": "product",
+        "name": "CPCEA",
+        "code": null,
+        "insurer": "CPCEA",
+        "doc_id": "95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+        "effective_date": "2 avril 1952"
+      }
+    },
+    {
+      "id": "guarantee_cd18d50c-7e43-4e3f-b5db-5de7efdd76fe",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie incapacité temporaire de travail",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_553cf13e-df01-45ab-b0d4-3cd5c5ddfb3b",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie incapacité permanente de travail",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_17c4d7d6-48f4-4a65-b65f-315f4e444a02",
+      "properties": {
+        "type": "guarantee",
+        "name": "Capital décès",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_eeb8e744-862b-439c-981c-50fa90c6261b",
+      "properties": {
+        "type": "guarantee",
+        "name": "Rente d’éducation",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_4413d819-236c-4c36-a4a7-230578f783c7",
+      "properties": {
+        "type": "guarantee",
+        "name": "Indemnité frais d’obsèques",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Prévoyance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_7b6d6071-349e-42ff-a7e4-00c2e1f14b2f",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie Frais de Santé",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Santé",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_418e3e00-5e15-47a4-b3de-4e42e3ca2e35",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie assistance",
+        "content": "Proposée par Mutuaide Assistance",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Assistance",
+        "amount": null,
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_64f77fe8-7645-4e11-bd48-9a7ee5d4cd8d",
+      "properties": {
+        "type": "exclusion",
+        "name": "Exclusions des garanties de prévoyance",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_f1280ade-55f0-4a6f-bc84-93d42907b9fe",
+      "properties": {
+        "type": "exclusion",
+        "name": "Limites et exclusions de la garantie frais de santé",
+        "content": null,
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "delai_8021c15e-179d-482c-9b33-24a597bd7782",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour l'appel de cotisations",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "delai_07ffcf72-bc64-409c-9076-25c2d92bd382",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour la garantie frais de santé",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "delai_7f7ae623-4f51-46c2-8c8d-2bf6c1aa4441",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour la garantie incapacité temporaire de travail",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "5 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "delai_1a7a51f9-703f-4dbd-8ffb-fafd2c8ec535",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour la garantie incapacité permanente de travail",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "delai_921a556c-aeeb-4fd7-9487-4d5a3a0649a5",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour la garantie décès (bénéficiaire distinct de l'assuré)",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "10 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "delai_46b55278-8b7e-407f-8605-cdaf55a62c24",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription pour la garantie décès (bénéficiaire est l'assuré)",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans",
+        "applies_to": []
+      }
+    },
+    {
+      "id": "product_abb4f2e0-5aa8-4f38-bb58-db1bb4781482",
+      "properties": {
+        "type": "product",
+        "name": "",
+        "code": "",
+        "insurer": "",
+        "doc_id": "abb4f2e0-5aa8-4f38-bb58-db1bb4781482",
+        "effective_date": null
+      }
+    },
+    {
+      "id": "product_2558",
+      "properties": {
+        "type": "product",
+        "name": "Complémentaire Santé",
+        "code": "2558",
+        "insurer": "CPCEA (représentée par AGRICA PRÉVOYANCE)",
+        "doc_id": "de3709f5-a7a7-43e3-9404-9104ae8ff430",
+        "effective_date": "01/01/2024"
+      }
+    },
+    {
+      "id": "guarantee_cae41491-b4ba-4dc6-8bb1-05ff5428465c",
+      "properties": {
+        "type": "guarantee",
+        "name": "Remboursement et indemnisation des dépenses de santé",
+        "content": "Remboursement et indemnisation des dépenses occasionnées par une maladie, maternité ou un accident.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Frais de santé",
+        "amount": "89.50% des cotisations versées",
+        "conditions": []
+      }
+    },
+    {
+      "id": "delai_43bdf13f-d407-46a7-a279-d280dd1e1b0d",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de résiliation après un an d'adhésion",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "1 mois",
+        "applies_to": [
+          "Résiliation du contrat"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_e9c40b6e-9a48-4a9a-a2c9-1c12026c2aba",
+      "properties": {
+        "type": "guarantee",
+        "name": "Remboursement des frais de santé",
+        "content": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complétant, acte par acte, les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais réellement engagés.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Frais de santé",
+        "amount": "Voir tableaux de garantie (Titre 8)",
+        "conditions": [
+          "Les garanties s’exercent en France et à l’étranger quel que soit le pays dans lequel les dépenses ont été engagées, dans la mesure où elles font l’objet d’un remboursement de la part du régime social de base français.",
+          "Les prestations prévues au tableau des garanties, ne faisant pas l’objet d’un remboursement du régime social de base français, ne sont prises en charge au titre du présent contrat qu’à condition d’avoir été effectuées en France."
+        ]
+      }
+    },
+    {
+      "id": "guarantee_0f63cbea-2a53-47ed-adfb-c0330f471479",
+      "properties": {
+        "type": "guarantee",
+        "name": "Garantie Assistance",
+        "content": "Prestations d’assistance à destination des bénéficiaires, pour couvrir les conséquences d’une maladie, d’un accident ou d’un décès.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Assistance",
+        "amount": "Voir Titre 10",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_d5867954-f180-485f-990b-a2e06326ba57",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prise en charge du ticket modérateur",
+        "content": "L’intégralité du ticket modérateur pour l’ensemble des dépenses de santé remboursées par le régime de base.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Ticket modérateur",
+        "amount": "Intégralité",
+        "conditions": [
+          "Cette prise en charge n’est pas obligatoire pour les frais de cure thermale, les médicaments dont le service médical rendu a été classé comme faible ou modéré et l’homéopathie. Néanmoins, elle peut être prévue au tableau de garanties"
+        ]
+      }
+    },
+    {
+      "id": "guarantee_4eb40af9-209b-452a-b93a-2cab86acef41",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prise en charge du forfait patient urgences (FPU)",
+        "content": "L’intégralité du forfait patient urgences (FPU).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Forfait patient urgences",
+        "amount": "Intégralité",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_27702f42-b6ea-4bf3-8c23-f48ce333c750",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prise en charge de la participation forfaitaire pour les actes lourds",
+        "content": "La participation forfaitaire pour les actes mentionnés au I de l’article L.160-16 du Code de la Sécurité sociale (forfait « actes lourds »).",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Actes lourds",
+        "amount": "Intégralité",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_10a413ea-f0d5-47f7-a906-51905602dd37",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prise en charge du forfait journalier hospitalier",
+        "content": "L’intégralité du forfait journalier hospitalier mentionné à l’article L.174-4 du Code de la Sécurité sociale, sans limitation de durée, facturé uniquement par les établissements de santé et non par les établissements médico-sociaux",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Forfait journalier hospitalier",
+        "amount": "Intégralité",
+        "conditions": []
+      }
+    },
+    {
+      "id": "guarantee_32260391-69c4-4122-b4f7-809d13febc00",
+      "properties": {
+        "type": "guarantee",
+        "name": "Prise en charge des équipements du panier de soins 100% santé",
+        "content": "L’intégralité des frais exposés en sus des tarifs de responsabilité pour les équipements du panier de soins 100% santé.",
+        "confidence": 0.8,
+        "validated": false,
+        "coverage_type": "Panier de soins 100% santé",
+        "amount": "Intégralité",
+        "conditions": [
+          "En optique, à hauteur des prix limites de vente (PLV) des montures et des verres de classe A fixés par la liste des produits et prestations (LPP) ainsi que la prestation d’appairage et le supplément pour les verres avec filtre afférents à hauteur du PLV.",
+          "En audiologie, à hauteur des PLV des aides auditives de classe I fixés par la LPP ;",
+          "Pour les soins prothétiques dentaires à prise en charge renforcée définis par arrêté à hauteur des Honoraires Limites de Facturation (HLF) fixés par la convention nationale dentaire du 21 juin 2018."
+        ]
+      }
+    },
+    {
+      "id": "exclusion_b63f1cfc-ef93-4cd9-97fd-a409eb559c2d",
+      "properties": {
+        "type": "exclusion",
+        "name": "Actes exécutés avant ou après la garantie",
+        "content": "Les frais engagés au titre d’actes exécutés avant la date d’entrée en vigueur de la garantie frais de santé ou après la cessation de cette garantie.",
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_c7f8d495-a59f-4012-9f9a-579b5bb0a640",
+      "properties": {
+        "type": "exclusion",
+        "name": "Actes non remboursés par le régime de base",
+        "content": "Les frais résultants d’actes qui, bien qu’inscrits à la nomenclature des actes professionnels, ne sont pas pris en charge par le régime de base, sauf cas prévus au tableau de garanties figurant en annexe 3 du présent contrat.",
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_fc55346d-a278-4f16-aa12-527967e0fd54",
+      "properties": {
+        "type": "exclusion",
+        "name": "Pénalités et franchises médicales",
+        "content": "Les pénalités appliquées en cas de non-respect du parcours de soins, de même que la participation forfaitaire et les franchises médicales mentionnées à l’article L. 160-13 du Code de la Sécurité sociale.",
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "exclusion_80fdf7fb-29e0-4a79-a286-f0e0f33f4617",
+      "properties": {
+        "type": "exclusion",
+        "name": "Forfait journalier des établissements médico-sociaux",
+        "content": "le forfait journalier hospitalier des établissements médico-sociaux.",
+        "confidence": 0.8,
+        "validated": false,
+        "conditions": []
+      }
+    },
+    {
+      "id": "delai_67479e4f-f805-47d7-a7f9-535a0f96372a",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de renonciation",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "30 jours calendaires révolus après l'envoi du certificat de souscription",
+        "applies_to": [
+          "Souscripteur"
+        ]
+      }
+    },
+    {
+      "id": "delai_fd913f74-cf0c-4648-bc59-05ba1d9ff372",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de résiliation annuelle",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Au plus tard le 31 octobre de l'année en cours",
+        "applies_to": [
+          "Souscripteur"
+        ]
+      }
+    },
+    {
+      "id": "delai_f375db83-d727-4b08-bc5b-447acfb6ed41",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Délai de résiliation infra-annuelle",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Après un an à compter de la date de signature du bulletin de souscription, résiliation à tout moment avec un préavis d'un mois.",
+        "applies_to": [
+          "Souscripteur"
+        ]
+      }
+    },
+    {
+      "id": "delai_fef0afa9-721f-4eed-88bd-550a74c323e8",
+      "properties": {
+        "type": "delai",
+        "name": "delai",
+        "content": "Prescription des actions relatives aux garanties",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "2 ans",
+        "applies_to": [
+          "Garantie frais de santé",
+          "Appel de cotisations"
+        ]
+      }
+    },
+    {
+      "id": "plafond_dd21590d-7215-4939-93a2-8e9e2306c2f1",
+      "properties": {
+        "type": "plafond",
+        "name": "plafond",
+        "content": "Cotisation plafonnée les 3 premières années",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "100% du tarif des actifs la 1ère année, 125% la 2ème, 150% la 3ème",
+        "applies_to": [
+          "Cotisation"
+        ]
+      }
+    },
+    {
+      "id": "procedure_0eb1fd0b-43ec-4f11-9149-6e9e1c21b1a8",
+      "properties": {
+        "type": "procedure",
+        "name": "procedure",
+        "content": "Modalités de souscription",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Remplir et retourner le bulletin de souscription à la CPCEA avec les pièces justificatives.",
+        "applies_to": [
+          "Souscripteur"
+        ]
+      }
+    },
+    {
+      "id": "procedure_88bfeb25-b188-4f63-a727-22503fd7265f",
+      "properties": {
+        "type": "procedure",
+        "name": "procedure",
+        "content": "Modalités de résiliation",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Par tout support durable (lettre, formulaire en ligne), déclaration au siège social, acte extrajudiciaire, ou par le même mode de communication que la souscription.",
+        "applies_to": [
+          "Souscripteur"
+        ]
+      }
+    },
+    {
+      "id": "procedure_92ac9e2b-0889-4848-a6cd-f03d4eb7a1d6",
+      "properties": {
+        "type": "procedure",
+        "name": "procedure",
+        "content": "Sanction en cas de non-paiement de la cotisation",
+        "confidence": 0.8,
+        "validated": false,
+        "value": "Mise en demeure par lettre recommandée avec accusé de réception. Suspension du contrat après 30 jours si aucun paiement. Résiliation 40 jours après l'envoi de la mise en demeure si aucun paiement.",
+        "applies_to": [
+          "Cotisation"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ac5148b5-6329-4a39-af63-eaf771045a5b",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_c2095840-854c-4b58-b108-25fb3d69e793",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_f5bf835a-9909-4beb-974f-35649afcde55",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_8c6d9818-5ab8-4342-a201-01e4614d0cce",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_536441ca-bedb-41d8-803d-d2828734d1b1",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ab3a2cd2-df8d-4b1b-947f-85b721728308",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_85399655-acd1-4a95-8f4b-f28a43efb3d6",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_ea34bb81-25b6-42e2-9ce6-52dd576910b0",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_d9d1406a-d25e-44e3-bb4f-0329428849f0",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9c583488-fc78-4c1f-b1d7-1570d2062498",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_dbe34101-4a0e-4263-92b1-75d04711a2db",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 1"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_cc917552-7068-4e98-8f3e-f2803b06ec89",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9db1992c-5fc1-48aa-bcf8-8a41b49be2e8",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_9eb96d05-6da8-401d-848a-72a95d1198ee",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_cce86521-91b4-4b5b-bf74-d263c7e04647",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_33a0b0b4-eaff-44e6-8ce1-37898e46db45",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "guarantee_187f2f9d-af6a-4b10-8a73-12da07fb51fd",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "PAGE 2"
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "franchise_a7dfbdd8-75eb-429e-a33f-f7879d5b14a4",
+      "properties": {
+        "relation_type": "has_franchise",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_e7b04ab6-775b-4873-8c79-1a0746ce3977",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_48011628-d384-449c-8731-7ecf37130eda",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+      "target": "plafond_b4207942-424c-413e-93dd-219c653bca30",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_48d295f1-ef4e-47d9-a597-b90efa9cde73",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 6"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_276d62c5-4a9f-4133-9d39-cdf1d4959a95",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 6"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_43b4f692-22a3-49dd-b0b9-22a8a9276a54",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 6"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_6e291e74-229d-429f-81b1-66ae00d31a58",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 3, 5.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_48e16baa-07df-4129-bc7d-0ab859a22450",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 3, 5.2"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_dce6768e-7451-4f70-8cf1-c448d2f9574a",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 3, 5.6"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_b16a6680-ebba-4a35-8a96-a8743ce97512",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 3, 5.7"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_a47a735a-2e5d-4366-b2b3-7113ff283da3",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 3, 5.8"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_c1c18d4b-7d9f-420f-9e35-f9157e175ab2",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Page 7, 2.5"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "exclusion_9b199101-8464-4e7a-975a-8317da50c827",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "procedure_1e48a1bd-62e2-4344-a8fc-8e5c3264c352",
+      "properties": {
+        "relation_type": "has_procedure",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_a4a5d42c-ab7a-4ee4-8bb3-39fb624eaf19",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_b69a4a53-62b6-4fce-94d6-7313c7c75539",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_e9c40b6e-9a48-4a9a-a2c9-1c12026c2aba",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_0f63cbea-2a53-47ed-adfb-c0330f471479",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Titre 10"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_d5867954-f180-485f-990b-a2e06326ba57",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_4eb40af9-209b-452a-b93a-2cab86acef41",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_27702f42-b6ea-4bf3-8c23-f48ce333c750",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_10a413ea-f0d5-47f7-a906-51905602dd37",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "guarantee_32260391-69c4-4122-b4f7-809d13febc00",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4.3.1"
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "exclusion_b63f1cfc-ef93-4cd9-97fd-a409eb559c2d",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "exclusion_c7f8d495-a59f-4012-9f9a-579b5bb0a640",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "exclusion_fc55346d-a278-4f16-aa12-527967e0fd54",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "exclusion_80fdf7fb-29e0-4a79-a286-f0e0f33f4617",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_67479e4f-f805-47d7-a7f9-535a0f96372a",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_fd913f74-cf0c-4648-bc59-05ba1d9ff372",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_f375db83-d727-4b08-bc5b-447acfb6ed41",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "delai_fef0afa9-721f-4eed-88bd-550a74c323e8",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "plafond_dd21590d-7215-4939-93a2-8e9e2306c2f1",
+      "properties": {
+        "relation_type": "has_limit",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "procedure_0eb1fd0b-43ec-4f11-9149-6e9e1c21b1a8",
+      "properties": {
+        "relation_type": "has_procedure",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "procedure_88bfeb25-b188-4f63-a727-22503fd7265f",
+      "properties": {
+        "relation_type": "has_procedure",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_CPCEA",
+      "target": "procedure_92ac9e2b-0889-4848-a6cd-f03d4eb7a1d6",
+      "properties": {
+        "relation_type": "has_procedure",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_ac5148b5-6329-4a39-af63-eaf771045a5b",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_c2095840-854c-4b58-b108-25fb3d69e793",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_f5bf835a-9909-4beb-974f-35649afcde55",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_8c6d9818-5ab8-4342-a201-01e4614d0cce",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_536441ca-bedb-41d8-803d-d2828734d1b1",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_ab3a2cd2-df8d-4b1b-947f-85b721728308",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_276d62c5-4a9f-4133-9d39-cdf1d4959a95",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_6e291e74-229d-429f-81b1-66ae00d31a58",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_48e16baa-07df-4129-bc7d-0ab859a22450",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_33afca8d-40ab-49c7-8a83-7f1975c95123",
+      "target": "guarantee_dce6768e-7451-4f70-8cf1-c448d2f9574a",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_cd18d50c-7e43-4e3f-b5db-5de7efdd76fe",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "3.1"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_553cf13e-df01-45ab-b0d4-3cd5c5ddfb3b",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "3.2"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_17c4d7d6-48f4-4a65-b65f-315f4e444a02",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "3.6"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_eeb8e744-862b-439c-981c-50fa90c6261b",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "3.7"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_4413d819-236c-4c36-a4a7-230578f783c7",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "3.8"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_7b6d6071-349e-42ff-a7e4-00c2e1f14b2f",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "4"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "guarantee_418e3e00-5e15-47a4-b3de-4e42e3ca2e35",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "2.5"
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "exclusion_64f77fe8-7645-4e11-bd48-9a7ee5d4cd8d",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "exclusion_f1280ade-55f0-4a6f-bc84-93d42907b9fe",
+      "properties": {
+        "relation_type": "excludes",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_8021c15e-179d-482c-9b33-24a597bd7782",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_07ffcf72-bc64-409c-9076-25c2d92bd382",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_7f7ae623-4f51-46c2-8c8d-2bf6c1aa4441",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_1a7a51f9-703f-4dbd-8ffb-fafd2c8ec535",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_921a556c-aeeb-4fd7-9487-4d5a3a0649a5",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_95fb303b-4e3f-49a3-bf17-8d0e78181d5f",
+      "target": "delai_46b55278-8b7e-407f-8605-cdaf55a62c24",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "product_2558",
+      "target": "guarantee_cae41491-b4ba-4dc6-8bb1-05ff5428465c",
+      "properties": {
+        "relation_type": "has_guarantee",
+        "source_section": "Les prestations versées"
+      }
+    },
+    {
+      "source": "product_2558",
+      "target": "delai_43bdf13f-d407-46a7-a279-d280dd1e1b0d",
+      "properties": {
+        "relation_type": "has_delay",
+        "source_section": ""
+      }
+    },
+    {
+      "source": "delai_fef0afa9-721f-4eed-88bd-550a74c323e8",
+      "target": "guarantee_7b6d6071-349e-42ff-a7e4-00c2e1f14b2f",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    },
+    {
+      "source": "delai_fef0afa9-721f-4eed-88bd-550a74c323e8",
+      "target": "exclusion_f1280ade-55f0-4a6f-bc84-93d42907b9fe",
+      "properties": {
+        "relation_type": "applies_to"
+      }
+    }
+  ]
+}

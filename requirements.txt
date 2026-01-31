@@ -3,3 +3,15 @@ networkx>=3.2
 pypdf>=4.0.0
 # Excel parsing (optional; used if you want to ingest Questions_clients_AGRICA.xlsx)
 openpyxl>=3.1.2
+
+# HTTP requests for LLM APIs
+requests>=2.31.0
+
+# Optional: for faster JSON parsing
+# orjson>=3.9.0
+
+# Optional: for Mistral SDK
+# mistralai>=0.1.0
+
+# Optional: for OpenAI SDK
+# openai>=1.0.0

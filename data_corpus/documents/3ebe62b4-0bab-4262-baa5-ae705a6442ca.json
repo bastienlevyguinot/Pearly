@@ -1,0 +1,97 @@
+{
+  "doc_id": "3ebe62b4-0bab-4262-baa5-ae705a6442ca",
+  "filename": "82852_ccpma_sante evin_oda_tg et bar.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82852_ccpma_sante evin_oda_tg et bar.txt",
+  "file_hash": "bfda7810c77be934197775d6b99b4f22566d5d84a3dda1113ef3cd3cbbd3729c",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:21:35.742724",
+  "last_updated": "2026-01-31T12:22:04.358088",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:21:35.742890",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:21:35.751364",
+      "notes": "Extraction terminée: 51457 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:21:35.751664",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:22:04.345155",
+      "notes": "2 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:22:04.347026",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:22:04.347065",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:22:04.347626",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:22:04.349072",
+      "notes": "Arbre généré: 2 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:22:04.349490",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:22:04.355343",
+      "notes": "KG généré: 119 nœuds, 123 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:22:04.355854",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:22:04.358084",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/3ebe62b4-0bab-4262-baa5-ae705a6442ca_.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/3ebe62b4-0bab-4262-baa5-ae705a6442ca_kg.json",
+  "raw_text_length": 51457,
+  "extraction": {
+    "product_name": "",
+    "product_code": "",
+    "insurer": "",
+    "confidence": 0.5,
+    "extracted_count": 0,
+    "missing_count": 10
+  }
+}

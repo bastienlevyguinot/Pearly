@@ -1,0 +1,110 @@
+{
+  "doc_id": "ff475a27-13bd-4c16-8671-d400432e58f6",
+  "filename": "202207_Règlement_Régime d'adhésion_Prévoyance_23.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_Règlement_Régime d'adhésion_Prévoyance_23.txt",
+  "file_hash": "f1381f41f16c2920b06bbe6c7daab54c911e0d199b745b87e1be7b2c591b2faf",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:23:07.942325",
+  "last_updated": "2026-01-31T12:23:20.392486",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:23:07.942924",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:23:07.959309",
+      "notes": "Extraction terminée: 60530 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:23:07.959999",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:23:20.381583",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:23:20.387989",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:23:20.388035",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:23:20.388644",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:23:20.389278",
+      "notes": "Arbre ignoré (erreur)"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:23:20.389398",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:23:20.390980",
+      "notes": "KG ignoré (erreur)"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:23:20.391036",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:23:20.392479",
+      "notes": "Cohérence validée: 0/2 checks"
+    }
+  ],
+  "error_log": [
+    {
+      "stage": "tree_generation",
+      "error": "'NoneType' object is not subscriptable",
+      "details": {},
+      "timestamp": "2026-01-31T12:23:20.389202"
+    },
+    {
+      "stage": "kg_generation",
+      "error": "'NoneType' object has no attribute 'lower'",
+      "details": {},
+      "timestamp": "2026-01-31T12:23:20.390906"
+    }
+  ],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 60530,
+  "extraction": {
+    "product_name": "Régime d'adhésion",
+    "product_code": null,
+    "insurer": "CCPMA PREVOYANCE",
+    "confidence": 0.4,
+    "extracted_count": 12,
+    "missing_count": 8
+  }
+}

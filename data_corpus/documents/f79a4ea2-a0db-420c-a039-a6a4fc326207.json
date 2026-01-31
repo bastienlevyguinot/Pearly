@@ -1,0 +1,91 @@
+{
+  "doc_id": "f79a4ea2-a0db-420c-a039-a6a4fc326207",
+  "filename": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt",
+  "file_hash": "02cf530ed84393b1f629a8e2acddf7b1d25b3d3ee4bcd142d7b0f541c8a77d91",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:21:17.608898",
+  "last_updated": "2026-01-31T12:21:33.810384",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:21:17.608993",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:21:17.610515",
+      "notes": "Extraction terminée: 5492 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:21:17.610817",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:21:33.783155",
+      "notes": "Extraction terminée: 8 éléments"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:21:33.787503",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:21:33.787890",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:21:33.789931",
+      "notes": "Arbre généré: 8 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:21:33.790216",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:21:33.807697",
+      "notes": "KG généré: 166 nœuds, 213 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:21:33.807998",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:21:33.810382",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/f79a4ea2-a0db-420c-a039-a6a4fc326207_1070– 01-2024.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/f79a4ea2-a0db-420c-a039-a6a4fc326207_kg.json",
+  "raw_text_length": 5492,
+  "extraction": {
+    "product_name": "CCPMA PRÉVOYANCE Régime d’adhésion",
+    "product_code": "1070– 01-2024",
+    "insurer": "AGRICA PRÉVOYANCE représentant CCPMA PRÉVOYANCE",
+    "confidence": 0.5,
+    "extracted_count": 8,
+    "missing_count": 8
+  }
+}

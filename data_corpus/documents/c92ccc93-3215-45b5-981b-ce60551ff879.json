@@ -1,0 +1,97 @@
+{
+  "doc_id": "c92ccc93-3215-45b5-981b-ce60551ff879",
+  "filename": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt",
+  "file_hash": "b3d5ec505f0dfcf945c3544bbb09606f95cedd6d9f0ef996f29fdcbd4b4ebbd7",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:17:02.050848",
+  "last_updated": "2026-01-31T12:17:09.206501",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:17:02.050988",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:02.052436",
+      "notes": "Extraction terminée: 3733 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:02.053046",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:17:09.200083",
+      "notes": "3 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:17:09.201155",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:09.201201",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:09.201747",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:09.202874",
+      "notes": "Arbre généré: 3 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:09.203255",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:09.204814",
+      "notes": "KG généré: 20 nœuds, 17 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:09.205191",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:17:09.206494",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/c92ccc93-3215-45b5-981b-ce60551ff879_2558.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/c92ccc93-3215-45b5-981b-ce60551ff879_kg.json",
+  "raw_text_length": 3733,
+  "extraction": {
+    "product_name": "Complémentaire Santé",
+    "product_code": "2558",
+    "insurer": "CPCEA (représentée par AGRICA PRÉVOYANCE)",
+    "confidence": 0.2,
+    "extracted_count": 3,
+    "missing_count": 8
+  }
+}

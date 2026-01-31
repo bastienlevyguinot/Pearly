@@ -1,0 +1,132 @@
+{
+  "tree_id": "95b2bd2f-9226-4310-b472-f6abb0bfd563",
+  "name": "Arbre de décision - CCPMA PRÉVOYANCE Régime d’adhésion Chambre d’agriculture",
+  "description": "Arbre généré automatiquement depuis 202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt",
+  "product_code": "83928",
+  "guarantee_type": "prevoyance",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "guarantee_2",
+        "guarantee_3",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Incapacité de travail",
+      "result_decision": "covered",
+      "result_amount": "31% du salaire de référence de la TA ou 81% du salaire de référence TB-TC",
+      "result_conditions": [
+        "Arrêt de travail d'origine professionnelle: aucun délai de carence",
+        "Arrêt de travail d'origine privée: délai de carence non spécifié",
+        "Prestation versée à compter du 91e jour d’arrêt de travail (en fonction de la branche professionnelle d’appartenance : à compter des 121e, 151e, 181e)",
+        "Cessation de la prestation: Tant que le régime de base intervient, et ce, dans la limite de 1 095 jours maximum"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "553d2f91-7baf-4f51-84ee-ff363f241db0",
+      "description": "Indemnité journalière versée en cas d'arrêt de travail d'origine professionnelle ou privée.",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Invalidité",
+      "result_decision": "covered",
+      "result_amount": "1/12e de 33% du salaire de référence de la TA ou 81% du salaire de référence de la TB-TC",
+      "result_conditions": [
+        "Aucun délai de carence",
+        "Date de reconnaissance par la MSA de l’état d’invalidité de Cat. 1, 2 ou 3 ou d'une rente attribuée au titre d’un accident du travail ou d’une maladie professionnelle pour un taux d’incapacité au moins égal à 33 %",
+        "Cessation de la prestation: À la date de liquidation de la pension vieillesse du régime de base ou au décès du membre participant s’il intervient avant la liquidation de la pension vieillesse"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "ee799ffc-99c8-4c5f-b0ca-379eb13b22c8",
+      "description": "Pension d'invalidité versée en cas d'incapacité permanente d'origine privée (cat. 1, 2 ou 3) ou professionnelle (taux d'incapacité >= 33%).",
+      "confidence": 0.8
+    },
+    "guarantee_2": {
+      "node_id": "guarantee_2",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "Capital de base égal à 130 % du salaire de référence",
+      "result_conditions": [
+        "Sous réserve que le conjoint, cocontractant d’un PACS ou concubin et les enfants à charge soient reconnus comme tel au jour du décès",
+        "Majoration familiales de : 50 % si participant avec conjoint sans enfant à charge, 75 % si participant célibataire et avec 1 enfant à charge, 75 % si participant avec conjoint et avec 1 enfant à charge, puis +25 % par enfant supplémentaire",
+        "En cas de décès simultané du salarié et de son conjoint: versement d’un capital égal à 130 % du salaire de référence par enfant à charge au moment du dernier décédé.",
+        "En cas d’invalidité absolue et déﬁnitive du salarié: Versement anticipé du capital de base (en une seule fois).",
+        "Invalidité de 3e Catégorie absolue et déﬁnitive constatée par le régime de base",
+        "Obligation d’être assisté par une tierce personne pour les actes de la vie courante"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "33b26b0a-9223-4fb1-b2a8-766c6f830cf8",
+      "description": "Versement d'un capital en cas de décès du salarié, décès simultané du salarié et de son conjoint, ou invalidité absolue et définitive du salarié.",
+      "confidence": 0.8
+    },
+    "guarantee_3": {
+      "node_id": "guarantee_3",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "Dans la limite de 100 % du PMSS en vigueur au moment du décès",
+      "result_conditions": [
+        "Sous condition d’avoir supporté les frais"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "2370512e-6c97-43d4-ac2c-17c47bca2e1b",
+      "description": "Versement d'une indemnité funéraire en cas de décès du conjoint, cocontractant de PACS, concubin (justifiant d'au moins 2 ans de vie commune) ou d'un enfant à charge.",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:22:49.645812",
+  "validated": false
+}

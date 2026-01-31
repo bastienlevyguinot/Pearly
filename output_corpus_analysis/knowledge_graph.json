@@ -1,0 +1,5190 @@
+{
+  "nodes": [
+    {
+      "id": "agrica",
+      "type": "organization",
+      "label": "AGRICA",
+      "properties": {
+        "description": "Groupe de protection sociale du monde agricole"
+      }
+    },
+    {
+      "id": "product_186dd38d",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)",
+        "doc_type": "Barème de cotisations",
+        "effective_date": "01/01/2022",
+        "source": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf"
+      }
+    },
+    {
+      "id": "guarantee_59db3567",
+      "type": "guarantee",
+      "label": "Prévoyance (Décès)",
+      "properties": {
+        "full_name": "Prévoyance (Décès)",
+        "description": "Capital Décès (diverses formules : 50% à 250% du salaire annuel brut), majoration enfant, doublement en cas d'accident, garantie double effet",
+        "amount": "Formule 1: 1,00% du SAB, Formule 2+: 0,80% du SAB, Formule 2: 0,60% du SAB, Formule 3: 0,40% du SAB, Formule 4: 0,06% du SAB"
+      }
+    },
+    {
+      "id": "guarantee_8c20ccc2",
+      "type": "guarantee",
+      "label": "Incapacité temporaire de travail",
+      "properties": {
+        "full_name": "Incapacité temporaire de travail",
+        "description": "Versement d'indemnités journalières dès le 1er jour d'arrêt",
+        "amount": "0,19% TA et 0,22% TB/TC"
+      }
+    },
+    {
+      "id": "guarantee_d280c67a",
+      "type": "guarantee",
+      "label": "Rente de conjoint OCIRP",
+      "properties": {
+        "full_name": "Rente de conjoint OCIRP",
+        "description": "Rente temporaire, rente viagère, majoration enfant ou rente d'orphelin, capital substitutif (sous conditions)",
+        "amount": "Formule 1: 0,63% du SAB TA/TB/TC, Formule 2: 0,53% du SAB TA/TB/TC, Formule 3: 0,39% du SAB TA/TB/TC, Formule 4: 0,27% du SAB TA/TB/TC, Formule 5: 0,15% du SAB TA/TB/TC"
+      }
+    },
+    {
+      "id": "guarantee_c234bb81",
+      "type": "guarantee",
+      "label": "Frais de Santé",
+      "properties": {
+        "full_name": "Frais de Santé",
+        "description": "Modules Soins, Hospitalisation et Transports, Optique, Dentaire",
+        "amount": "Forfait 10 €/mois/famille (Module Soins), Forfait 16 €/mois/famille (Modules Soins + Hospitalisation et Transports, Soins + Optique, Soins + Dentaire), Forfait 25 €/mois/famille (Tous les modules)"
+      }
+    },
+    {
+      "id": "guarantee_36ec722f",
+      "type": "guarantee",
+      "label": "Retraite Supplémentaire",
+      "properties": {
+        "full_name": "Retraite Supplémentaire",
+        "description": "Versement d'une rente viagère au départ à la retraite, réversible en cas de décès",
+        "amount": "A définir selon le choix du taux de cotisation"
+      }
+    },
+    {
+      "id": "product_f9d6922c",
+      "type": "product",
+      "label": "Régime de protection sociale complémentaire (prévoyance, santé, retraite supplém",
+      "properties": {
+        "full_name": "Régime de protection sociale complémentaire (prévoyance, santé, retraite supplémentaire) des ingénieurs et cadres des entreprises et exploitations de la production agricole - Convention Collective Nationale du 2 avril 1952 (Avenant 51)",
+        "doc_type": "Conditions Générales",
+        "effective_date": "1er janvier 2022",
+        "source": "202201_CG_CCN 52_PREV SANTE_Ref314.pdf"
+      }
+    },
+    {
+      "id": "guarantee_600a1ab3",
+      "type": "guarantee",
+      "label": "Prévoyance",
+      "properties": {
+        "full_name": "Prévoyance",
+        "description": "Incapacité temporaire de travail, incapacité permanente de travail, capital décès, rente éducation, indemnité frais d'obsèques, portabilité des droits",
+        "amount": "Non spécifié dans l'extrait"
+      }
+    },
+    {
+      "id": "guarantee_733c9fda",
+      "type": "guarantee",
+      "label": "Frais de santé",
+      "properties": {
+        "full_name": "Frais de santé",
+        "description": "Garantie complémentaire frais de santé (détails dans le Titre 10)",
+        "amount": "Non spécifié ici"
+      }
+    },
+    {
+      "id": "guarantee_1741ec6e",
+      "type": "guarantee",
+      "label": "Assistance",
+      "properties": {
+        "full_name": "Assistance",
+        "description": "Garantie assistance (détails au Titre 12)",
+        "amount": "Non spécifié"
+      }
+    },
+    {
+      "id": "exclusion_34445ecd",
+      "type": "exclusion",
+      "label": "Exclusions des garanties de prévoyance (section 5....",
+      "properties": {
+        "full_text": "Exclusions des garanties de prévoyance (section 5.11)"
+      }
+    },
+    {
+      "id": "exclusion_81587efd",
+      "type": "exclusion",
+      "label": "Limites et exclusions de la garantie frais de sant...",
+      "properties": {
+        "full_text": "Limites et exclusions de la garantie frais de santé (section 6.4)"
+      }
+    },
+    {
+      "id": "product_a2c2787e",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+        "doc_type": "Notice d'Information",
+        "effective_date": "",
+        "source": "202201_NI_CCN 52_PREV SANTE_Ref31.pdf"
+      }
+    },
+    {
+      "id": "guarantee_ebd4d5e3",
+      "type": "guarantee",
+      "label": "Incapacité Temporaire de Travail",
+      "properties": {
+        "full_name": "Incapacité Temporaire de Travail",
+        "description": "Versement d'une indemnité journalière complémentaire en cas d'incapacité temporaire de travail suite à maladie, accident, maternité, etc.",
+        "amount": "25% de la fraction du salaire journalier brut <= plafond SS; 70% de la fraction > plafond SS"
+      }
+    },
+    {
+      "id": "guarantee_95821885",
+      "type": "guarantee",
+      "label": "Incapacité Permanente de Travail",
+      "properties": {
+        "full_name": "Incapacité Permanente de Travail",
+        "description": "Versement d'une pension complémentaire en cas d'invalidité (cat. 2 ou 3) ou rente AT/MP (taux >= 66.66%).",
+        "amount": "40% de la fraction du salaire annuel brut <= plafond SS; 90% de la fraction > plafond SS"
+      }
+    },
+    {
+      "id": "guarantee_8bee3cdf",
+      "type": "guarantee",
+      "label": "Capital Décès",
+      "properties": {
+        "full_name": "Capital Décès",
+        "description": "Versement d'un capital en cas de décès du salarié.",
+        "amount": null
+      }
+    },
+    {
+      "id": "guarantee_4aa3e4e9",
+      "type": "guarantee",
+      "label": "Rente d'Education",
+      "properties": {
+        "full_name": "Rente d'Education",
+        "description": "Versement d'une rente pour les enfants à charge en cas de décès du salarié.",
+        "amount": null
+      }
+    },
+    {
+      "id": "guarantee_f32a3eda",
+      "type": "guarantee",
+      "label": "Indemnité Frais d'Obsèques",
+      "properties": {
+        "full_name": "Indemnité Frais d'Obsèques",
+        "description": "Versement d'une indemnité pour les frais d'obsèques.",
+        "amount": null
+      }
+    },
+    {
+      "id": "guarantee_07e1247e",
+      "type": "guarantee",
+      "label": "Garantie Frais de Santé",
+      "properties": {
+        "full_name": "Garantie Frais de Santé",
+        "description": "Remboursement des frais de santé complémentaires.",
+        "amount": "Voir Tableaux de Garantie"
+      }
+    },
+    {
+      "id": "guarantee_5bae325a",
+      "type": "guarantee",
+      "label": "Garantie Assistance",
+      "properties": {
+        "full_name": "Garantie Assistance",
+        "description": "Services d'assistance.",
+        "amount": "Voir Titre 11"
+      }
+    },
+    {
+      "id": "exclusion_33eef91d",
+      "type": "exclusion",
+      "label": "Exclusions des garanties de prévoyance (Titre 3.11...",
+      "properties": {
+        "full_text": "Exclusions des garanties de prévoyance (Titre 3.11)"
+      }
+    },
+    {
+      "id": "exclusion_f48cd592",
+      "type": "exclusion",
+      "label": "Limites et exclusions de la garantie frais de sant...",
+      "properties": {
+        "full_text": "Limites et exclusions de la garantie frais de santé (Titre 4.5)"
+      }
+    },
+    {
+      "id": "product_2d06fcc1",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 - Avenant 51",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 - Avenant 51",
+        "doc_type": "Tableau Garanties",
+        "effective_date": "1er Janvier 2022",
+        "source": "202201_TG_CCN52 Av51_Ref131.pdf"
+      }
+    },
+    {
+      "id": "guarantee_2c042589",
+      "type": "guarantee",
+      "label": "Incapacité Temporaire de Travail (Maladie Professionnelle, A",
+      "properties": {
+        "full_name": "Incapacité Temporaire de Travail (Maladie Professionnelle, Accident du Travail, Maternité)",
+        "description": "Indemnité journalière complémentaire",
+        "amount": "25 % du SAB* Tranche A + 70 % du SAB* au-delà (Tranche B/C) en cas de maladie ou accident de la vie privée, à compter du 4ème jour d'arrêt"
+      }
+    },
+    {
+      "id": "guarantee_70292232",
+      "type": "guarantee",
+      "label": "Incapacité Permanente de Travail (Non Professionnelle Catégo",
+      "properties": {
+        "full_name": "Incapacité Permanente de Travail (Non Professionnelle Catégorie 2 ou 3)",
+        "description": "Pension d'invalidité complémentaire",
+        "amount": "40 % du SAB* Tranche A + 90 % du SAB* au-delà (Tranche B/C)"
+      }
+    },
+    {
+      "id": "guarantee_2c918e46",
+      "type": "guarantee",
+      "label": "Incapacité Permanente de Travail (Professionnelle, taux > 66",
+      "properties": {
+        "full_name": "Incapacité Permanente de Travail (Professionnelle, taux > 66.66%)",
+        "description": "Pension d'invalidité complémentaire",
+        "amount": "40 % du SAB* Tranche A + 90 % du SAB* au-delà (Tranche B/C)"
+      }
+    },
+    {
+      "id": "guarantee_0fe5e92a",
+      "type": "guarantee",
+      "label": "Décès du Salarié",
+      "properties": {
+        "full_name": "Décès du Salarié",
+        "description": "Capital Décès",
+        "amount": "Capital de base ==> 150% du SAB*, Majorations familiales ==> 25 % du SAB* par enfant à charge ==> 50 % du SAB* pour le conjoint, cocontractant d'un PACS ou concubin"
+      }
+    },
+    {
+      "id": "guarantee_b22e250f",
+      "type": "guarantee",
+      "label": "Invalidité Absolue et Définitive du Salarié",
+      "properties": {
+        "full_name": "Invalidité Absolue et Définitive du Salarié",
+        "description": "Capital Décès (versement anticipé)",
+        "amount": "Versement anticipé du capital de base (en une seule fois)"
+      }
+    },
+    {
+      "id": "guarantee_7c1a69b9",
+      "type": "guarantee",
+      "label": "Décès Salarié/Conjoint/Enfant",
+      "properties": {
+        "full_name": "Décès Salarié/Conjoint/Enfant",
+        "description": "Indemnité Frais d'Obsèques",
+        "amount": "Remboursement des frais réellement engagés dans la limite de 100 % du PMSS***"
+      }
+    },
+    {
+      "id": "guarantee_46b68577",
+      "type": "guarantee",
+      "label": "Soins Courants (Médecins Généralistes Adhérents DPTM)",
+      "properties": {
+        "full_name": "Soins Courants (Médecins Généralistes Adhérents DPTM)",
+        "description": "Remboursement total",
+        "amount": "400% BR"
+      }
+    },
+    {
+      "id": "guarantee_d41cea73",
+      "type": "guarantee",
+      "label": "Soins Courants (Honoraires paramédicaux)",
+      "properties": {
+        "full_name": "Soins Courants (Honoraires paramédicaux)",
+        "description": "Remboursement total",
+        "amount": "100%FR"
+      }
+    },
+    {
+      "id": "guarantee_5f342347",
+      "type": "guarantee",
+      "label": "Honoraires médecines douces",
+      "properties": {
+        "full_name": "Honoraires médecines douces",
+        "description": "Remboursement",
+        "amount": "50 €/séance limité à 4 séances/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_02118b9c",
+      "type": "guarantee",
+      "label": "Pharmacie prescrite non remboursée",
+      "properties": {
+        "full_name": "Pharmacie prescrite non remboursée",
+        "description": "Remboursement",
+        "amount": "50 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_1b2a099f",
+      "type": "guarantee",
+      "label": "Chambre particulière (hors maternité et psychiatrie)",
+      "properties": {
+        "full_name": "Chambre particulière (hors maternité et psychiatrie)",
+        "description": "Remboursement",
+        "amount": "100 %FR/jour limité à 180 jours/an/bénéficiaire ou 90 %FR/jour limité à 180 jours/an/ bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_8ed4792f",
+      "type": "guarantee",
+      "label": "Maternité",
+      "properties": {
+        "full_name": "Maternité",
+        "description": "Remboursement",
+        "amount": "1/3 du PMSS"
+      }
+    },
+    {
+      "id": "guarantee_1d255ffc",
+      "type": "guarantee",
+      "label": "Prime de maternité ou d'adoption",
+      "properties": {
+        "full_name": "Prime de maternité ou d'adoption",
+        "description": "Remboursement",
+        "amount": "210 € pour les 2 premiers enfants et 310 € à partir du 3 ème"
+      }
+    },
+    {
+      "id": "guarantee_6d90deb0",
+      "type": "guarantee",
+      "label": "Lentilles non remboursées par le régime de base",
+      "properties": {
+        "full_name": "Lentilles non remboursées par le régime de base",
+        "description": "Remboursement",
+        "amount": "470 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_a419f73a",
+      "type": "guarantee",
+      "label": "Chirurgie réfractive cornéenne de l'œil (par œil)",
+      "properties": {
+        "full_name": "Chirurgie réfractive cornéenne de l'œil (par œil)",
+        "description": "Remboursement",
+        "amount": "1000 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_ff4c6093",
+      "type": "guarantee",
+      "label": "Aides auditives Classe II prises en charge par le régime de ",
+      "properties": {
+        "full_name": "Aides auditives Classe II prises en charge par le régime de base",
+        "description": "Remboursement",
+        "amount": "1 700 € - RO/Oreille"
+      }
+    },
+    {
+      "id": "exclusion_13656066",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non-respect du parc...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d'honoraires autorisés)"
+      }
+    },
+    {
+      "id": "exclusion_e75716d9",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et les franchises médica...",
+      "properties": {
+        "full_text": "Participation forfaitaire et les franchises médicales mentionnées à l'article L.160-13 du Code de la Sécurité sociale"
+      }
+    },
+    {
+      "id": "exclusion_90e0de29",
+      "type": "exclusion",
+      "label": "Cures thermales, médicaments à service médical ren...",
+      "properties": {
+        "full_text": "Cures thermales, médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (pour le ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_d02887a8",
+      "type": "exclusion",
+      "label": "Dépassements d'honoraires des médecins non adhéren...",
+      "properties": {
+        "full_text": "Dépassements d'honoraires des médecins non adhérents à l'un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) (restriction, pas exclusion totale)"
+      }
+    },
+    {
+      "id": "product_6ef6d297",
+      "type": "product",
+      "label": "Complémentaire santé (contrat responsable)",
+      "properties": {
+        "full_name": "Complémentaire santé (contrat responsable)",
+        "doc_type": "Information sur les frais de gestion et prestations",
+        "effective_date": "",
+        "source": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.pdf"
+      }
+    },
+    {
+      "id": "product_7bbe56da",
+      "type": "product",
+      "label": "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de",
+      "properties": {
+        "full_name": "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de 1952, Avenant 52)",
+        "doc_type": "Conditions Générales valant Notice d'Information",
+        "effective_date": "",
+        "source": "202410_CCN 52_CG valant NI_118.pdf"
+      }
+    },
+    {
+      "id": "guarantee_6afb093f",
+      "type": "guarantee",
+      "label": "Remboursement des frais de santé",
+      "properties": {
+        "full_name": "Remboursement des frais de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé engagées, en complétant les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais réellement engagés.",
+        "amount": "Voir tableaux de garanties"
+      }
+    },
+    {
+      "id": "guarantee_90165ff0",
+      "type": "guarantee",
+      "label": "Réseau de soins Carte Blanche Partenaires",
+      "properties": {
+        "full_name": "Réseau de soins Carte Blanche Partenaires",
+        "description": "Accès aux services du réseau de soins Carte Blanche Partenaires.",
+        "amount": null
+      }
+    },
+    {
+      "id": "guarantee_74bba3cf",
+      "type": "guarantee",
+      "label": "Prise en charge intégrale du ticket modérateur",
+      "properties": {
+        "full_name": "Prise en charge intégrale du ticket modérateur",
+        "description": "Pour l'ensemble des dépenses de santé remboursées par le régime de base, sauf exceptions (cure thermale, médicaments SMR faible ou modéré, homéopathie)",
+        "amount": "Intégralité"
+      }
+    },
+    {
+      "id": "guarantee_04af1d94",
+      "type": "guarantee",
+      "label": "Prise en charge forfait patient urgences (FPU)",
+      "properties": {
+        "full_name": "Prise en charge forfait patient urgences (FPU)",
+        "description": "Prise en charge du forfait patient urgences",
+        "amount": "Intégralité"
+      }
+    },
+    {
+      "id": "exclusion_ab67cf3f",
+      "type": "exclusion",
+      "label": "Frais engagés avant la date d'entrée en vigueur ou...",
+      "properties": {
+        "full_text": "Frais engagés avant la date d'entrée en vigueur ou après la cessation de la garantie."
+      }
+    },
+    {
+      "id": "exclusion_4c9e7db0",
+      "type": "exclusion",
+      "label": "Frais résultant d'actes non pris en charge par le ...",
+      "properties": {
+        "full_text": "Frais résultant d'actes non pris en charge par le régime de base, sauf exceptions prévues au tableau de garanties."
+      }
+    },
+    {
+      "id": "exclusion_e5c8538f",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non-respect du parc...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non-respect du parcours de soins."
+      }
+    },
+    {
+      "id": "exclusion_7c2c6d27",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et franchises médicales.",
+      "properties": {
+        "full_text": "Participation forfaitaire et franchises médicales."
+      }
+    },
+    {
+      "id": "exclusion_dac69766",
+      "type": "exclusion",
+      "label": "Forfait journalier hospitalier des établissements ...",
+      "properties": {
+        "full_text": "Forfait journalier hospitalier des établissements médico-sociaux."
+      }
+    },
+    {
+      "id": "product_3c389c81",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 - Loi Évin",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 - Loi Évin",
+        "doc_type": "Tableau de Garanties",
+        "effective_date": "1er Octobre 2024",
+        "source": "202410_CCN 52_TG BAR_EVIN_177.pdf"
+      }
+    },
+    {
+      "id": "guarantee_ee95942e",
+      "type": "guarantee",
+      "label": "Honoraires des médecins généralistes non adhérents au DPTM (",
+      "properties": {
+        "full_name": "Honoraires des médecins généralistes non adhérents au DPTM (Soins courants)",
+        "description": "Remboursement du régime de base",
+        "amount": "70 % BR (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_cfc42de0",
+      "type": "guarantee",
+      "label": "Consultation psychologue (dispositif MonPsy)",
+      "properties": {
+        "full_name": "Consultation psychologue (dispositif MonPsy)",
+        "description": "Dans la limite de 8 séances/an",
+        "amount": "60 % BR (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_45ec30e2",
+      "type": "guarantee",
+      "label": "Frais de séjour (Hospitalisation)",
+      "properties": {
+        "full_name": "Frais de séjour (Hospitalisation)",
+        "description": "Remboursement complémentaire SOCLE",
+        "amount": "330 % BR (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_1edaf30f",
+      "type": "guarantee",
+      "label": "Equipement : 2 verres + monture (Optique)",
+      "properties": {
+        "full_name": "Equipement : 2 verres + monture (Optique)",
+        "description": "Remboursement complémentaire SOCLE. 1 équipement par bénéficiaire et pour 2 ans (7). Maximum: 100€ pour la monture de classe B et 30€ pour la monture de classe A",
+        "amount": "Voir description (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_4e322a5c",
+      "type": "guarantee",
+      "label": "Prothèses (hors 100% Santé): -Prothèses à honoraires maîtris",
+      "properties": {
+        "full_name": "Prothèses (hors 100% Santé): -Prothèses à honoraires maîtrisés (Dentaire)",
+        "description": "Remboursement complémentaire SOCLE",
+        "amount": "420%BR (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_15c99709",
+      "type": "guarantee",
+      "label": "Aides auditives Classe Il prises en charge par le régime de ",
+      "properties": {
+        "full_name": "Aides auditives Classe Il prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement complémentaire SOCLE",
+        "amount": "1700€ -RO / Oreille (Hors Alsace Moselle)"
+      }
+    },
+    {
+      "id": "exclusion_168b6bf5",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et les franchises médica...",
+      "properties": {
+        "full_text": "Participation forfaitaire et les franchises médicales mentionnées à l' article L.160-13 du Code de la Sécurité sociale."
+      }
+    },
+    {
+      "id": "exclusion_c492a140",
+      "type": "exclusion",
+      "label": "Cures thermales (sauf exceptions pour la prise en ...",
+      "properties": {
+        "full_text": "Cures thermales (sauf exceptions pour la prise en charge du ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_98f6e17d",
+      "type": "exclusion",
+      "label": "Médicaments à service médical rendu faible ou modé...",
+      "properties": {
+        "full_text": "Médicaments à service médical rendu faible ou modéré (sauf exceptions pour la prise en charge du ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_0bdbbdcc",
+      "type": "exclusion",
+      "label": "Médicaments homéopathiques (sauf exceptions pour l...",
+      "properties": {
+        "full_text": "Médicaments homéopathiques (sauf exceptions pour la prise en charge du ticket modérateur)"
+      }
+    },
+    {
+      "id": "product_dd75e3b7",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retrait",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)",
+        "doc_type": "Barème des cotisations",
+        "effective_date": "01/01/2022",
+        "source": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt"
+      }
+    },
+    {
+      "id": "guarantee_e323bc03",
+      "type": "guarantee",
+      "label": "Santé + (Modules Soins, Hospitalisation, Optique, Dentaire)",
+      "properties": {
+        "full_name": "Santé + (Modules Soins, Hospitalisation, Optique, Dentaire)",
+        "description": "Différents modules optionnels pour renforcer la couverture santé.",
+        "amount": "Forfait de 10€ à 25€/mois/famille selon les modules choisis"
+      }
+    },
+    {
+      "id": "product_f2b74d62",
+      "type": "product",
+      "label": "Régime de protection sociale complémentaire des ingénieurs et cadres des entrepr",
+      "properties": {
+        "full_name": "Régime de protection sociale complémentaire des ingénieurs et cadres des entreprises et exploitations de la production agricole (Convention Collective Nationale du 2 avril 1952)",
+        "doc_type": "Conditions Générales",
+        "effective_date": "1er janvier 2022",
+        "source": "202201_CG_CCN 52_PREV SANTE_Ref314.txt"
+      }
+    },
+    {
+      "id": "guarantee_bf2dfa1f",
+      "type": "guarantee",
+      "label": "Rente Education",
+      "properties": {
+        "full_name": "Rente Education",
+        "description": "Versement d'une rente pour l'éducation des enfants en cas de décès du participant.",
+        "amount": "Non spécifié"
+      }
+    },
+    {
+      "id": "exclusion_38951716",
+      "type": "exclusion",
+      "label": "Exclusions des garanties de prévoyance (non détail...",
+      "properties": {
+        "full_text": "Exclusions des garanties de prévoyance (non détaillées)"
+      }
+    },
+    {
+      "id": "exclusion_0b5b3875",
+      "type": "exclusion",
+      "label": "Limites et exclusions de la garantie frais de sant...",
+      "properties": {
+        "full_text": "Limites et exclusions de la garantie frais de santé (non détaillées)"
+      }
+    },
+    {
+      "id": "product_6da23792",
+      "type": "product",
+      "label": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+      "properties": {
+        "full_name": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+        "doc_type": "Notice d'Information",
+        "effective_date": "",
+        "source": "202201_NI_CCN 52_PREV SANTE_Ref31.txt"
+      }
+    },
+    {
+      "id": "guarantee_3cf45a21",
+      "type": "guarantee",
+      "label": "Rente d'Éducation",
+      "properties": {
+        "full_name": "Rente d'Éducation",
+        "description": "Versement d'une rente aux enfants à charge en cas de décès du salarié.",
+        "amount": null
+      }
+    },
+    {
+      "id": "exclusion_ea1dbe9f",
+      "type": "exclusion",
+      "label": "Exclusions des garanties de prévoyance (mentionnée...",
+      "properties": {
+        "full_text": "Exclusions des garanties de prévoyance (mentionnée sans détail)"
+      }
+    },
+    {
+      "id": "exclusion_f460131d",
+      "type": "exclusion",
+      "label": "Limites et exclusions de la garantie Frais de Sant...",
+      "properties": {
+        "full_text": "Limites et exclusions de la garantie Frais de Santé (mentionnée sans détail)"
+      }
+    },
+    {
+      "id": "exclusion_7907be3d",
+      "type": "exclusion",
+      "label": "Refus de se soumettre aux contrôles médicaux",
+      "properties": {
+        "full_text": "Refus de se soumettre aux contrôles médicaux"
+      }
+    },
+    {
+      "id": "exclusion_afbf4699",
+      "type": "exclusion",
+      "label": "Utilisation de documents inexacts",
+      "properties": {
+        "full_text": "Utilisation de documents inexacts"
+      }
+    },
+    {
+      "id": "exclusion_546087dc",
+      "type": "exclusion",
+      "label": "Fausses déclarations",
+      "properties": {
+        "full_text": "Fausses déclarations"
+      }
+    },
+    {
+      "id": "product_987747bb",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 – Avenant 51",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 – Avenant 51",
+        "doc_type": "Tableau Garanties",
+        "effective_date": "1er janvier 2022",
+        "source": "202201_TG_CCN52 Av51_Ref131.txt"
+      }
+    },
+    {
+      "id": "guarantee_41fff7da",
+      "type": "guarantee",
+      "label": "Incapacité Temporaire de Travail (Maladie ou Accident de la ",
+      "properties": {
+        "full_name": "Incapacité Temporaire de Travail (Maladie ou Accident de la Vie Privée)",
+        "description": "Indemnité journalière complémentaire",
+        "amount": "25% du SAB Tranche A, 70% du SAB au-delà (Tranche B/C)"
+      }
+    },
+    {
+      "id": "guarantee_68c94d3f",
+      "type": "guarantee",
+      "label": "Incapacité Permanente de Travail non professionnelle (Catégo",
+      "properties": {
+        "full_name": "Incapacité Permanente de Travail non professionnelle (Catégorie 2 ou 3)",
+        "description": "Pension d'invalidité complémentaire",
+        "amount": "40% du SAB Tranche A, 90% du SAB au-delà (Tranche B/C)"
+      }
+    },
+    {
+      "id": "guarantee_a024fc28",
+      "type": "guarantee",
+      "label": "Incapacité Permanente de Travail Professionnelle (taux > 66.",
+      "properties": {
+        "full_name": "Incapacité Permanente de Travail Professionnelle (taux > 66.66%)",
+        "description": "Pension d'invalidité complémentaire",
+        "amount": "40% du SAB Tranche A, 90% du SAB au-delà (Tranche B/C)"
+      }
+    },
+    {
+      "id": "guarantee_bba7f3c1",
+      "type": "guarantee",
+      "label": "Décès simultané",
+      "properties": {
+        "full_name": "Décès simultané",
+        "description": "Double effet",
+        "amount": "100% du capital décès"
+      }
+    },
+    {
+      "id": "guarantee_024aa0a9",
+      "type": "guarantee",
+      "label": "Décès (salarié, conjoint, enfant)",
+      "properties": {
+        "full_name": "Décès (salarié, conjoint, enfant)",
+        "description": "Indemnité Frais d'Obsèques",
+        "amount": "Remboursement des frais réels dans la limite de 100% du PMSS"
+      }
+    },
+    {
+      "id": "guarantee_7a72ef7c",
+      "type": "guarantee",
+      "label": "Soins Courants : Honoraires médicaux généralistes (DPTM)",
+      "properties": {
+        "full_name": "Soins Courants : Honoraires médicaux généralistes (DPTM)",
+        "description": "Remboursement",
+        "amount": "400% BR"
+      }
+    },
+    {
+      "id": "guarantee_04705f11",
+      "type": "guarantee",
+      "label": "Soins Courants : Honoraires paramédicaux",
+      "properties": {
+        "full_name": "Soins Courants : Honoraires paramédicaux",
+        "description": "Remboursement",
+        "amount": "100% FR"
+      }
+    },
+    {
+      "id": "guarantee_e11c9964",
+      "type": "guarantee",
+      "label": "Soins Courants : Médecines Douces",
+      "properties": {
+        "full_name": "Soins Courants : Médecines Douces",
+        "description": "Remboursement",
+        "amount": "50 €/séance limité à 4 séances/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_2a1d3d6d",
+      "type": "guarantee",
+      "label": "Médicaments à service médical rendu \"majeur ou important\"",
+      "properties": {
+        "full_name": "Médicaments à service médical rendu \"majeur ou important\"",
+        "description": "Remboursement",
+        "amount": "100% BR"
+      }
+    },
+    {
+      "id": "guarantee_87c5292f",
+      "type": "guarantee",
+      "label": "Hospitalisation : Frais de Séjour",
+      "properties": {
+        "full_name": "Hospitalisation : Frais de Séjour",
+        "description": "Remboursement",
+        "amount": "200% BR"
+      }
+    },
+    {
+      "id": "guarantee_226d97c5",
+      "type": "guarantee",
+      "label": "Hospitalisation : Chambre particulière",
+      "properties": {
+        "full_name": "Hospitalisation : Chambre particulière",
+        "description": "Remboursement",
+        "amount": "100% FR/jour limité à 180 jours/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_cd3afa3a",
+      "type": "guarantee",
+      "label": "Optique : Équipements 100% Santé (Classe A)",
+      "properties": {
+        "full_name": "Optique : Équipements 100% Santé (Classe A)",
+        "description": "Remboursement",
+        "amount": "100% FR"
+      }
+    },
+    {
+      "id": "guarantee_50dc0481",
+      "type": "guarantee",
+      "label": "Optique : Monture + 2 verres simples Classe B",
+      "properties": {
+        "full_name": "Optique : Monture + 2 verres simples Classe B",
+        "description": "Remboursement",
+        "amount": "420 €"
+      }
+    },
+    {
+      "id": "guarantee_d599c87d",
+      "type": "guarantee",
+      "label": "Chirurgie réfractive cornéenne de l'œil",
+      "properties": {
+        "full_name": "Chirurgie réfractive cornéenne de l'œil",
+        "description": "Remboursement",
+        "amount": "1 000 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_05811dca",
+      "type": "guarantee",
+      "label": "Dentaire : Soins et prothèses 100% Santé",
+      "properties": {
+        "full_name": "Dentaire : Soins et prothèses 100% Santé",
+        "description": "Remboursement",
+        "amount": "100% FR"
+      }
+    },
+    {
+      "id": "guarantee_aec103b6",
+      "type": "guarantee",
+      "label": "Prothèses à honoraires libres",
+      "properties": {
+        "full_name": "Prothèses à honoraires libres",
+        "description": "Remboursement",
+        "amount": "480% BR"
+      }
+    },
+    {
+      "id": "guarantee_07f17380",
+      "type": "guarantee",
+      "label": "Orthodontie remboursée par le régime de base",
+      "properties": {
+        "full_name": "Orthodontie remboursée par le régime de base",
+        "description": "Remboursement",
+        "amount": "400% BR"
+      }
+    },
+    {
+      "id": "guarantee_e5b5eba1",
+      "type": "guarantee",
+      "label": "Orthodontie non remboursée par le régime de base",
+      "properties": {
+        "full_name": "Orthodontie non remboursée par le régime de base",
+        "description": "Remboursement",
+        "amount": "Crédit de 400 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_bc69cb9b",
+      "type": "guarantee",
+      "label": "Implantologie (hors couronne implanto-portée)",
+      "properties": {
+        "full_name": "Implantologie (hors couronne implanto-portée)",
+        "description": "Remboursement",
+        "amount": "Crédit de 1 000 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_b24d70ea",
+      "type": "guarantee",
+      "label": "Aides auditives Classe II ",
+      "properties": {
+        "full_name": "Aides auditives Classe II ",
+        "description": "Remboursement",
+        "amount": "1 700 €"
+      }
+    },
+    {
+      "id": "guarantee_0bc3d3e3",
+      "type": "guarantee",
+      "label": "Cures thermales : Frais de soins et de séjour",
+      "properties": {
+        "full_name": "Cures thermales : Frais de soins et de séjour",
+        "description": "Remboursement",
+        "amount": "100% BR + Crédit de 195 €/an/bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_4b0ccd99",
+      "type": "guarantee",
+      "label": "Transports remboursés par le régime de base",
+      "properties": {
+        "full_name": "Transports remboursés par le régime de base",
+        "description": "Remboursement",
+        "amount": "200% BR"
+      }
+    },
+    {
+      "id": "exclusion_d0de07d9",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non-respect du parc...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non-respect du parcours de soins"
+      }
+    },
+    {
+      "id": "exclusion_d0db67a4",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et franchises médicales ...",
+      "properties": {
+        "full_text": "Participation forfaitaire et franchises médicales (L.160-13 Code Sécurité Sociale)"
+      }
+    },
+    {
+      "id": "exclusion_75e13ea1",
+      "type": "exclusion",
+      "label": "Cures thermales (ticket modérateur)",
+      "properties": {
+        "full_text": "Cures thermales (ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_3b8ee4bf",
+      "type": "exclusion",
+      "label": "Médicaments à service médical rendu faible ou modé...",
+      "properties": {
+        "full_text": "Médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_9d4d1e1c",
+      "type": "exclusion",
+      "label": "Dépassements d'honoraires des médecins non adhéren...",
+      "properties": {
+        "full_text": "Dépassements d'honoraires des médecins non adhérents à l'un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO)"
+      }
+    },
+    {
+      "id": "product_8124b45c",
+      "type": "product",
+      "label": "Complémentaires santé CPCEA",
+      "properties": {
+        "full_name": "Complémentaires santé CPCEA",
+        "doc_type": "Information sur les frais de gestion et les prestations des complémentaires santé",
+        "effective_date": "01/01/2024",
+        "source": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt"
+      }
+    },
+    {
+      "id": "product_1ecea697",
+      "type": "product",
+      "label": "Contrat individuel complémentaire santé Evin (Avenant 52)",
+      "properties": {
+        "full_name": "Contrat individuel complémentaire santé Evin (Avenant 52)",
+        "doc_type": "Conditions Générales valant Notice d'Information",
+        "effective_date": "",
+        "source": "202410_CCN 52_CG valant NI_118.txt"
+      }
+    },
+    {
+      "id": "guarantee_c86ffd55",
+      "type": "guarantee",
+      "label": "Forfait Patient Urgences (FPU)",
+      "properties": {
+        "full_name": "Forfait Patient Urgences (FPU)",
+        "description": "Prise en charge intégrale.",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "guarantee_726e426b",
+      "type": "guarantee",
+      "label": "Participation Forfaitaire Actes Lourds",
+      "properties": {
+        "full_name": "Participation Forfaitaire Actes Lourds",
+        "description": "Prise en charge intégrale.",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "guarantee_7dd8dab3",
+      "type": "guarantee",
+      "label": "Forfait Journalier Hospitalier",
+      "properties": {
+        "full_name": "Forfait Journalier Hospitalier",
+        "description": "Prise en charge intégrale, sans limitation de durée (sauf établissements médico-sociaux).",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "guarantee_fe979c5e",
+      "type": "guarantee",
+      "label": "Equipements Panier 100% Santé (Optique, Audiologie, Dentaire",
+      "properties": {
+        "full_name": "Equipements Panier 100% Santé (Optique, Audiologie, Dentaire)",
+        "description": "Prise en charge intégrale des frais exposés en sus des tarifs de responsabilité",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "exclusion_fed029b8",
+      "type": "exclusion",
+      "label": "Frais engagés avant l'entrée en vigueur ou après l...",
+      "properties": {
+        "full_text": "Frais engagés avant l'entrée en vigueur ou après la cessation de la garantie."
+      }
+    },
+    {
+      "id": "exclusion_051e2518",
+      "type": "exclusion",
+      "label": "Actes non pris en charge par le régime de base (sa...",
+      "properties": {
+        "full_text": "Actes non pris en charge par le régime de base (sauf exceptions prévues)."
+      }
+    },
+    {
+      "id": "exclusion_5ecc933d",
+      "type": "exclusion",
+      "label": "Pénalités pour non-respect du parcours de soins.",
+      "properties": {
+        "full_text": "Pénalités pour non-respect du parcours de soins."
+      }
+    },
+    {
+      "id": "exclusion_53041719",
+      "type": "exclusion",
+      "label": "Forfait journalier hospitalier des établissements ...",
+      "properties": {
+        "full_text": "Forfait journalier hospitalier des établissements médico-sociaux"
+      }
+    },
+    {
+      "id": "product_3384d2cb",
+      "type": "product",
+      "label": "Convention Collective Nationale de 1952 – Loi Évin",
+      "properties": {
+        "full_name": "Convention Collective Nationale de 1952 – Loi Évin",
+        "doc_type": "Tableau des Garanties et Barème de Cotisations",
+        "effective_date": "1er Octobre 2024",
+        "source": "202410_CCN 52_TG BAR_EVIN_177.txt"
+      }
+    },
+    {
+      "id": "guarantee_709ac427",
+      "type": "guarantee",
+      "label": "Optique - Equipement 100% Santé (Classe A)",
+      "properties": {
+        "full_name": "Optique - Equipement 100% Santé (Classe A)",
+        "description": "Equipement : 2 verres + monture",
+        "amount": "Remboursement du régime de base inclus. 1 équipement par bénéficiaire et pour 2 ans (7). Maximum: 100€ pour la monture de classe B et 30€ pour la monture de classe A"
+      }
+    },
+    {
+      "id": "guarantee_78dc0e85",
+      "type": "guarantee",
+      "label": "Optique - Autres équipements - Monture Classe B + 2 verres C",
+      "properties": {
+        "full_name": "Optique - Autres équipements - Monture Classe B + 2 verres Classe A",
+        "description": null,
+        "amount": "Frais réels - RO"
+      }
+    },
+    {
+      "id": "guarantee_051f2908",
+      "type": "guarantee",
+      "label": "Optique - Autres équipements - Monture + 2 verres simples Cl",
+      "properties": {
+        "full_name": "Optique - Autres équipements - Monture + 2 verres simples Classe B",
+        "description": null,
+        "amount": "Monture : 100€ - RO\nVerres : Frais réels - RO"
+      }
+    },
+    {
+      "id": "guarantee_68c42daa",
+      "type": "guarantee",
+      "label": "Dentaire - Sains, actes, consultations et prothèses (100% Sa",
+      "properties": {
+        "full_name": "Dentaire - Sains, actes, consultations et prothèses (100% Santé) (8)",
+        "description": null,
+        "amount": "100 % FR- RO"
+      }
+    },
+    {
+      "id": "guarantee_3f31370b",
+      "type": "guarantee",
+      "label": "Aides Auditives - Equipements 100% Santé (Classe 1)",
+      "properties": {
+        "full_name": "Aides Auditives - Equipements 100% Santé (Classe 1)",
+        "description": null,
+        "amount": "100%FR-RO"
+      }
+    },
+    {
+      "id": "guarantee_11f1b23e",
+      "type": "guarantee",
+      "label": "Cures Thermales - Honoraires de surveillance médicale",
+      "properties": {
+        "full_name": "Cures Thermales - Honoraires de surveillance médicale",
+        "description": null,
+        "amount": "30% BR"
+      }
+    },
+    {
+      "id": "guarantee_33db3747",
+      "type": "guarantee",
+      "label": "Transports urgents préhospitaliers (T.U.P.H) remboursés par ",
+      "properties": {
+        "full_name": "Transports urgents préhospitaliers (T.U.P.H) remboursés par le régime de base",
+        "description": null,
+        "amount": "100 % BR"
+      }
+    },
+    {
+      "id": "guarantee_4a0432d8",
+      "type": "guarantee",
+      "label": "Transports sanitaires non urgents remboursés par le régime d",
+      "properties": {
+        "full_name": "Transports sanitaires non urgents remboursés par le régime de base",
+        "description": null,
+        "amount": "145 % BR"
+      }
+    },
+    {
+      "id": "guarantee_f8c2dbb3",
+      "type": "guarantee",
+      "label": "Réseau de soins",
+      "properties": {
+        "full_name": "Réseau de soins",
+        "description": null,
+        "amount": "INCLUS"
+      }
+    },
+    {
+      "id": "exclusion_75668bf6",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non-respect du parc...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d’honoraires autorisés)"
+      }
+    },
+    {
+      "id": "exclusion_c7046d25",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et les franchises médica...",
+      "properties": {
+        "full_text": "Participation forfaitaire et les franchises médicales mentionnées à l’article L.160-13 du Code de la Sécurité sociale."
+      }
+    },
+    {
+      "id": "product_5fc492b5",
+      "type": "product",
+      "label": "Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - ",
+      "properties": {
+        "full_name": "Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - Socle",
+        "doc_type": "Exemples de Remboursements",
+        "effective_date": "10/2024 (référence du document)",
+        "source": "202410_Ex Rembts_CCN 52_SANTE_2813.txt"
+      }
+    },
+    {
+      "id": "guarantee_3bb7f323",
+      "type": "guarantee",
+      "label": "Hospitalisation - Forfait journalier hospitalier",
+      "properties": {
+        "full_name": "Hospitalisation - Forfait journalier hospitalier",
+        "description": "Remboursement du forfait journalier hospitalier",
+        "amount": "20,00 € (Remboursement RC HORS Alsace Moselle) / 0,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "guarantee_48aa9bc2",
+      "type": "guarantee",
+      "label": "Hospitalisation - Frais de séjour en secteur privé (cataract",
+      "properties": {
+        "full_name": "Hospitalisation - Frais de séjour en secteur privé (cataracte)",
+        "description": "Remboursement des frais de séjour pour une opération de la cataracte en secteur privé",
+        "amount": "Exemple : 745,54 € (Frais de séjour) / 24,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "guarantee_7a6cd261",
+      "type": "guarantee",
+      "label": "Soins courants - Consultation médecin généraliste secteur 1",
+      "properties": {
+        "full_name": "Soins courants - Consultation médecin généraliste secteur 1",
+        "description": "Remboursement consultation médecin traitant généraliste pour un patient de plus de 18 ans",
+        "amount": "Exemple : 25,00 € (Tarif) / 7,50 € Remboursement RC HORS Alsace Moselle / 1,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "guarantee_d5dea5b2",
+      "type": "guarantee",
+      "label": "Dentaire - Soins et prothèses 100 % santé",
+      "properties": {
+        "full_name": "Dentaire - Soins et prothèses 100 % santé",
+        "description": "Remboursement pose d’une couronne céramo-métallique sur incisives, canines et premières prémolaires",
+        "amount": "Exemple : 500,00 € (Prix moyen) / 416,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "guarantee_89369e5a",
+      "type": "guarantee",
+      "label": "Optique - Equipement 100% santé",
+      "properties": {
+        "full_name": "Optique - Equipement 100% santé",
+        "description": "Remboursement verres simples et monture",
+        "amount": "Exemple : 112,00 € (Prix moyen) / 91,30 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "guarantee_c2a73ea0",
+      "type": "guarantee",
+      "label": "Aides auditives - Equipement 100% santé",
+      "properties": {
+        "full_name": "Aides auditives - Equipement 100% santé",
+        "description": "Remboursement par oreille pour un patient de plus de 20 ans",
+        "amount": "Exemple : 950,00 € (Prix moyen) / 710,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      }
+    },
+    {
+      "id": "exclusion_6739f2c6",
+      "type": "exclusion",
+      "label": "Chambre particulière (sur demande du patient) : Se...",
+      "properties": {
+        "full_text": "Chambre particulière (sur demande du patient) : Selon contrat"
+      }
+    },
+    {
+      "id": "product_f488e5b4",
+      "type": "product",
+      "label": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+      "properties": {
+        "full_name": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+        "doc_type": "Conditions Générales",
+        "effective_date": "",
+        "source": "82468_ccpma_santé_oda_cg.pdf"
+      }
+    },
+    {
+      "id": "guarantee_d50b9380",
+      "type": "guarantee",
+      "label": "Remboursement des dépenses de santé",
+      "properties": {
+        "full_name": "Remboursement des dépenses de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé, en complément des prestations du régime de base obligatoire.",
+        "amount": "Variable selon le niveau de garantie (SOCLE, Intermédiaire, Supérieure) et le tableau de garanties."
+      }
+    },
+    {
+      "id": "guarantee_71489b8d",
+      "type": "guarantee",
+      "label": "Prestations d'assistance",
+      "properties": {
+        "full_name": "Prestations d'assistance",
+        "description": "Couverture des conséquences d'une maladie, d'un accident ou d'un décès.",
+        "amount": "Non spécifié dans les conditions générales, voir notice d'information."
+      }
+    },
+    {
+      "id": "exclusion_e975c667",
+      "type": "exclusion",
+      "label": "Limitations et exclusions détaillées dans l'articl...",
+      "properties": {
+        "full_text": "Limitations et exclusions détaillées dans l'article 4.5 et le tableau de garanties."
+      }
+    },
+    {
+      "id": "exclusion_0d2dbb31",
+      "type": "exclusion",
+      "label": "Fausse déclaration : nullité de l'assurance (Artic...",
+      "properties": {
+        "full_text": "Fausse déclaration : nullité de l'assurance (Article 1.6)."
+      }
+    },
+    {
+      "id": "product_5ac37cb3",
+      "type": "product",
+      "label": "Complémentaire santé collective AGRICA pour le régime agricole",
+      "properties": {
+        "full_name": "Complémentaire santé collective AGRICA pour le régime agricole",
+        "doc_type": "Barème de cotisations",
+        "effective_date": "01/01/2021",
+        "source": "82469 Bareme de cotisation ODA RA 2021.pdf"
+      }
+    },
+    {
+      "id": "guarantee_7b1bc1ae",
+      "type": "guarantee",
+      "label": "Socle",
+      "properties": {
+        "full_name": "Socle",
+        "description": "Couverture obligatoire de base",
+        "amount": "Voir structure tarifaire"
+      }
+    },
+    {
+      "id": "guarantee_4930aff2",
+      "type": "guarantee",
+      "label": "Intermédiaire",
+      "properties": {
+        "full_name": "Intermédiaire",
+        "description": "Extension facultative de la couverture obligatoire",
+        "amount": "Voir structure tarifaire"
+      }
+    },
+    {
+      "id": "guarantee_979ea23b",
+      "type": "guarantee",
+      "label": "Supérieur",
+      "properties": {
+        "full_name": "Supérieur",
+        "description": "Garanties optionnelles facultatives",
+        "amount": "Voir structure tarifaire"
+      }
+    },
+    {
+      "id": "product_41693702",
+      "type": "product",
+      "label": "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+      "properties": {
+        "full_name": "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+        "doc_type": "Tableau de Garanties",
+        "effective_date": "1er janvier 2020",
+        "source": "82470 - ODA_Tableau de garanties_AM 2020.pdf"
+      }
+    },
+    {
+      "id": "guarantee_ff57691a",
+      "type": "guarantee",
+      "label": "Honoraires des généralistes adhérents au DPTM",
+      "properties": {
+        "full_name": "Honoraires des généralistes adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM",
+        "amount": "Socle: 100%BR, Intermédiaire: 200%BR, Supérieur: 300%BR"
+      }
+    },
+    {
+      "id": "guarantee_6b2958c1",
+      "type": "guarantee",
+      "label": "Honoraires des généralistes non adhérents au DPTM",
+      "properties": {
+        "full_name": "Honoraires des généralistes non adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes non adhérents au DPTM y compris non conventionnés",
+        "amount": "Socle: 100%BR, Intermédiaire: 180%BR, Supérieur: 200%BR"
+      }
+    },
+    {
+      "id": "guarantee_773c5f31",
+      "type": "guarantee",
+      "label": "Pharmacie prescrite non remboursée par le régime de base",
+      "properties": {
+        "full_name": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base",
+        "amount": "Intermédiaire: 30€ /an / bénéficiaire, Supérieur: 50€ /an / bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_efe8a86f",
+      "type": "guarantee",
+      "label": "Fournitures médicales, pansements",
+      "properties": {
+        "full_name": "Fournitures médicales, pansements",
+        "description": "Remboursement des fournitures médicales et pansements",
+        "amount": "Socle: 100% BR, Intermédiaire: 300% BR, Supérieur: 400% BR"
+      }
+    },
+    {
+      "id": "guarantee_5053bfa7",
+      "type": "guarantee",
+      "label": "Chambre particulière y compris en ambulatoire",
+      "properties": {
+        "full_name": "Chambre particulière y compris en ambulatoire",
+        "description": "Remboursement de la chambre particulière y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "amount": "Intermédiaire: 30€ /jour limité à 90 jours /an /assuré, Supérieur: 60€ /jour limité à 90 jours /an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_1beee9f3",
+      "type": "guarantee",
+      "label": "Frais de lit d'accompagnant",
+      "properties": {
+        "full_name": "Frais de lit d'accompagnant",
+        "description": "Remboursement des frais de lit d'accompagnant (enfant moins de 16 ans) - max 60j/an/bénéficiaire",
+        "amount": "Intermédiaire: 20€ /jour limité à 60 jours /an /assuré, Supérieur: 40€ /jour limité à 60 jours /an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_ec17c3c2",
+      "type": "guarantee",
+      "label": "Procréation médicale assistée",
+      "properties": {
+        "full_name": "Procréation médicale assistée",
+        "description": "Remboursement pour la procréation médicale assistée",
+        "amount": "Intermédiaire: 500€ /an /assuré, Supérieur: 1000€ /an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_657eb53b",
+      "type": "guarantee",
+      "label": "Monture + 2 verres très complexes Classe B",
+      "properties": {
+        "full_name": "Monture + 2 verres très complexes Classe B",
+        "description": "Remboursement pour une monture + 2 verres très complexes Classe B",
+        "amount": "Socle: 200 €, Intermédiaire: 600 €, Supérieur: 750 €"
+      }
+    },
+    {
+      "id": "guarantee_e97870af",
+      "type": "guarantee",
+      "label": "Implantologie (hors couronne implantoportée)",
+      "properties": {
+        "full_name": "Implantologie (hors couronne implantoportée)",
+        "description": "Remboursement pour implantologie (hors couronne implantoportée)",
+        "amount": "Intermédiaire: 500€ /an /bénéficiaire, Supérieur: 1000€ /an /bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_7861fbba",
+      "type": "guarantee",
+      "label": "Aides auditives Classe II prises en charge par le régime de ",
+      "properties": {
+        "full_name": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement des aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "amount": "Socle: 100% BR, Intermédiaire: 100% BR + 500€, Supérieur: 100% BR + 1000€"
+      }
+    },
+    {
+      "id": "guarantee_8c1786db",
+      "type": "guarantee",
+      "label": "Forfait thermal complémentaire",
+      "properties": {
+        "full_name": "Forfait thermal complémentaire",
+        "description": "Forfait thermal complémentaire",
+        "amount": "Intermédiaire: 300€ / an /assuré, Supérieur: 500€ / an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_71716699",
+      "type": "guarantee",
+      "label": "Prime de naissance",
+      "properties": {
+        "full_name": "Prime de naissance",
+        "description": "Prime de naissance (sur présentation de justificatifs)",
+        "amount": "Intermédiaire: 300 €, Supérieur: 500 €"
+      }
+    },
+    {
+      "id": "exclusion_d96cd959",
+      "type": "exclusion",
+      "label": "Participation forfaitaire et franchises médicales",
+      "properties": {
+        "full_text": "Participation forfaitaire et franchises médicales"
+      }
+    },
+    {
+      "id": "exclusion_53fd8f7c",
+      "type": "exclusion",
+      "label": "Médicaments à service médical rendu faible ou modé...",
+      "properties": {
+        "full_text": "Médicaments à service médical rendu faible ou modéré (ticket modérateur)"
+      }
+    },
+    {
+      "id": "exclusion_a7a75bf0",
+      "type": "exclusion",
+      "label": "Médicaments homéopathiques (ticket modérateur)",
+      "properties": {
+        "full_text": "Médicaments homéopathiques (ticket modérateur)"
+      }
+    },
+    {
+      "id": "product_1b17c63d",
+      "type": "product",
+      "label": "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Mos",
+      "properties": {
+        "full_name": "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Moselle)",
+        "doc_type": "Tableau de Garanties",
+        "effective_date": "01/01/2020",
+        "source": "82471 - ODA_Tableau de garanties_HAM 2020.pdf"
+      }
+    },
+    {
+      "id": "guarantee_45164953",
+      "type": "guarantee",
+      "label": "Honoraires de médecines douces",
+      "properties": {
+        "full_name": "Honoraires de médecines douces",
+        "description": "Remboursement des honoraires de médecines douces (Ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie)",
+        "amount": "Intermédiaire : 25€ /séance limité à 4 séances /an /bénéficiaire, Supérieur : 50€ /séance limité à 4 séances /an /bénéficiaire"
+      }
+    },
+    {
+      "id": "guarantee_fbd6a77a",
+      "type": "guarantee",
+      "label": "Lentilles remboursées ou non par le régime de base",
+      "properties": {
+        "full_name": "Lentilles remboursées ou non par le régime de base",
+        "description": "Remboursement des lentilles remboursées ou non par le régime de base",
+        "amount": "Socle : 0% ou 100% BR, Intermédiaire : 0% ou 100% BR + 200 € /an /bénéficiaire, Supérieur : 0% ou 100% BR + 400 € /an /bénéficiaire"
+      }
+    },
+    {
+      "id": "exclusion_fab51ee5",
+      "type": "exclusion",
+      "label": "Cures thermales (sauf honoraires médicaux, transpo...",
+      "properties": {
+        "full_text": "Cures thermales (sauf honoraires médicaux, transport, hébergement, surveillance remboursés par le régime de base)"
+      }
+    },
+    {
+      "id": "exclusion_27661a2a",
+      "type": "exclusion",
+      "label": "Médicaments à service médical rendu faible ou modé...",
+      "properties": {
+        "full_text": "Médicaments à service médical rendu faible ou modéré"
+      }
+    },
+    {
+      "id": "exclusion_8713c414",
+      "type": "exclusion",
+      "label": "Médicaments homéopathiques",
+      "properties": {
+        "full_text": "Médicaments homéopathiques"
+      }
+    },
+    {
+      "id": "product_5f044859",
+      "type": "product",
+      "label": "Santé Évin",
+      "properties": {
+        "full_name": "Santé Évin",
+        "doc_type": "Tableau des Garanties et Barème de Cotisations",
+        "effective_date": "01/01/2020",
+        "source": "82852_ccpma_sante evin_oda_tg et bar.pdf"
+      }
+    },
+    {
+      "id": "guarantee_df844ca6",
+      "type": "guarantee",
+      "label": "Monture + 2 verres complexes Classe B",
+      "properties": {
+        "full_name": "Monture + 2 verres complexes Classe B",
+        "description": "Remboursement Monture + 2 verres complexes Classe B (8)",
+        "amount": "Socle: 200 €, Intermédiaire: 600 €, Supérieur: 700 €"
+      }
+    },
+    {
+      "id": "exclusion_40383f96",
+      "type": "exclusion",
+      "label": "Non-respect du parcours de soins coordonnés peut i...",
+      "properties": {
+        "full_text": "Non-respect du parcours de soins coordonnés peut impacter les remboursements."
+      }
+    },
+    {
+      "id": "exclusion_a14eae1e",
+      "type": "exclusion",
+      "label": "Les prestations et les équipements de Classe A (10...",
+      "properties": {
+        "full_text": "Les prestations et les équipements de Classe A (100% Santé) sont soumis aux prix limites de vente fixés par la réglementation."
+      }
+    },
+    {
+      "id": "product_afb627d9",
+      "type": "product",
+      "label": "Régime Frais de Santé Organismes de Développement Agricole (ODA)",
+      "properties": {
+        "full_name": "Régime Frais de Santé Organismes de Développement Agricole (ODA)",
+        "doc_type": "Barème de cotisations",
+        "effective_date": "01 janvier 2021",
+        "source": "83083 Bareme des cotisations ODA RG 2021.pdf"
+      }
+    },
+    {
+      "id": "product_8ecb229e",
+      "type": "product",
+      "label": "SANTE EVIN",
+      "properties": {
+        "full_name": "SANTE EVIN",
+        "doc_type": "Conditions Générales valant Notice d'Information",
+        "effective_date": "",
+        "source": "83856_ccpma_sante evin_oda_cg ni .pdf"
+      }
+    },
+    {
+      "id": "guarantee_3dc56fd4",
+      "type": "guarantee",
+      "label": "Ticket Modérateur",
+      "properties": {
+        "full_name": "Ticket Modérateur",
+        "description": "Prise en charge intégrale pour les dépenses remboursées par le régime de base (sauf exceptions).",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "guarantee_adb5a008",
+      "type": "guarantee",
+      "label": "Panier de soins 100% santé",
+      "properties": {
+        "full_name": "Panier de soins 100% santé",
+        "description": "Prise en charge intégrale des équipements du panier de soins 100% santé (optique, audiologie, dentaire).",
+        "amount": "100%"
+      }
+    },
+    {
+      "id": "exclusion_4a537be4",
+      "type": "exclusion",
+      "label": "Frais engagés avant l'entrée en vigueur ou après l...",
+      "properties": {
+        "full_text": "Frais engagés avant l'entrée en vigueur ou après la cessation des garanties."
+      }
+    },
+    {
+      "id": "exclusion_4adee024",
+      "type": "exclusion",
+      "label": "Actes non pris en charge par le régime de base (sa...",
+      "properties": {
+        "full_text": "Actes non pris en charge par le régime de base (sauf exceptions prévues au tableau de garanties)."
+      }
+    },
+    {
+      "id": "exclusion_8a67d4bb",
+      "type": "exclusion",
+      "label": "Dépassement des limites de remboursement en cas d'...",
+      "properties": {
+        "full_text": "Dépassement des limites de remboursement en cas d'assurances cumulatives."
+      }
+    },
+    {
+      "id": "product_50dbd416",
+      "type": "product",
+      "label": "Régime frais de santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+      "properties": {
+        "full_name": "Régime frais de santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+        "doc_type": "Notice d'information",
+        "effective_date": "",
+        "source": "ccpma_santé_oda_ni 2018.pdf"
+      }
+    },
+    {
+      "id": "exclusion_f1ba67f1",
+      "type": "exclusion",
+      "label": "Frais engagés avant la date d'entrée en vigueur de...",
+      "properties": {
+        "full_text": "Frais engagés avant la date d'entrée en vigueur de la garantie ou après la cessation de cette garantie"
+      }
+    },
+    {
+      "id": "exclusion_6696f2e5",
+      "type": "exclusion",
+      "label": "Frais résultant d’actes non pris en considération ...",
+      "properties": {
+        "full_text": "Frais résultant d’actes non pris en considération par le régime de base, sauf exceptions prévues aux tableaux de la garantie figurant à Annexe 2"
+      }
+    },
+    {
+      "id": "exclusion_3ea4d697",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non-respect du parc...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non-respect du parcours de soins, de même que la participation forfaitaire et les franchises médicales mentionnées à l’article L322-2 du code de la Sécurité sociale"
+      }
+    },
+    {
+      "id": "product_859c56e8",
+      "type": "product",
+      "label": "Frais de santé ODA (Organismes de Développement Agricole) Alsace-Moselle",
+      "properties": {
+        "full_name": "Frais de santé ODA (Organismes de Développement Agricole) Alsace-Moselle",
+        "doc_type": "Tableau Garanties",
+        "effective_date": "Janvier 2020",
+        "source": "82470 - ODA_Tableau de garanties_AM 2020.txt"
+      }
+    },
+    {
+      "id": "guarantee_f344e1e8",
+      "type": "guarantee",
+      "label": "Honoraires médicaux (généralistes adhérents DPTM)",
+      "properties": {
+        "full_name": "Honoraires médicaux (généralistes adhérents DPTM)",
+        "description": null,
+        "amount": "Socle: 100 % BR, Intermédiaire: 200 % BR, Supérieur: 300 % BR"
+      }
+    },
+    {
+      "id": "guarantee_1ba1630c",
+      "type": "guarantee",
+      "label": "Honoraires médicaux (généralistes non adhérents DPTM)",
+      "properties": {
+        "full_name": "Honoraires médicaux (généralistes non adhérents DPTM)",
+        "description": null,
+        "amount": "Socle: 100 % BR, Intermédiaire: 180 % BR, Supérieur: 200 % BR"
+      }
+    },
+    {
+      "id": "guarantee_a359846a",
+      "type": "guarantee",
+      "label": "Honoraires paramédicaux",
+      "properties": {
+        "full_name": "Honoraires paramédicaux",
+        "description": null,
+        "amount": "Socle: 100 % BR, Intermédiaire: 100 % BR, Supérieur: 100 % BR"
+      }
+    },
+    {
+      "id": "guarantee_8f047996",
+      "type": "guarantee",
+      "label": "Chambre particulière",
+      "properties": {
+        "full_name": "Chambre particulière",
+        "description": "Y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "amount": "Intermédiaire: 30€ /jour limité à 90 jours /an /assuré, Supérieur: 60€ /jour limité à 90 jours /an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_b5511663",
+      "type": "guarantee",
+      "label": "Frais de lit d’accompagnant (enfant moins de 16 ans)",
+      "properties": {
+        "full_name": "Frais de lit d’accompagnant (enfant moins de 16 ans)",
+        "description": "Max 60j/an/bénéficiaire",
+        "amount": "Intermédiaire: 20€ /jour limité à 60 jours /an /assuré, Supérieur: 40€ /jour limité à 60 jours /an /assuré"
+      }
+    },
+    {
+      "id": "guarantee_24278507",
+      "type": "guarantee",
+      "label": "Monture + 2 verres simples Classe B",
+      "properties": {
+        "full_name": "Monture + 2 verres simples Classe B",
+        "description": null,
+        "amount": "Socle: 100 €, Intermédiaire: 250 €, Supérieur: 350 €"
+      }
+    },
+    {
+      "id": "guarantee_8bec8439",
+      "type": "guarantee",
+      "label": "Chirurgie de l’œil",
+      "properties": {
+        "full_name": "Chirurgie de l’œil",
+        "description": null,
+        "amount": "Intermédiaire: 300 € /œil /assuré, Supérieur: 600 € /œil /assuré"
+      }
+    },
+    {
+      "id": "guarantee_208e5d1d",
+      "type": "guarantee",
+      "label": "Parodontologie non remboursée par le régime de base",
+      "properties": {
+        "full_name": "Parodontologie non remboursée par le régime de base",
+        "description": null,
+        "amount": "Intermédiaire: 200€ /an /bénéficiaire, Supérieur: 400€ /an /bénéficiaire"
+      }
+    },
+    {
+      "id": "exclusion_1a48e004",
+      "type": "exclusion",
+      "label": "Dépassements d’honoraires des médecins non adhéren...",
+      "properties": {
+        "full_text": "Dépassements d’honoraires des médecins non adhérents à l’un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) en dehors des paniers de soins 100 % santé"
+      }
+    },
+    {
+      "id": "product_97c4da62",
+      "type": "product",
+      "label": "Tableau des garanties santé 2020 HORS Alsace-Moselle (Organismes de Développemen",
+      "properties": {
+        "full_name": "Tableau des garanties santé 2020 HORS Alsace-Moselle (Organismes de Développement Agricole - ODA)",
+        "doc_type": "Tableau Garanties",
+        "effective_date": "1er janvier 2020",
+        "source": "82471 - ODA_Tableau de garanties_HAM 2020.txt"
+      }
+    },
+    {
+      "id": "guarantee_26a95726",
+      "type": "guarantee",
+      "label": "Honoraires des généralistes non adhérents au DPTM y compris ",
+      "properties": {
+        "full_name": "Honoraires des généralistes non adhérents au DPTM y compris non conventionnés",
+        "description": "Soins courants",
+        "amount": "100 % BR (Socle), 180 % BR (Intermédiaire), 200 % BR (Supérieur)"
+      }
+    },
+    {
+      "id": "guarantee_9ffd3bec",
+      "type": "guarantee",
+      "label": "Chambre particulière y compris en ambulatoire (max 90j/an/bé",
+      "properties": {
+        "full_name": "Chambre particulière y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "description": "Hospitalisation",
+        "amount": "30€ /jour limité à 90 jours /an /assuré (Intermédiaire), 60€ /jour limité à 90 jours /an /assuré (Supérieur)"
+      }
+    },
+    {
+      "id": "guarantee_bbb406c1",
+      "type": "guarantee",
+      "label": "Soins (hors 100% Santé)",
+      "properties": {
+        "full_name": "Soins (hors 100% Santé)",
+        "description": "Dentaire",
+        "amount": "100% BR (Socle), 200% BR (Intermédiaire), 300% BR (Supérieur)"
+      }
+    },
+    {
+      "id": "guarantee_c2305851",
+      "type": "guarantee",
+      "label": "Honoraires médicaux (généralistes adhérents au DPTM)",
+      "properties": {
+        "full_name": "Honoraires médicaux (généralistes adhérents au DPTM)",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM, y compris actes techniques et téléconsultation",
+        "amount": "Socle: 100% BR, Intermédiaire: 200% BR, Supérieur: 300% BR (Hors Alsace-Moselle); Socle: 100% BR, Intermédiaire: 200% BR, Supérieur: 300% BR (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_9412ad44",
+      "type": "guarantee",
+      "label": "Honoraires médicaux (généralistes non adhérents au DPTM)",
+      "properties": {
+        "full_name": "Honoraires médicaux (généralistes non adhérents au DPTM)",
+        "description": "Remboursement des honoraires des généralistes non adhérents au DPTM, y compris non conventionnés, actes techniques et téléconsultation",
+        "amount": "Socle: 100% BR, Intermédiaire: 180% BR, Supérieur: 200% BR (Hors Alsace-Moselle); Socle: 100% BR, Intermédiaire: 180% BR, Supérieur: 200% BR (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_3398ba51",
+      "type": "guarantee",
+      "label": "Lentilles",
+      "properties": {
+        "full_name": "Lentilles",
+        "description": "Remboursement des lentilles remboursées ou non par le régime de base",
+        "amount": "Intermédiaire: 0 % ou 100 % BR + 200 €/an/bénéficiaire, Supérieur: 0 % ou 100 % BR + 400 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 0 % ou 100 % BR + 200 €/an/bénéficiaire, Supérieur: 0 % ou 100 % BR + 400 €/an/bénéficiaire (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_4a127637",
+      "type": "guarantee",
+      "label": "Orthodontie non remboursée",
+      "properties": {
+        "full_name": "Orthodontie non remboursée",
+        "description": "Remboursement de l'orthodontie non remboursée par le régime de base",
+        "amount": "Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_204e12e3",
+      "type": "guarantee",
+      "label": "Implantologie",
+      "properties": {
+        "full_name": "Implantologie",
+        "description": "Remboursement de l'implantologie (hors couronne implantoportée)",
+        "amount": "Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "guarantee_3f15e986",
+      "type": "guarantee",
+      "label": "Parodontologie non remboursée",
+      "properties": {
+        "full_name": "Parodontologie non remboursée",
+        "description": "Remboursement de la parodontologie non remboursée par le régime de base",
+        "amount": "Intermédiaire: 200 €/an/bénéficiaire, Supérieur: 400 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 200 €/an/bénéficiaire, Supérieur: 400 €/an/bénéficiaire (Alsace-Moselle)"
+      }
+    },
+    {
+      "id": "exclusion_70dfd3c8",
+      "type": "exclusion",
+      "label": "Établissements médico-sociaux pour le forfait jour...",
+      "properties": {
+        "full_text": "Établissements médico-sociaux pour le forfait journalier hospitalier."
+      }
+    },
+    {
+      "id": "exclusion_141689f5",
+      "type": "exclusion",
+      "label": "Actes non prévus dans la liste des actes de préven...",
+      "properties": {
+        "full_text": "Actes non prévus dans la liste des actes de prévention."
+      }
+    },
+    {
+      "id": "exclusion_0f1acd4e",
+      "type": "exclusion",
+      "label": "Couronne implantoportée pour l'implantologie.",
+      "properties": {
+        "full_text": "Couronne implantoportée pour l'implantologie."
+      }
+    },
+    {
+      "id": "guarantee_e729496d",
+      "type": "guarantee",
+      "label": "Ticket modérateur",
+      "properties": {
+        "full_name": "Ticket modérateur",
+        "description": "Prise en charge intégrale du ticket modérateur pour l’ensemble des dépenses de santé remboursées par le régime de base.",
+        "amount": "Intégralité (sauf exceptions)"
+      }
+    },
+    {
+      "id": "guarantee_a37abd49",
+      "type": "guarantee",
+      "label": "Forfait « actes lourds »",
+      "properties": {
+        "full_name": "Forfait « actes lourds »",
+        "description": "La participation forfaitaire pour les actes mentionnés au I de l’article L.160-16 du Code de la Sécurité sociale.",
+        "amount": "Intégralité"
+      }
+    },
+    {
+      "id": "guarantee_64611cae",
+      "type": "guarantee",
+      "label": "Forfait journalier hospitalier",
+      "properties": {
+        "full_name": "Forfait journalier hospitalier",
+        "description": "L’intégralité du forfait journalier hospitalier mentionné à l’article L.174-4 du Code de la Sécurité sociale, sans limitation de durée, facturé uniquement par les établissements de santé et non par les établissements médico-sociaux.",
+        "amount": "Intégralité"
+      }
+    },
+    {
+      "id": "exclusion_c7f10571",
+      "type": "exclusion",
+      "label": "Frais engagés avant ou après la période de garanti...",
+      "properties": {
+        "full_text": "Frais engagés avant ou après la période de garantie."
+      }
+    },
+    {
+      "id": "exclusion_5a1c6ecb",
+      "type": "exclusion",
+      "label": "Dépassements d'honoraires des médecins n’ayant pas...",
+      "properties": {
+        "full_text": "Dépassements d'honoraires des médecins n’ayant pas adhéré à un dispositif de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) au-delà des limites spécifiées"
+      }
+    },
+    {
+      "id": "product_9211de41",
+      "type": "product",
+      "label": "Régime Frais de Santé - Ensemble du personnel ODA (Organismes de Développement A",
+      "properties": {
+        "full_name": "Régime Frais de Santé - Ensemble du personnel ODA (Organismes de Développement Agricole)",
+        "doc_type": "Notice d'information",
+        "effective_date": "2018/01",
+        "source": "ccpma_santé_oda_ni 2018.txt"
+      }
+    },
+    {
+      "id": "exclusion_44cf449a",
+      "type": "exclusion",
+      "label": "Frais engagés au titre d’actes exécutés avant la d...",
+      "properties": {
+        "full_text": "Frais engagés au titre d’actes exécutés avant la date d'entrée en vigueur de la garantie frais de santé ou après la cessation de cette garantie"
+      }
+    },
+    {
+      "id": "exclusion_94b7a4eb",
+      "type": "exclusion",
+      "label": "Frais résultant d’ actes non pris en considération...",
+      "properties": {
+        "full_text": "Frais résultant d’ actes non pris en considération par le régime de base, sauf exceptions prévues au tableau des garanties figurant en Annexe 2"
+      }
+    },
+    {
+      "id": "exclusion_e9897857",
+      "type": "exclusion",
+      "label": "Pénalités appliquées en cas de non -respect du par...",
+      "properties": {
+        "full_text": "Pénalités appliquées en cas de non -respect du parcours de soins, de même que la participation forfaitaire et les franchises médicales mentionnées à l’article L. 160-13 du Code de la Sécurité sociale"
+      }
+    },
+    {
+      "id": "product_839aaf10",
+      "type": "product",
+      "label": "Régime d'adhésion Chambre d'agriculture - Prévoyance",
+      "properties": {
+        "full_name": "Régime d'adhésion Chambre d'agriculture - Prévoyance",
+        "doc_type": "Tableau des Garanties et Barème des Cotisations",
+        "effective_date": "01 janvier 2022",
+        "source": "202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.pdf"
+      }
+    },
+    {
+      "id": "guarantee_3129980f",
+      "type": "guarantee",
+      "label": "Invalidité",
+      "properties": {
+        "full_name": "Invalidité",
+        "description": "Pension d'invalidité en cas d'incapacité permanente (privée de cat. 1, 2 ou 3 ou professionnelle avec un taux d'incapacité >= 33%).",
+        "amount": "1/12 de 33% du salaire de référence TA ou 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_b64372de",
+      "type": "guarantee",
+      "label": "Décès",
+      "properties": {
+        "full_name": "Décès",
+        "description": "Capital décès versé aux bénéficiaires en cas de décès du salarié. Majoration familiales prévues. Indemnités funéraires.",
+        "amount": "Capital de base = 130% du salaire de référence, majorations familiales, indemnités funéraires (100% du PMSS)"
+      }
+    },
+    {
+      "id": "guarantee_334989cf",
+      "type": "guarantee",
+      "label": "Invalidité absolue et définitive",
+      "properties": {
+        "full_name": "Invalidité absolue et définitive",
+        "description": "Versement anticipé du capital de base en cas d'invalidité absolue et définitive du salarié.",
+        "amount": "Versement anticipé du capital de base"
+      }
+    },
+    {
+      "id": "exclusion_0da5c237",
+      "type": "exclusion",
+      "label": "Limitations de durée pour l'incapacité temporaire ...",
+      "properties": {
+        "full_text": "Limitations de durée pour l'incapacité temporaire (1095 jours maximum et tant que le régime de base intervient)"
+      }
+    },
+    {
+      "id": "exclusion_36bdcd27",
+      "type": "exclusion",
+      "label": "Cessation des prestations invalidité à la date de ...",
+      "properties": {
+        "full_text": "Cessation des prestations invalidité à la date de liquidation de la pension vieillesse du régime de base ou au décès"
+      }
+    },
+    {
+      "id": "exclusion_61a71a97",
+      "type": "exclusion",
+      "label": "Conditions de lien familial pour le capital décès ...",
+      "properties": {
+        "full_text": "Conditions de lien familial pour le capital décès (conjoint, PACS, concubin, enfants à charge reconnus au jour du décès)"
+      }
+    },
+    {
+      "id": "exclusion_e9acbf80",
+      "type": "exclusion",
+      "label": "Délai pour le décès simultané du conjoint (24h ou ...",
+      "properties": {
+        "full_text": "Délai pour le décès simultané du conjoint (24h ou 12 mois)"
+      }
+    },
+    {
+      "id": "product_6958bd99",
+      "type": "product",
+      "label": "REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL",
+      "properties": {
+        "full_name": "REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL",
+        "doc_type": "Notice d'Information",
+        "effective_date": "au lendemain de l'approbation par l'Assemblée Générale des résolutions portant modification du Règlement du régime d'adhésion, à l'exception des dispositions modifiées de l'article 3.1.2 qui entrent en vigueur au 1 er janvier 2023.",
+        "source": "202207_NI_Régime d'adhésion_Prévoyance_171.pdf"
+      }
+    },
+    {
+      "id": "guarantee_a1d74123",
+      "type": "guarantee",
+      "label": "Incapacité permanente de travail",
+      "properties": {
+        "full_name": "Incapacité permanente de travail",
+        "description": "Versement d'une pension d'invalidité complémentaire mensuelle en cas d'attribution par le régime de base d'une pension d'invalidité (catégorie 1, 2 ou 3) ou d'une rente correspondant à un taux d'Incapacité Permanente Partielle au moins égal à 33 %.",
+        "amount": "1/12 éme de 33 % de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 1/12 éme de 81 % de la fraction du salaire de référence supérieure au plafond du régime de base."
+      }
+    },
+    {
+      "id": "guarantee_84885896",
+      "type": "guarantee",
+      "label": "Décès toutes causes, Invalidité Absolue et Définitive et « D",
+      "properties": {
+        "full_name": "Décès toutes causes, Invalidité Absolue et Définitive et « Double effet »",
+        "description": "Versement d'un capital décès aux bénéficiaires.",
+        "amount": "Capital de base : 130 % du salaire de référence, majorations familiales possibles."
+      }
+    },
+    {
+      "id": "guarantee_364af2a1",
+      "type": "guarantee",
+      "label": "Indemnité funéraire",
+      "properties": {
+        "full_name": "Indemnité funéraire",
+        "description": "Versement d'une indemnité funéraire en cas de décès du conjoint, cocontractant d'un PACS, concubin ou d'un enfant à charge.",
+        "amount": "Plafond Mensuel de la Sécurité sociale en vigueur à la date du décès."
+      }
+    },
+    {
+      "id": "exclusion_3e17fffb",
+      "type": "exclusion",
+      "label": "Guerre",
+      "properties": {
+        "full_text": "Guerre"
+      }
+    },
+    {
+      "id": "exclusion_a2f06f70",
+      "type": "exclusion",
+      "label": "Maladies ou accidents qui sont du fait volontaire ...",
+      "properties": {
+        "full_text": "Maladies ou accidents qui sont du fait volontaire de l'assuré ou du bénéficiaire (autre que le suicide pour le décès et l'indemnité funéraire)"
+      }
+    },
+    {
+      "id": "exclusion_49924c61",
+      "type": "exclusion",
+      "label": "Explosion ou fission du noyau d'un atome ou des ra...",
+      "properties": {
+        "full_text": "Explosion ou fission du noyau d'un atome ou des radiations ionisantes (décès)"
+      }
+    },
+    {
+      "id": "exclusion_a791bf5a",
+      "type": "exclusion",
+      "label": "Participation à une rixe, à un acte de terrorisme,...",
+      "properties": {
+        "full_text": "Participation à une rixe, à un acte de terrorisme, à un délit intentionnel ou à un crime (décès)"
+      }
+    },
+    {
+      "id": "exclusion_cdbbd540",
+      "type": "exclusion",
+      "label": "Manipulation d'un engin de guerre dont la détentio...",
+      "properties": {
+        "full_text": "Manipulation d'un engin de guerre dont la détention est illégale (décès)"
+      }
+    },
+    {
+      "id": "product_98c8773b",
+      "type": "product",
+      "label": "Régime d'adhésion Prévoyance de CCPMA PREVOYANCE",
+      "properties": {
+        "full_name": "Régime d'adhésion Prévoyance de CCPMA PREVOYANCE",
+        "doc_type": "Règlement",
+        "effective_date": "09/06/2022 (sauf article 3.3.1: 01/01/2023)",
+        "source": "202207_Règlement_Régime d'adhésion_Prévoyance_23.pdf"
+      }
+    },
+    {
+      "id": "guarantee_fea52340",
+      "type": "guarantee",
+      "label": "Indemnité Funéraire",
+      "properties": {
+        "full_name": "Indemnité Funéraire",
+        "description": "Versement d'une indemnité pour les frais funéraires.",
+        "amount": "Non spécifié dans l'extrait"
+      }
+    },
+    {
+      "id": "exclusion_fa67c695",
+      "type": "exclusion",
+      "label": "Maladies ou accidents qui sont le fait volontaire ...",
+      "properties": {
+        "full_text": "Maladies ou accidents qui sont le fait volontaire du membre participant (autre que la tentative de suicide)"
+      }
+    },
+    {
+      "id": "product_dd2de9c1",
+      "type": "product",
+      "label": "Régime d'adhésion Chambre d'agriculture (CCPMA Prévoyance)",
+      "properties": {
+        "full_name": "Régime d'adhésion Chambre d'agriculture (CCPMA Prévoyance)",
+        "doc_type": "Tableau Garanties et Barème des Cotisations",
+        "effective_date": "1er janvier 2024",
+        "source": "202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.pdf"
+      }
+    },
+    {
+      "id": "guarantee_93631752",
+      "type": "guarantee",
+      "label": "Indemnités Funéraires",
+      "properties": {
+        "full_name": "Indemnités Funéraires",
+        "description": "Indemnité versée pour les frais funéraires en cas de décès du conjoint, partenaire de PACS, concubin ou enfant à charge.",
+        "amount": "Dans la limite de 100% du PMSS en vigueur au moment du décès"
+      }
+    },
+    {
+      "id": "exclusion_769271d6",
+      "type": "exclusion",
+      "label": "Non spécifiées explicitement, mais implicitement l...",
+      "properties": {
+        "full_text": "Non spécifiées explicitement, mais implicitement liées aux conditions d'éligibilité de chaque garantie (ex: reconnaissance de l'invalidité par la MSA, conditions liées au conjoint et enfants à charge pour le capital décès)."
+      }
+    },
+    {
+      "id": "product_b44917c9",
+      "type": "product",
+      "label": "CCPMA Prévoyance - Régime d'adhésion",
+      "properties": {
+        "full_name": "CCPMA Prévoyance - Régime d'adhésion",
+        "doc_type": "Tableau des Garanties et Barème des Cotisations",
+        "effective_date": "1er janvier 2024",
+        "source": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.pdf"
+      }
+    },
+    {
+      "id": "guarantee_b364d7ae",
+      "type": "guarantee",
+      "label": "Capital décès",
+      "properties": {
+        "full_name": "Capital décès",
+        "description": "Versement d'un capital en cas de décès du salarié",
+        "amount": "130% du salaire de référence (majorations familiales possibles)"
+      }
+    },
+    {
+      "id": "guarantee_60b03356",
+      "type": "guarantee",
+      "label": "Garantie double effet (décès simultané du salarié et conjoin",
+      "properties": {
+        "full_name": "Garantie double effet (décès simultané du salarié et conjoint)",
+        "description": "Versement d'un capital par enfant à charge en cas de décès simultané du salarié et de son conjoint",
+        "amount": "130% du salaire de référence par enfant à charge"
+      }
+    },
+    {
+      "id": "guarantee_c274cc9f",
+      "type": "guarantee",
+      "label": "Versement anticipé du capital décès",
+      "properties": {
+        "full_name": "Versement anticipé du capital décès",
+        "description": "Versement anticipé du capital de base en cas d'invalidité absolue et définitive du salarié",
+        "amount": "Capital de base (versement unique)"
+      }
+    },
+    {
+      "id": "guarantee_d4e7f5af",
+      "type": "guarantee",
+      "label": "Indemnités funéraires",
+      "properties": {
+        "full_name": "Indemnités funéraires",
+        "description": "Indemnité funéraire en cas de décès du conjoint, partenaire PACS, concubin ou enfant à charge.",
+        "amount": "Limite de 100% du PMSS en vigueur au moment du décès"
+      }
+    },
+    {
+      "id": "exclusion_bdd7999f",
+      "type": "exclusion",
+      "label": "La prestation d'incapacité temporaire cesse lorsqu...",
+      "properties": {
+        "full_text": "La prestation d'incapacité temporaire cesse lorsque le régime de base cesse d'intervenir."
+      }
+    },
+    {
+      "id": "exclusion_aa0d025b",
+      "type": "exclusion",
+      "label": "La prestation d'invalidité cesse à la date de liqu...",
+      "properties": {
+        "full_text": "La prestation d'invalidité cesse à la date de liquidation de la pension vieillesse du régime de base ou au décès du participant si antérieur."
+      }
+    },
+    {
+      "id": "exclusion_b726f1d9",
+      "type": "exclusion",
+      "label": "Le capital décès est versé sous réserve que le con...",
+      "properties": {
+        "full_text": "Le capital décès est versé sous réserve que le conjoint, partenaire de PACS ou concubin et les enfants à charge soient reconnus comme tels au jour du décès."
+      }
+    },
+    {
+      "id": "product_cbacfc0e",
+      "type": "product",
+      "label": "Régime d’adhésion Chambre d’agriculture - CCPMA PRÉVOYANCE",
+      "properties": {
+        "full_name": "Régime d’adhésion Chambre d’agriculture - CCPMA PRÉVOYANCE",
+        "doc_type": "Tableau Garanties et Barème Cotisations",
+        "effective_date": "2022-01-01",
+        "source": "202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt"
+      }
+    },
+    {
+      "id": "guarantee_e711ef49",
+      "type": "guarantee",
+      "label": "Incapacité Temporaire de Travail (Origine Professionnelle)",
+      "properties": {
+        "full_name": "Incapacité Temporaire de Travail (Origine Professionnelle)",
+        "description": "Indemnité journalière versée à partir du 91e jour d'arrêt (variable selon la branche professionnelle) jusqu'à 1095 jours, si le régime de base intervient.",
+        "amount": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_ecca05aa",
+      "type": "guarantee",
+      "label": "Incapacité Temporaire de Travail (Origine Privée)",
+      "properties": {
+        "full_name": "Incapacité Temporaire de Travail (Origine Privée)",
+        "description": "Indemnité journalière versée à partir du 91e jour d'arrêt (variable selon la branche professionnelle) jusqu'à 1095 jours, si le régime de base intervient.",
+        "amount": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_9f2603a7",
+      "type": "guarantee",
+      "label": "Invalidité (Origine Privée)",
+      "properties": {
+        "full_name": "Invalidité (Origine Privée)",
+        "description": "Pension d'invalidité versée en cas d'invalidité de catégorie 1, 2 ou 3 reconnue par la MSA.",
+        "amount": "1/12e de 33% du salaire de référence TA, 1/12e de 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_068e62bb",
+      "type": "guarantee",
+      "label": "Invalidité (Origine Professionnelle)",
+      "properties": {
+        "full_name": "Invalidité (Origine Professionnelle)",
+        "description": "Pension d'invalidité versée en cas de rente attribuée par la MSA pour accident du travail ou maladie professionnelle avec un taux d'incapacité supérieur ou égal à 33%.",
+        "amount": "1/12e de 33% du salaire de référence TA, 1/12e de 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_49de9ceb",
+      "type": "guarantee",
+      "label": "Garantie Double Effet",
+      "properties": {
+        "full_name": "Garantie Double Effet",
+        "description": "Versement d'un capital supplémentaire par enfant à charge en cas de décès simultané du salarié et de son conjoint.",
+        "amount": "130% du salaire de référence par enfant à charge"
+      }
+    },
+    {
+      "id": "guarantee_fb9175df",
+      "type": "guarantee",
+      "label": "Invalidité Absolue et Définitive",
+      "properties": {
+        "full_name": "Invalidité Absolue et Définitive",
+        "description": "Versement anticipé du capital décès en cas d'invalidité absolue et définitive (3ème catégorie) nécessitant l'assistance d'une tierce personne.",
+        "amount": "Versement anticipé du capital de base"
+      }
+    },
+    {
+      "id": "exclusion_248e9ad7",
+      "type": "exclusion",
+      "label": "Cessation des prestations invalidité à la liquidat...",
+      "properties": {
+        "full_text": "Cessation des prestations invalidité à la liquidation de la pension vieillesse du régime de base ou au décès du membre participant."
+      }
+    },
+    {
+      "id": "exclusion_7eb7557f",
+      "type": "exclusion",
+      "label": "Prestations invalidité liées à un accident du trav...",
+      "properties": {
+        "full_text": "Prestations invalidité liées à un accident du travail ou maladie professionnelle versées si le taux d'incapacité est inférieur à 33%."
+      }
+    },
+    {
+      "id": "product_86d8b813",
+      "type": "product",
+      "label": "Régime de Prévoyance Ensemble du Personnel Salariés Régime d’Adhésion",
+      "properties": {
+        "full_name": "Régime de Prévoyance Ensemble du Personnel Salariés Régime d’Adhésion",
+        "doc_type": "Notice d'Information",
+        "effective_date": "L'article 3.1.2 entre en vigueur au 1er janvier 2023.",
+        "source": "202207_NI_Régime d'adhésion_Prévoyance_171.txt"
+      }
+    },
+    {
+      "id": "exclusion_4ab854a6",
+      "type": "exclusion",
+      "label": "Maladies ou accidents qui sont de votre fait volon...",
+      "properties": {
+        "full_text": "Maladies ou accidents qui sont de votre fait volontaire (autre que la tentative de suicide) ou du fait volontaire du bénéficiaire (autre que le suicide pour la garantie décès)"
+      }
+    },
+    {
+      "id": "exclusion_904bde50",
+      "type": "exclusion",
+      "label": "Explosion ou fission du noyau d'un atome ou des ra...",
+      "properties": {
+        "full_text": "Explosion ou fission du noyau d'un atome ou des radiations ionisantes (garantie décès)"
+      }
+    },
+    {
+      "id": "exclusion_23bab3e4",
+      "type": "exclusion",
+      "label": "Participation à une rixe, à un acte de terrorisme,...",
+      "properties": {
+        "full_text": "Participation à une rixe, à un acte de terrorisme, à un délit intentionnel ou à un crime (garantie décès)"
+      }
+    },
+    {
+      "id": "exclusion_5fc75b7e",
+      "type": "exclusion",
+      "label": "Manipulation d'un engin de guerre dont la détentio...",
+      "properties": {
+        "full_text": "Manipulation d'un engin de guerre dont la détention est illégale (garantie décès)"
+      }
+    },
+    {
+      "id": "product_4f626dbf",
+      "type": "product",
+      "label": "Régime d’adhésion Prévoyance",
+      "properties": {
+        "full_name": "Régime d’adhésion Prévoyance",
+        "doc_type": "Règlement",
+        "effective_date": "01/01/2023 (pour l'article 3.3.1)",
+        "source": "202207_Règlement_Régime d'adhésion_Prévoyance_23.txt"
+      }
+    },
+    {
+      "id": "exclusion_b46f3e11",
+      "type": "exclusion",
+      "label": "Maladies ou accidents qui sont le fait volontaire ...",
+      "properties": {
+        "full_text": "Maladies ou accidents qui sont le fait volontaire du membre participant, autre que la tentative de suicide (pour les garanties incapacité de travail et décès)"
+      }
+    },
+    {
+      "id": "product_b2466702",
+      "type": "product",
+      "label": "Régime d'adhésion Chambre d'agriculture - CCPMA Prévoyance",
+      "properties": {
+        "full_name": "Régime d'adhésion Chambre d'agriculture - CCPMA Prévoyance",
+        "doc_type": "Tableau des Garanties et Barème des Cotisations",
+        "effective_date": "01/01/2024",
+        "source": "202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.txt"
+      }
+    },
+    {
+      "id": "guarantee_2d0675e0",
+      "type": "guarantee",
+      "label": "Invalidité (Origine Privée Cat. 1, 2 ou 3)",
+      "properties": {
+        "full_name": "Invalidité (Origine Privée Cat. 1, 2 ou 3)",
+        "description": "Pension d'invalidité égale à 1/12ème de 33% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC), versée dès la reconnaissance par la MSA.",
+        "amount": "33% (TA), 81% (TB-TC)"
+      }
+    },
+    {
+      "id": "guarantee_6ce1bd9f",
+      "type": "guarantee",
+      "label": "Invalidité (Origine Professionnelle, taux >= 33%)",
+      "properties": {
+        "full_name": "Invalidité (Origine Professionnelle, taux >= 33%)",
+        "description": "Pension d'invalidité versée dès reconnaissance par la MSA d'une rente AT/MP avec taux d'incapacité >= 33%. Montant égal à 1/12ème de 33% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC).",
+        "amount": "33% (TA), 81% (TB-TC)"
+      }
+    },
+    {
+      "id": "guarantee_5c1c5936",
+      "type": "guarantee",
+      "label": "Décès du salarié",
+      "properties": {
+        "full_name": "Décès du salarié",
+        "description": "Capital décès de base égal à 130% du salaire de référence, majoré selon la situation familiale (conjoint et/ou enfants à charge).",
+        "amount": "130%"
+      }
+    },
+    {
+      "id": "guarantee_2daea3fb",
+      "type": "guarantee",
+      "label": "Décès simultané du salarié et de son conjoint",
+      "properties": {
+        "full_name": "Décès simultané du salarié et de son conjoint",
+        "description": "Garantie double effet : versement d'un capital égal à 130% du salaire de référence par enfant à charge.",
+        "amount": "130% par enfant"
+      }
+    },
+    {
+      "id": "guarantee_4ac2a2a5",
+      "type": "guarantee",
+      "label": "Invalidité Absolue et Définitive du salarié",
+      "properties": {
+        "full_name": "Invalidité Absolue et Définitive du salarié",
+        "description": "Versement anticipé du capital décès de base en une seule fois.",
+        "amount": "Capital décès de base"
+      }
+    },
+    {
+      "id": "product_e6b8ea92",
+      "type": "product",
+      "label": "Régime d'adhésion Prévoyance",
+      "properties": {
+        "full_name": "Régime d'adhésion Prévoyance",
+        "doc_type": "Tableau des Garanties et des Cotisations",
+        "effective_date": "01 janvier 2024",
+        "source": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt"
+      }
+    },
+    {
+      "id": "guarantee_f6ee8238",
+      "type": "guarantee",
+      "label": "Incapacité temporaire de travail (origine professionnelle)",
+      "properties": {
+        "full_name": "Incapacité temporaire de travail (origine professionnelle)",
+        "description": "Indemnité journalière versée dès le 91e jour d'arrêt (variable selon la branche professionnelle), égale à 31% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse quand le régime de base cesse.",
+        "amount": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_3c9efc73",
+      "type": "guarantee",
+      "label": "Incapacité temporaire de travail (origine privée)",
+      "properties": {
+        "full_name": "Incapacité temporaire de travail (origine privée)",
+        "description": "Indemnité journalière versée dès le 91e jour d'arrêt (variable selon la branche professionnelle), égale à 31% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse quand le régime de base cesse.",
+        "amount": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_09b44a57",
+      "type": "guarantee",
+      "label": "Invalidité (origine privée)",
+      "properties": {
+        "full_name": "Invalidité (origine privée)",
+        "description": "Pension d'invalidité versée dès la reconnaissance de l'état d'invalidité par la MSA, égale à 1/12e de 33% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse à la liquidation de la pension vieillesse du régime de base ou au décès du membre participant.",
+        "amount": "1/12e de 33% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      }
+    },
+    {
+      "id": "guarantee_913025b5",
+      "type": "guarantee",
+      "label": "Invalidité (origine professionnelle)",
+      "properties": {
+        "full_name": "Invalidité (origine professionnelle)",
+        "description": "Pension d'invalidité versée dès la reconnaissance par la MSA d'une rente AT/MP avec un taux d'incapacité d'au moins 33%.",
+        "amount": "Non spécifié (dépend de la rente MSA)"
+      }
+    },
+    {
+      "id": "guarantee_f55e0d4b",
+      "type": "guarantee",
+      "label": "Décès (Capital de base)",
+      "properties": {
+        "full_name": "Décès (Capital de base)",
+        "description": "Versement d'un capital de base égal à 130% du salaire de référence au conjoint, partenaire de PACS ou concubin et enfants à charge.",
+        "amount": "130% du salaire de référence"
+      }
+    },
+    {
+      "id": "guarantee_f5fce22e",
+      "type": "guarantee",
+      "label": "Décès (Majoration Familiale)",
+      "properties": {
+        "full_name": "Décès (Majoration Familiale)",
+        "description": "Majoration du capital décès en fonction de la situation familiale : 50% si participant avec conjoint sans enfant à charge, 75% si participant célibataire avec 1 enfant à charge ou avec conjoint et 1 enfant à charge, puis +25% par enfant supplémentaire.",
+        "amount": "50%, 75%, +25% par enfant supplémentaire"
+      }
+    },
+    {
+      "id": "guarantee_a7c8e315",
+      "type": "guarantee",
+      "label": "Décès Simultané du Salarié et de son Conjoint",
+      "properties": {
+        "full_name": "Décès Simultané du Salarié et de son Conjoint",
+        "description": "Versement d'un capital égal à 130% du salaire de référence par enfant à charge.",
+        "amount": "130% du salaire de référence par enfant à charge"
+      }
+    },
+    {
+      "id": "exclusion_ff65c05c",
+      "type": "exclusion",
+      "label": "Prestations versées uniquement tant que le régime ...",
+      "properties": {
+        "full_text": "Prestations versées uniquement tant que le régime de base intervient pour l'incapacité et l'invalidité."
+      }
+    },
+    {
+      "id": "exclusion_fd3eb82a",
+      "type": "exclusion",
+      "label": "Le décès simultané doit avoir lieu dans les 24h ou...",
+      "properties": {
+        "full_text": "Le décès simultané doit avoir lieu dans les 24h ou 12 mois suivant le décès de l'assuré."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "agrica",
+      "target": "product_186dd38d",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_186dd38d",
+      "target": "guarantee_59db3567",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_186dd38d",
+      "target": "guarantee_8c20ccc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_186dd38d",
+      "target": "guarantee_d280c67a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_186dd38d",
+      "target": "guarantee_c234bb81",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_186dd38d",
+      "target": "guarantee_36ec722f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_f9d6922c",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "guarantee_600a1ab3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "guarantee_733c9fda",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "guarantee_1741ec6e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "guarantee_36ec722f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "exclusion_34445ecd",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_f9d6922c",
+      "target": "exclusion_81587efd",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_a2c2787e",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_4aa3e4e9",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_f32a3eda",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_07e1247e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "guarantee_5bae325a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "exclusion_33eef91d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_a2c2787e",
+      "target": "exclusion_f48cd592",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_2d06fcc1",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_2c042589",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_70292232",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_2c918e46",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_0fe5e92a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_b22e250f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_7c1a69b9",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_46b68577",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_d41cea73",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_5f342347",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_02118b9c",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_1b2a099f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_8ed4792f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_1d255ffc",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_6d90deb0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_a419f73a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "guarantee_ff4c6093",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "exclusion_13656066",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "exclusion_e75716d9",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "exclusion_90e0de29",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_2d06fcc1",
+      "target": "exclusion_d02887a8",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_6ef6d297",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "agrica",
+      "target": "product_7bbe56da",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "guarantee_6afb093f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "guarantee_5bae325a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "guarantee_90165ff0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "guarantee_74bba3cf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "guarantee_04af1d94",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "exclusion_ab67cf3f",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "exclusion_4c9e7db0",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "exclusion_e5c8538f",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "exclusion_7c2c6d27",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_7bbe56da",
+      "target": "exclusion_dac69766",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_3c389c81",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_ee95942e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_cfc42de0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_45ec30e2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_1d255ffc",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_1edaf30f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_4e322a5c",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "guarantee_15c99709",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "exclusion_13656066",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "exclusion_168b6bf5",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "exclusion_c492a140",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "exclusion_98f6e17d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3c389c81",
+      "target": "exclusion_0bdbbdcc",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_dd75e3b7",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_59db3567",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_8c20ccc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_d280c67a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_c234bb81",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_e323bc03",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd75e3b7",
+      "target": "guarantee_36ec722f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_f2b74d62",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_bf2dfa1f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_f32a3eda",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_07e1247e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "guarantee_5bae325a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "exclusion_38951716",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_f2b74d62",
+      "target": "exclusion_0b5b3875",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_6da23792",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_3cf45a21",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_f32a3eda",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_c234bb81",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "guarantee_5bae325a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "exclusion_ea1dbe9f",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "exclusion_f460131d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "exclusion_7907be3d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "exclusion_afbf4699",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6da23792",
+      "target": "exclusion_546087dc",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_987747bb",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_2c042589",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_41fff7da",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_68c94d3f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_a024fc28",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_0fe5e92a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_bba7f3c1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_b22e250f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_024aa0a9",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_7a72ef7c",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_04705f11",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_e11c9964",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_2a1d3d6d",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_02118b9c",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_87c5292f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_226d97c5",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_8ed4792f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_1d255ffc",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_cd3afa3a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_50dc0481",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_6d90deb0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_d599c87d",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_05811dca",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_aec103b6",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_07f17380",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_bc69cb9b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_b24d70ea",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_0bc3d3e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "guarantee_4b0ccd99",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "exclusion_d0de07d9",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "exclusion_d0db67a4",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "exclusion_75e13ea1",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "exclusion_3b8ee4bf",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_987747bb",
+      "target": "exclusion_9d4d1e1c",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_8124b45c",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "agrica",
+      "target": "product_1ecea697",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_6afb093f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_c86ffd55",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_726e426b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_7dd8dab3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_fe979c5e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "guarantee_1741ec6e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "exclusion_fed029b8",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "exclusion_051e2518",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "exclusion_5ecc933d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "exclusion_7c2c6d27",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1ecea697",
+      "target": "exclusion_53041719",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_3384d2cb",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_709ac427",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_78dc0e85",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_051f2908",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_68c42daa",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_3f31370b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_11f1b23e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_33db3747",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_4a0432d8",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_1741ec6e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "guarantee_f8c2dbb3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "exclusion_75668bf6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "exclusion_c7046d25",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_3384d2cb",
+      "target": "exclusion_90e0de29",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_5fc492b5",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_3bb7f323",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_48aa9bc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_7a6cd261",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_d5dea5b2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_89369e5a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "guarantee_c2a73ea0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5fc492b5",
+      "target": "exclusion_6739f2c6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_f488e5b4",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_f488e5b4",
+      "target": "guarantee_d50b9380",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f488e5b4",
+      "target": "guarantee_71489b8d",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_f488e5b4",
+      "target": "exclusion_e975c667",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_f488e5b4",
+      "target": "exclusion_0d2dbb31",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_5ac37cb3",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_5ac37cb3",
+      "target": "guarantee_7b1bc1ae",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5ac37cb3",
+      "target": "guarantee_4930aff2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5ac37cb3",
+      "target": "guarantee_979ea23b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_41693702",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_ff57691a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_6b2958c1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_773c5f31",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_efe8a86f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_5053bfa7",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_1beee9f3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_ec17c3c2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_657eb53b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_e97870af",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_7861fbba",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_8c1786db",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "guarantee_71716699",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "exclusion_d0de07d9",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "exclusion_d96cd959",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "exclusion_75e13ea1",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "exclusion_53fd8f7c",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_41693702",
+      "target": "exclusion_a7a75bf0",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_1b17c63d",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_ff57691a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_6b2958c1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_773c5f31",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_45164953",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_5053bfa7",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_fbd6a77a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_7861fbba",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "guarantee_71716699",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "exclusion_13656066",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "exclusion_e75716d9",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "exclusion_fab51ee5",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "exclusion_27661a2a",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_1b17c63d",
+      "target": "exclusion_8713c414",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_5f044859",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_ff57691a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_773c5f31",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_45164953",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_5053bfa7",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_df844ca6",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_fbd6a77a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_7861fbba",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_71716699",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "exclusion_40383f96",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "exclusion_a14eae1e",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_afb627d9",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "agrica",
+      "target": "product_8ecb229e",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_c234bb81",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_3dc56fd4",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_7dd8dab3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_adb5a008",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_1741ec6e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_4a537be4",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_4adee024",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_5ecc933d",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_dac69766",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_8a67d4bb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_50dbd416",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_50dbd416",
+      "target": "exclusion_f1ba67f1",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_50dbd416",
+      "target": "exclusion_6696f2e5",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_50dbd416",
+      "target": "exclusion_3ea4d697",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_859c56e8",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_f344e1e8",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_1ba1630c",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_a359846a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_773c5f31",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_45164953",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_8f047996",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_b5511663",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_ec17c3c2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_24278507",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_fbd6a77a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_8bec8439",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_e97870af",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_208e5d1d",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_7861fbba",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_8c1786db",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "guarantee_71716699",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "exclusion_75668bf6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "exclusion_c7046d25",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "exclusion_90e0de29",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_859c56e8",
+      "target": "exclusion_1a48e004",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_97c4da62",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_ff57691a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_26a95726",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_a359846a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_773c5f31",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_9ffd3bec",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_ec17c3c2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_24278507",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_bbb406c1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_e5b5eba1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_7861fbba",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_8c1786db",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "guarantee_71716699",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "exclusion_75668bf6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "exclusion_c7046d25",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "exclusion_75e13ea1",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "exclusion_53fd8f7c",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_97c4da62",
+      "target": "exclusion_a7a75bf0",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_c2305851",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_9412ad44",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_8f047996",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_b5511663",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_3398ba51",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_4a127637",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_204e12e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_3f15e986",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "guarantee_8c1786db",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "exclusion_70dfd3c8",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "exclusion_141689f5",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_5f044859",
+      "target": "exclusion_0f1acd4e",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_d50b9380",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_e729496d",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_a37abd49",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_64611cae",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "guarantee_5bae325a",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_c7f10571",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_8ecb229e",
+      "target": "exclusion_5a1c6ecb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_9211de41",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_9211de41",
+      "target": "exclusion_44cf449a",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_9211de41",
+      "target": "exclusion_94b7a4eb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_9211de41",
+      "target": "exclusion_e9897857",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_839aaf10",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "guarantee_8c20ccc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "guarantee_3129980f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "guarantee_b64372de",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "guarantee_bba7f3c1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "guarantee_334989cf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "exclusion_0da5c237",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "exclusion_36bdcd27",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "exclusion_61a71a97",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_839aaf10",
+      "target": "exclusion_e9acbf80",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_6958bd99",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "guarantee_8c20ccc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "guarantee_a1d74123",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "guarantee_84885896",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "guarantee_364af2a1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "exclusion_3e17fffb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "exclusion_a2f06f70",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "exclusion_49924c61",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "exclusion_a791bf5a",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_6958bd99",
+      "target": "exclusion_cdbbd540",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_98c8773b",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "guarantee_fea52340",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "exclusion_3e17fffb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_98c8773b",
+      "target": "exclusion_fa67c695",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_dd2de9c1",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_dd2de9c1",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd2de9c1",
+      "target": "guarantee_3129980f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd2de9c1",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd2de9c1",
+      "target": "guarantee_93631752",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_dd2de9c1",
+      "target": "exclusion_769271d6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_b44917c9",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_8c20ccc2",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_3129980f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_b364d7ae",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_60b03356",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_c274cc9f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "guarantee_d4e7f5af",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "exclusion_bdd7999f",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "exclusion_aa0d025b",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_b44917c9",
+      "target": "exclusion_b726f1d9",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_cbacfc0e",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_e711ef49",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_ecca05aa",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_9f2603a7",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_068e62bb",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_49de9ceb",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_fb9175df",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "guarantee_93631752",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "exclusion_248e9ad7",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_cbacfc0e",
+      "target": "exclusion_7eb7557f",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_86d8b813",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "guarantee_84885896",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "guarantee_364af2a1",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "exclusion_3e17fffb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "exclusion_4ab854a6",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "exclusion_904bde50",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "exclusion_23bab3e4",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_86d8b813",
+      "target": "exclusion_5fc75b7e",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_4f626dbf",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "guarantee_ebd4d5e3",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "guarantee_95821885",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "guarantee_8bee3cdf",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "guarantee_fea52340",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "exclusion_3e17fffb",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_4f626dbf",
+      "target": "exclusion_b46f3e11",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_b2466702",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_e711ef49",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_ecca05aa",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_2d0675e0",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_6ce1bd9f",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_5c1c5936",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_2daea3fb",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_4ac2a2a5",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_b2466702",
+      "target": "guarantee_93631752",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "agrica",
+      "target": "product_e6b8ea92",
+      "type": "offers",
+      "label": "propose"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_f6ee8238",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_3c9efc73",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_09b44a57",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_913025b5",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_f55e0d4b",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_f5fce22e",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_a7c8e315",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_fb9175df",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "guarantee_93631752",
+      "type": "includes",
+      "label": "inclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "exclusion_ff65c05c",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "product_e6b8ea92",
+      "target": "exclusion_fd3eb82a",
+      "type": "excludes",
+      "label": "exclut"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+      "target": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+      "target": "Convention Collective Nationale de 1952 - Avenant 51",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+      "target": "Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retrait",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+      "target": "Convention Collective Nationale de 1952 – Avenant 51",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+      "target": "Convention Collective Nationale de 1952 - Avenant 51",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+      "target": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51",
+      "target": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Avenant 51",
+      "target": "Convention Collective Nationale de 1952 – Avenant 51",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 – Avenant 51",
+      "target": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 – Loi Évin",
+      "target": "Contrat individuel complémentaire santé Evin (Avenant 52)",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 – Loi Évin",
+      "target": "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Loi Évin",
+      "target": "Contrat individuel complémentaire santé Evin (Avenant 52)",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Convention Collective Nationale de 1952 - Loi Évin",
+      "target": "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Complémentaire santé (contrat responsable)",
+      "target": "Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - ",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Complémentaire santé collective AGRICA pour le régime agricole",
+      "target": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+      "target": "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+      "target": "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Mos",
+      "type": "related",
+      "label": "Similaire"
+    },
+    {
+      "source": "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+      "target": "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Mos",
+      "type": "related",
+      "label": "Similaire"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-31T12:52:50.286909",
+    "total_products": 36,
+    "total_guarantees": 157,
+    "categories": [
+      {
+        "name": "CCN 52 - Avenant 51 (Prévoyance, Santé, Retraite)",
+        "products": [
+          "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retrait",
+          "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+          "Convention Collective Nationale de 1952 - Avenant 51",
+          "Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retrait",
+          "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+          "Convention Collective Nationale de 1952 – Avenant 51"
+        ]
+      },
+      {
+        "name": "Loi Evin (Contrats Individuels)",
+        "products": [
+          "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de",
+          "Convention Collective Nationale de 1952 - Loi Évin",
+          "Convention Collective Nationale de 1952 – Loi Évin",
+          "Contrat individuel complémentaire santé Evin (Avenant 52)",
+          "Santé Évin"
+        ]
+      },
+      {
+        "name": "Complémentaires Santé Générales",
+        "products": [
+          "Complémentaire santé (contrat responsable)",
+          "Complémentaires santé CPCEA",
+          "Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - "
+        ]
+      },
+      {
+        "name": "Régimes de Santé ODA",
+        "products": [
+          "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+          "Complémentaire santé collective AGRICA pour le régime agricole",
+          "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+          "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Mos"
+        ]
+      },
+      {
+        "name": "Régime de protection sociale complémentaire",
+        "products": [
+          "Régime de protection sociale complémentaire (prévoyance, santé, retraite supplém",
+          "Régime de protection sociale complémentaire des ingénieurs et cadres des entrepr"
+        ]
+      }
+    ],
+    "insights": [
+      "Forte concentration de produits liés à la Convention Collective Nationale de 1952 et son Avenant 51, suggérant une importance particulière de ce cadre conventionnel pour AGRICA.",
+      "Présence d'offres spécifiques pour les Organismes de Développement Agricole (ODA) avec une distinction entre Alsace-Moselle et le reste du territoire (Hors Alsace-Moselle), indiquant une prise en compte des spécificités régionales.",
+      "Offre de contrats individuels Loi Evin destinés aux anciens salariés, assurant une continuité de la couverture santé.",
+      "Différenciation entre contrats responsables et non-responsables, indiquant une conformité avec les exigences réglementaires en matière de santé.",
+      "L'offre inclut des régimes de prévoyance, santé et retraite complémentaire, soulignant une approche globale de la protection sociale.",
+      "Certains produits ciblent spécifiquement les ingénieurs et cadres, reflétant une segmentation de la clientèle."
+    ]
+  }
+}

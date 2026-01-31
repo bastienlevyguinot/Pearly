@@ -1,0 +1,152 @@
+================================================================================
+RAPPORT D'ANALYSE DU CORPUS AGRICA
+================================================================================
+Date: 2026-01-31 12:46:52
+
+STATISTIQUES GLOBALES
+----------------------------------------
+Documents analysés: 42
+  • Succès:   39
+  • Partiels: 0
+  • Échecs:   3
+
+PAR CATÉGORIE
+----------------------------------------
+  CCN52: 15/16 succès
+  CCPMA santé ODA: 14/16 succès
+  Régime d'adhésion: 10/10 succès
+
+PRODUITS IDENTIFIÉS
+----------------------------------------
+
+📦 CCPMA Prévoyance - Régime d'adhésion
+   • 202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.pdf
+
+📦 CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)
+   • 202201_NI_CCN 52_PREV SANTE_Ref31.txt
+
+📦 Complémentaire santé (contrat responsable)
+   • 2024-01-info frais de gestion-CPCEA_xlog_3-2558.pdf
+
+📦 Complémentaire santé collective AGRICA pour le régime agricole
+   • 82469 Bareme de cotisation ODA RA 2021.pdf
+
+📦 Complémentaires santé CPCEA
+   • 2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt
+
+📦 Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de 1952, Avenant 52)
+   • 202410_CCN 52_CG valant NI_118.pdf
+
+📦 Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - Socle
+   • 202410_Ex Rembts_CCN 52_SANTE_2813.txt
+
+📦 Contrat individuel complémentaire santé Evin (Avenant 52)
+   • 202410_CCN 52_CG valant NI_118.txt
+
+📦 Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé
+   • 202201_NI_CCN 52_PREV SANTE_Ref31.pdf
+
+📦 Convention Collective Nationale de 1952 - Avenant 51
+   • 202201_TG_CCN52 Av51_Ref131.pdf
+
+📦 Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)
+   • 202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf
+
+📦 Convention Collective Nationale de 1952 - Loi Évin
+   • 202410_CCN 52_TG BAR_EVIN_177.pdf
+
+📦 Convention Collective Nationale de 1952 – Avenant 51
+   • 202201_TG_CCN52 Av51_Ref131.txt
+
+📦 Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)
+   • 202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt
+
+📦 Convention Collective Nationale de 1952 – Loi Évin
+   • 202410_CCN 52_TG BAR_EVIN_177.txt
+
+📦 Frais de santé ODA (Organismes de Développement Agricole) Alsace-Moselle
+   • 82470 - ODA_Tableau de garanties_AM 2020.txt
+
+📦 Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Moselle)
+   • 82471 - ODA_Tableau de garanties_HAM 2020.pdf
+
+📦 Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle
+   • 82470 - ODA_Tableau de garanties_AM 2020.pdf
+
+📦 REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL
+   • 202207_NI_Régime d'adhésion_Prévoyance_171.pdf
+
+📦 Régime Frais de Santé - Ensemble du personnel ODA (Organismes de Développement Agricole)
+   • ccpma_santé_oda_ni 2018.txt
+
+📦 Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE
+   • 82468_ccpma_santé_oda_cg.pdf
+
+📦 Régime Frais de Santé Organismes de Développement Agricole (ODA)
+   • 83083 Bareme des cotisations ODA RG 2021.pdf
+
+📦 Régime d'adhésion Chambre d'agriculture (CCPMA Prévoyance)
+   • 202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.pdf
+
+📦 Régime d'adhésion Chambre d'agriculture - CCPMA Prévoyance
+   • 202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.txt
+
+📦 Régime d'adhésion Chambre d'agriculture - Prévoyance
+   • 202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.pdf
+
+📦 Régime d'adhésion Prévoyance
+   • 202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt
+
+📦 Régime d'adhésion Prévoyance de CCPMA PREVOYANCE
+   • 202207_Règlement_Régime d'adhésion_Prévoyance_23.pdf
+
+📦 Régime de Prévoyance Ensemble du Personnel Salariés Régime d’Adhésion
+   • 202207_NI_Régime d'adhésion_Prévoyance_171.txt
+
+📦 Régime de protection sociale complémentaire (prévoyance, santé, retraite supplémentaire) des ingénieurs et cadres des entreprises et exploitations de la production agricole - Convention Collective Nationale du 2 avril 1952 (Avenant 51)
+   • 202201_CG_CCN 52_PREV SANTE_Ref314.pdf
+
+📦 Régime de protection sociale complémentaire des ingénieurs et cadres des entreprises et exploitations de la production agricole (Convention Collective Nationale du 2 avril 1952)
+   • 202201_CG_CCN 52_PREV SANTE_Ref314.txt
+
+📦 Régime d’adhésion Chambre d’agriculture - CCPMA PRÉVOYANCE
+   • 202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt
+
+📦 Régime d’adhésion Prévoyance
+   • 202207_Règlement_Régime d'adhésion_Prévoyance_23.txt
+
+📦 Régime frais de santé ORGANISMES DE DEVELOPPEMENT AGRICOLE
+   • ccpma_santé_oda_ni 2018.pdf
+   • 82468_ccpma_santé_oda_cg.txt
+
+📦 SANTE EVIN
+   • 83856_ccpma_sante evin_oda_cg ni .pdf
+   • 83856_ccpma_sante evin_oda_cg ni .txt
+
+📦 Santé Évin
+   • 82852_ccpma_sante evin_oda_tg et bar.pdf
+   • 82852_ccpma_sante evin_oda_tg et bar.txt
+
+📦 Tableau des garanties santé 2020 HORS Alsace-Moselle (Organismes de Développement Agricole - ODA)
+   • 82471 - ODA_Tableau de garanties_HAM 2020.txt
+
+TYPES DE DOCUMENTS
+----------------------------------------
+  Conditions Générales: 4
+  Notice d'Information: 4
+  Tableau Garanties: 4
+  Conditions Générales valant Notice d'Information: 4
+  Barème de cotisations: 3
+  Tableau de Garanties: 3
+  Tableau des Garanties et Barème des Cotisations: 3
+  Tableau des Garanties et Barème de Cotisations: 2
+  Notice d'information: 2
+  Règlement: 2
+  Information sur les frais de gestion et prestations: 1
+  Barème des cotisations: 1
+  Information sur les frais de gestion et les prestations des complémentaires santé: 1
+  Exemples de Remboursements: 1
+  Tableau de Garanties et Barème de Cotisations: 1
+  Tableau Garanties et Barème des Cotisations: 1
+  Tableau Garanties et Barème Cotisations: 1
+  Tableau des Garanties et des Cotisations: 1

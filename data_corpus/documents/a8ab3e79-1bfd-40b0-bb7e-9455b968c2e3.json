@@ -1,0 +1,104 @@
+{
+  "doc_id": "a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3",
+  "filename": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+  "file_hash": "688bfe79f6166bd69e9f01a712ae211b33341b646de872c81442fcf996a2f33a",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:17:32.263774",
+  "last_updated": "2026-01-31T12:17:53.360306",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:17:32.263947",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:32.265192",
+      "notes": "Extraction terminée: 7347 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:32.265668",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:17:53.350219",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:17:53.352477",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:53.352780",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:53.355747",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:53.357372",
+      "notes": "Arbre ignoré (erreur)"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:53.357414",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:53.359007",
+      "notes": "KG généré: 22 nœuds, 21 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:53.359451",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:17:53.360303",
+      "notes": "Cohérence validée: 1/3 checks"
+    }
+  ],
+  "error_log": [
+    {
+      "stage": "tree_generation",
+      "error": "'NoneType' object has no attribute 'lower'",
+      "details": {},
+      "timestamp": "2026-01-31T12:17:53.357323"
+    }
+  ],
+  "decision_tree_path": null,
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3_kg.json",
+  "raw_text_length": 7347,
+  "extraction": {
+    "product_name": "Convention Collective Nationale de 1952 – Avenant 51",
+    "product_code": null,
+    "insurer": "AGRICA PREVOYANCE (CPCEA), OCIRP, CPCEA Retraite Supplémentaire",
+    "confidence": 0.4,
+    "extracted_count": 21,
+    "missing_count": 9
+  }
+}

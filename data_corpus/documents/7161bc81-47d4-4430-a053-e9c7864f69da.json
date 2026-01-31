@@ -1,0 +1,91 @@
+{
+  "doc_id": "7161bc81-47d4-4430-a053-e9c7864f69da",
+  "filename": "202410_Ex Rembts_CCN 52_SANTE_2813.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202410_Ex Rembts_CCN 52_SANTE_2813.txt",
+  "file_hash": "ec8a1d00af7df7360b26b5a17af3b0d3be719019da0fdce42e262b7e27d7186b",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:17:54.971879",
+  "last_updated": "2026-01-31T12:18:16.156617",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:17:54.972026",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:54.974934",
+      "notes": "Extraction terminée: 12265 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:54.975258",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:18:16.134102",
+      "notes": "Extraction terminée: 24 éléments"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:16.136859",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:16.137576",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:16.140900",
+      "notes": "Arbre généré: 24 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:16.141399",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:16.152248",
+      "notes": "KG généré: 97 nœuds, 113 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:16.153304",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:18:16.156612",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/7161bc81-47d4-4430-a053-e9c7864f69da_2813.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/7161bc81-47d4-4430-a053-e9c7864f69da_kg.json",
+  "raw_text_length": 12265,
+  "extraction": {
+    "product_name": "Contrat d’assurance santé responsable",
+    "product_code": "2813",
+    "insurer": "AGRICA PREVOYANCE (CPCEA)",
+    "confidence": 0.3,
+    "extracted_count": 24,
+    "missing_count": 9
+  }
+}

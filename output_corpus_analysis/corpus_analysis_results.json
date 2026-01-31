@@ -1,0 +1,3141 @@
+[
+  {
+    "file_name": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "56b3a0833e78",
+    "extraction_method": "docling",
+    "extraction_time_sec": 13.86,
+    "text_length": 11809,
+    "pages_count": 2,
+    "tables_count": 6,
+    "analysis_time_sec": 8.24,
+    "document_type": "Barème de cotisations",
+    "product_name": "Convention Collective Nationale de 1952 - Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)",
+    "effective_date": "01/01/2022",
+    "guarantees": [
+      {
+        "nom": "Prévoyance (Décès)",
+        "description": "Capital Décès (diverses formules : 50% à 250% du salaire annuel brut), majoration enfant, doublement en cas d'accident, garantie double effet",
+        "taux_ou_montant": "Formule 1: 1,00% du SAB, Formule 2+: 0,80% du SAB, Formule 2: 0,60% du SAB, Formule 3: 0,40% du SAB, Formule 4: 0,06% du SAB"
+      },
+      {
+        "nom": "Incapacité temporaire de travail",
+        "description": "Versement d'indemnités journalières dès le 1er jour d'arrêt",
+        "taux_ou_montant": "0,19% TA et 0,22% TB/TC"
+      },
+      {
+        "nom": "Rente de conjoint OCIRP",
+        "description": "Rente temporaire, rente viagère, majoration enfant ou rente d'orphelin, capital substitutif (sous conditions)",
+        "taux_ou_montant": "Formule 1: 0,63% du SAB TA/TB/TC, Formule 2: 0,53% du SAB TA/TB/TC, Formule 3: 0,39% du SAB TA/TB/TC, Formule 4: 0,27% du SAB TA/TB/TC, Formule 5: 0,15% du SAB TA/TB/TC"
+      },
+      {
+        "nom": "Frais de Santé",
+        "description": "Modules Soins, Hospitalisation et Transports, Optique, Dentaire",
+        "taux_ou_montant": "Forfait 10 €/mois/famille (Module Soins), Forfait 16 €/mois/famille (Modules Soins + Hospitalisation et Transports, Soins + Optique, Soins + Dentaire), Forfait 25 €/mois/famille (Tous les modules)"
+      },
+      {
+        "nom": "Retraite Supplémentaire",
+        "description": "Versement d'une rente viagère au départ à la retraite, réversible en cas de décès",
+        "taux_ou_montant": "A définir selon le choix du taux de cotisation"
+      }
+    ],
+    "exclusions": [],
+    "cotisations": {
+      "prevoyance": {
+        "tranche_a": {
+          "employeur": "1,24%",
+          "salarie": "0,24%",
+          "total": "1,48%"
+        },
+        "tranches_bc": {
+          "employeur": "1,66%",
+          "salarie": "0,99%",
+          "total": "2,65%"
+        }
+      },
+      "retraite_supplementaire": {
+        "tranche_a": {
+          "employeur": "1,43%",
+          "salarie": "1,07%",
+          "total": "2,50%"
+        },
+        "tranches_bc": {
+          "employeur": "0,20%",
+          "salarie": "0,30%",
+          "total": "0,50%"
+        }
+      },
+      "frais_de_sante": {
+        "hors_alsace_moselle": {
+          "employeur": "64,50 €",
+          "salarie": "64,50 €",
+          "total": "129 €"
+        },
+        "alsace_moselle": {
+          "employeur": "47 €",
+          "salarie": "47 €",
+          "total": "94 €"
+        }
+      },
+      "apecita": {
+        "tranche_a": {
+          "employeur": "0,036%",
+          "salarie": "0,024%",
+          "total": "0,06%"
+        },
+        "tranche_b": {
+          "employeur": "0,036%",
+          "salarie": "0,024%",
+          "total": "0,06%"
+        }
+      }
+    },
+    "key_points": [
+      "Barème des cotisations pour la CCN 52 à compter du 1er janvier 2022.",
+      "Cotisations forfaitaires pour la santé et en pourcentage du salaire brut (par tranches) pour la prévoyance/retraite supplémentaire.",
+      "Présence de cotisations obligatoires et optionnelles.",
+      "Distinction des cotisations en fonction de la région (Alsace-Moselle) pour les frais de santé.",
+      "Cotisations APECITA incluses."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un barème de cotisations pour la Convention Collective Nationale de 1952, avenant 51, applicable à partir du 1er janvier 2022. Il détaille les cotisations obligatoires et optionnelles pour la prévoyance, la santé et la retraite supplémentaire, en distinguant les parts employeur et salarié, ainsi que les tranches de salaire concernées.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:36:54.849098"
+  },
+  {
+    "file_name": "202201_CG_CCN 52_PREV SANTE_Ref314.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_CG_CCN 52_PREV SANTE_Ref314.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "f1e17461a141",
+    "extraction_method": "docling",
+    "extraction_time_sec": 35.28,
+    "text_length": 211875,
+    "pages_count": 47,
+    "tables_count": 13,
+    "analysis_time_sec": 4.4,
+    "document_type": "Conditions Générales",
+    "product_name": "Régime de protection sociale complémentaire (prévoyance, santé, retraite supplémentaire) des ingénieurs et cadres des entreprises et exploitations de la production agricole - Convention Collective Nationale du 2 avril 1952 (Avenant 51)",
+    "effective_date": "1er janvier 2022",
+    "guarantees": [
+      {
+        "nom": "Prévoyance",
+        "description": "Incapacité temporaire de travail, incapacité permanente de travail, capital décès, rente éducation, indemnité frais d'obsèques, portabilité des droits",
+        "taux_ou_montant": "Non spécifié dans l'extrait"
+      },
+      {
+        "nom": "Frais de santé",
+        "description": "Garantie complémentaire frais de santé (détails dans le Titre 10)",
+        "taux_ou_montant": "Non spécifié ici"
+      },
+      {
+        "nom": "Assistance",
+        "description": "Garantie assistance (détails au Titre 12)",
+        "taux_ou_montant": "Non spécifié"
+      },
+      {
+        "nom": "Retraite Supplémentaire",
+        "description": "Plan d'Epargne Retraite CPCEA (assuré par CPCEA Retraite Supplémentaire depuis le 02/06/2021)",
+        "taux_ou_montant": "Non spécifié"
+      }
+    ],
+    "exclusions": [
+      "Exclusions des garanties de prévoyance (section 5.11)",
+      "Limites et exclusions de la garantie frais de santé (section 6.4)"
+    ],
+    "cotisations": {
+      "taux": "Non spécifié dans cet extrait, déterminé par les partenaires sociaux de la CCN de 1952",
+      "assiette": "Non spécifié dans cet extrait, voir section 4.1"
+    },
+    "key_points": [
+      "Contrat collectif et obligatoire pour les salariés appartenant au groupe assuré (cadres AGIRC) relevant de la Convention Collective Nationale du 2 avril 1952.",
+      "Adhésion des entreprises entrant dans le champ d'application territorial et professionnel de la CCN 1952.",
+      "Gestion des prestations incapacité temporaire de travail et frais de santé déléguée aux caisses de la Mutualité Sociale Agricole (MSA) pour la métropole.",
+      "Possibilité de dispense d'affiliation à la garantie frais de santé sous certaines conditions (CDD, CMU-C, etc.).",
+      "Maintien des garanties en cas de suspension du contrat de travail indemnisée."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les Conditions Générales du régime de protection sociale complémentaire AGRICA pour les ingénieurs et cadres relevant de la CCN de 1952. Il couvre la prévoyance, la santé et la retraite supplémentaire, avec une date d'effet au 1er janvier 2022. Le document détaille les conditions d'adhésion, les garanties offertes, les obligations des parties et les modalités de résiliation.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:37:18.454645"
+  },
+  {
+    "file_name": "202201_NI_CCN 52_PREV SANTE_Ref31.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_NI_CCN 52_PREV SANTE_Ref31.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "681542ce03e0",
+    "extraction_method": "docling",
+    "extraction_time_sec": 24.43,
+    "text_length": 201668,
+    "pages_count": 44,
+    "tables_count": 13,
+    "analysis_time_sec": 5.53,
+    "document_type": "Notice d'Information",
+    "product_name": "Convention Collective Nationale de 1952 (Avenant 51) - Prévoyance et Santé",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Versement d'une indemnité journalière complémentaire en cas d'incapacité temporaire de travail suite à maladie, accident, maternité, etc.",
+        "taux_ou_montant": "25% de la fraction du salaire journalier brut <= plafond SS; 70% de la fraction > plafond SS"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Versement d'une pension complémentaire en cas d'invalidité (cat. 2 ou 3) ou rente AT/MP (taux >= 66.66%).",
+        "taux_ou_montant": "40% de la fraction du salaire annuel brut <= plafond SS; 90% de la fraction > plafond SS"
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital en cas de décès du salarié.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Rente d'Education",
+        "description": "Versement d'une rente pour les enfants à charge en cas de décès du salarié.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Indemnité Frais d'Obsèques",
+        "description": "Versement d'une indemnité pour les frais d'obsèques.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Garantie Frais de Santé",
+        "description": "Remboursement des frais de santé complémentaires.",
+        "taux_ou_montant": "Voir Tableaux de Garantie"
+      },
+      {
+        "nom": "Garantie Assistance",
+        "description": "Services d'assistance.",
+        "taux_ou_montant": "Voir Titre 11"
+      }
+    ],
+    "exclusions": [
+      "Exclusions des garanties de prévoyance (Titre 3.11)",
+      "Limites et exclusions de la garantie frais de santé (Titre 4.5)"
+    ],
+    "cotisations": {
+      "taux": "Définis par les partenaires sociaux de la CCN 1952",
+      "assiette": "Salaire brut entrant dans l'assiette des cotisations du régime de base de Sécurité Sociale",
+      "modalites_paiement": "Précomptées sur la fiche de paie par l'employeur"
+    },
+    "key_points": [
+      "Affiliation obligatoire pour les salariés relevant du régime de retraite complémentaire AGIRC.",
+      "Maintien des garanties en cas de suspension du contrat de travail sous certaines conditions.",
+      "Possibilité de dispense d'affiliation à la garantie frais de santé dans certains cas.",
+      "Modalités de portabilité des droits en cas de rupture du contrat de travail.",
+      "Procédure de réclamation et de médiation en cas de désaccord."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est une notice d'information concernant les garanties de prévoyance et de frais de santé proposées dans le cadre de la Convention Collective Nationale de 1952 (Avenant 51). Il détaille les conditions d'affiliation, les garanties offertes, les cotisations, les exclusions, et les modalités de portabilité et de réclamation. Le document mentionne également les organismes assureurs, les délégations de gestion et l'existence d'un réseau de soins partenaire.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:37:59.666277"
+  },
+  {
+    "file_name": "202201_TG_CCN52 Av51_Ref131.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_TG_CCN52 Av51_Ref131.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "1c47371f4b67",
+    "extraction_method": "docling",
+    "extraction_time_sec": 15.19,
+    "text_length": 79799,
+    "pages_count": 6,
+    "tables_count": 12,
+    "analysis_time_sec": 10.19,
+    "document_type": "Tableau Garanties",
+    "product_name": "Convention Collective Nationale de 1952 - Avenant 51",
+    "effective_date": "1er Janvier 2022",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail (Maladie Professionnelle, Accident du Travail, Maternité)",
+        "description": "Indemnité journalière complémentaire",
+        "taux_ou_montant": "25 % du SAB* Tranche A + 70 % du SAB* au-delà (Tranche B/C) en cas de maladie ou accident de la vie privée, à compter du 4ème jour d'arrêt"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail (Non Professionnelle Catégorie 2 ou 3)",
+        "description": "Pension d'invalidité complémentaire",
+        "taux_ou_montant": "40 % du SAB* Tranche A + 90 % du SAB* au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail (Professionnelle, taux > 66.66%)",
+        "description": "Pension d'invalidité complémentaire",
+        "taux_ou_montant": "40 % du SAB* Tranche A + 90 % du SAB* au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Capital Décès",
+        "taux_ou_montant": "Capital de base ==> 150% du SAB*, Majorations familiales ==> 25 % du SAB* par enfant à charge ==> 50 % du SAB* pour le conjoint, cocontractant d'un PACS ou concubin"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Rente éducation",
+        "taux_ou_montant": "Double effet: en cas de décès simultané ==> 100 % du capital décès (capital de base + majorations familiales éventuelles), ==> 5 000 points ** par an et par enfant"
+      },
+      {
+        "nom": "Invalidité Absolue et Définitive du Salarié",
+        "description": "Capital Décès (versement anticipé)",
+        "taux_ou_montant": "Versement anticipé du capital de base (en une seule fois)"
+      },
+      {
+        "nom": "Décès Salarié/Conjoint/Enfant",
+        "description": "Indemnité Frais d'Obsèques",
+        "taux_ou_montant": "Remboursement des frais réellement engagés dans la limite de 100 % du PMSS***"
+      },
+      {
+        "nom": "Soins Courants (Médecins Généralistes Adhérents DPTM)",
+        "description": "Remboursement total",
+        "taux_ou_montant": "400% BR"
+      },
+      {
+        "nom": "Soins Courants (Honoraires paramédicaux)",
+        "description": "Remboursement total",
+        "taux_ou_montant": "100%FR"
+      },
+      {
+        "nom": "Honoraires médecines douces",
+        "description": "Remboursement",
+        "taux_ou_montant": "50 €/séance limité à 4 séances/an/bénéficiaire"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée",
+        "description": "Remboursement",
+        "taux_ou_montant": "50 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Chambre particulière (hors maternité et psychiatrie)",
+        "description": "Remboursement",
+        "taux_ou_montant": "100 %FR/jour limité à 180 jours/an/bénéficiaire ou 90 %FR/jour limité à 180 jours/an/ bénéficiaire"
+      },
+      {
+        "nom": "Maternité",
+        "description": "Remboursement",
+        "taux_ou_montant": "1/3 du PMSS"
+      },
+      {
+        "nom": "Prime de maternité ou d'adoption",
+        "description": "Remboursement",
+        "taux_ou_montant": "210 € pour les 2 premiers enfants et 310 € à partir du 3 ème"
+      },
+      {
+        "nom": "Lentilles non remboursées par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "470 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Chirurgie réfractive cornéenne de l'œil (par œil)",
+        "description": "Remboursement",
+        "taux_ou_montant": "1000 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "1 700 € - RO/Oreille"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d'honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l'article L.160-13 du Code de la Sécurité sociale",
+      "Cures thermales, médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (pour le ticket modérateur)",
+      "Dépassements d'honoraires des médecins non adhérents à l'un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) (restriction, pas exclusion totale)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Tableau de garanties prévoyance et santé de la Convention Collective Nationale de 1952 - Avenant 51.",
+      "Effet au 1er janvier 2022.",
+      "Garanties prévoyance incluant incapacité temporaire, incapacité permanente et décès, exprimées en pourcentage du Salaire Annuel Brut (SAB).",
+      "Garanties santé avec différents niveaux de remboursement (100% FR, 400% BR, etc.) selon le type de soin et l'adhésion du médecin au DPTM.",
+      "Respect des obligations liées aux contrats « solidaires et responsables » avec prise en charge du 100% Santé."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un tableau des garanties prévoyance et santé de l'avenant 51 de la Convention Collective Nationale de 1952, applicable au 1er janvier 2022. Il détaille les prestations en cas d'incapacité de travail, décès et les remboursements des frais de santé, incluant les soins courants, l'hospitalisation, l'optique, le dentaire et l'audiologie, avec des niveaux de garanties variables en fonction des situations et du respect du parcours de soins.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:38:31.178976"
+  },
+  {
+    "file_name": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/2024-01-info frais de gestion-CPCEA_xlog_3-2558.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "bdab75bf0e72",
+    "extraction_method": "docling",
+    "extraction_time_sec": 0.87,
+    "text_length": 3707,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 2.51,
+    "document_type": "Information sur les frais de gestion et prestations",
+    "product_name": "Complémentaire santé (contrat responsable)",
+    "effective_date": null,
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [
+      "Transparence sur l'utilisation des cotisations pour les prestations et les frais de gestion.",
+      "Ratio prestations versées / cotisations : 89,50 % (données 2022).",
+      "Ratio frais de gestion / cotisations : 13,40 % (données 2022).",
+      "Possibilité de résilier le contrat à tout moment après un an d'adhésion (résiliation infra-annuelle)."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document de CPCEA informe les adhérents sur la répartition de leurs cotisations entre le versement des prestations de santé (89,50%) et les frais de gestion (13,40%) pour l'année 2022. Il rappelle l'importance de ces ratios pour le maintien des avantages fiscaux des contrats responsables et la possibilité de résilier le contrat après un an d'adhésion.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:38:58.071418"
+  },
+  {
+    "file_name": "202410_CCN 52_CG valant NI_118.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_CCN 52_CG valant NI_118.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "8c7575c4f8f9",
+    "extraction_method": "docling",
+    "extraction_time_sec": 23.69,
+    "text_length": 138095,
+    "pages_count": 38,
+    "tables_count": 9,
+    "analysis_time_sec": 6.21,
+    "document_type": "Conditions Générales valant Notice d'Information",
+    "product_name": "Contrat Individuel Complémentaire Santé Évin (Convention Collective Nationale de 1952, Avenant 52)",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Remboursement des frais de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé engagées, en complétant les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais réellement engagés.",
+        "taux_ou_montant": "Voir tableaux de garanties"
+      },
+      {
+        "nom": "Garantie Assistance",
+        "description": "Prestations d'assistance à destination des bénéficiaires, pour couvrir les conséquences d'une maladie, d'un accident ou d'un décès.",
+        "taux_ou_montant": "Voir Titre 10"
+      },
+      {
+        "nom": "Réseau de soins Carte Blanche Partenaires",
+        "description": "Accès aux services du réseau de soins Carte Blanche Partenaires.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Prise en charge intégrale du ticket modérateur",
+        "description": "Pour l'ensemble des dépenses de santé remboursées par le régime de base, sauf exceptions (cure thermale, médicaments SMR faible ou modéré, homéopathie)",
+        "taux_ou_montant": "Intégralité"
+      },
+      {
+        "nom": "Prise en charge forfait patient urgences (FPU)",
+        "description": "Prise en charge du forfait patient urgences",
+        "taux_ou_montant": "Intégralité"
+      }
+    ],
+    "exclusions": [
+      "Frais engagés avant la date d'entrée en vigueur ou après la cessation de la garantie.",
+      "Frais résultant d'actes non pris en charge par le régime de base, sauf exceptions prévues au tableau de garanties.",
+      "Pénalités appliquées en cas de non-respect du parcours de soins.",
+      "Participation forfaitaire et franchises médicales.",
+      "Forfait journalier hospitalier des établissements médico-sociaux."
+    ],
+    "cotisations": {
+      "type": "Adulte/Enfant",
+      "description": "Cotisation principale pour le souscripteur, additionnelle pour les ayants droit (adulte ou enfant).",
+      "plafond_evin": {
+        "an1": "100% du tarif des actifs",
+        "an2": "125% du tarif des actifs",
+        "an3": "150% du tarif des actifs",
+        "apres_an3": "Révisable"
+      },
+      "reduction_deces": "Abattement de 40% sur le tarif applicable la 3ème année en cas de décès du souscripteur ou de son conjoint/PACS/concubin."
+    },
+    "key_points": [
+      "Contrat individuel santé Évin pour anciens salariés (Convention Collective Nationale de 1952 Avenant 52).",
+      "Maintien des garanties collectives santé en cas de rupture de contrat de travail, rente invalidité, pension de retraite ou revenu de remplacement.",
+      "Modalités de souscription : dans les 6 mois suivant la rupture du contrat de travail.",
+      "Possibilité de renonciation dans les 30 jours suivant la souscription.",
+      "Résiliation annuelle possible au plus tard le 31 octobre pour effet au 31 décembre, ou infra-annuelle après un an."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les conditions générales d'un contrat individuel complémentaire santé Évin proposé par AGRICA, destiné aux anciens salariés relevant de la Convention Collective Nationale de 1952 (Avenant 52). Il détaille les garanties, les exclusions, les modalités de cotisations, les conditions de souscription et de résiliation, ainsi que les dispositions relatives à la protection des données personnelles et au règlement des litiges.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:39:02.963299"
+  },
+  {
+    "file_name": "202410_CCN 52_TG BAR_EVIN_177.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_CCN 52_TG BAR_EVIN_177.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "0548732b269e",
+    "extraction_method": "docling",
+    "extraction_time_sec": 16.44,
+    "text_length": 63308,
+    "pages_count": 6,
+    "tables_count": 10,
+    "analysis_time_sec": 6.01,
+    "document_type": "Tableau de Garanties",
+    "product_name": "Convention Collective Nationale de 1952 - Loi Évin",
+    "effective_date": "1er Octobre 2024",
+    "guarantees": [
+      {
+        "nom": "Honoraires des médecins généralistes non adhérents au DPTM (Soins courants)",
+        "description": "Remboursement du régime de base",
+        "taux_ou_montant": "70 % BR (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Consultation psychologue (dispositif MonPsy)",
+        "description": "Dans la limite de 8 séances/an",
+        "taux_ou_montant": "60 % BR (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Frais de séjour (Hospitalisation)",
+        "description": "Remboursement complémentaire SOCLE",
+        "taux_ou_montant": "330 % BR (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Prime de maternité ou d'adoption",
+        "description": "Remboursement complémentaire SOCLE",
+        "taux_ou_montant": "1/3 du PMSS (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Equipement : 2 verres + monture (Optique)",
+        "description": "Remboursement complémentaire SOCLE. 1 équipement par bénéficiaire et pour 2 ans (7). Maximum: 100€ pour la monture de classe B et 30€ pour la monture de classe A",
+        "taux_ou_montant": "Voir description (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Prothèses (hors 100% Santé): -Prothèses à honoraires maîtrisés (Dentaire)",
+        "description": "Remboursement complémentaire SOCLE",
+        "taux_ou_montant": "420%BR (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Aides auditives Classe Il prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement complémentaire SOCLE",
+        "taux_ou_montant": "1700€ -RO / Oreille (Hors Alsace Moselle)"
+      },
+      {
+        "nom": "Honoraires des médecins généralistes non adhérents au DPTM (Soins courants)",
+        "description": "Remboursement du régime de base",
+        "taux_ou_montant": "90 % BR (Alsace Moselle)"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d'honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l' article L.160-13 du Code de la Sécurité sociale.",
+      "Cures thermales (sauf exceptions pour la prise en charge du ticket modérateur)",
+      "Médicaments à service médical rendu faible ou modéré (sauf exceptions pour la prise en charge du ticket modérateur)",
+      "Médicaments homéopathiques (sauf exceptions pour la prise en charge du ticket modérateur)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Garanties santé régies par la Convention Collective Nationale de 1952 et la Loi Évin.",
+      "Tableaux de garanties distincts pour le régime général (hors Alsace-Moselle) et le régime Alsace-Moselle.",
+      "Respect des obligations liées aux contrats « solidaires et responsables ».",
+      "Prise en charge des paniers de soins 100% santé en optique, dentaire et audiologie.",
+      "Remboursements exprimés en pourcentage de la Base de Remboursement (BR) ou en Frais Réels (FR), avec des plafonds spécifiques pour certains postes."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les tableaux de garanties santé pour la Convention Collective Nationale de 1952, en conformité avec la loi Évin, applicables à partir du 1er Octobre 2024. Il détaille les remboursements pour divers postes de santé, distinguant les régimes hors Alsace-Moselle et Alsace-Moselle, et met en avant le respect des contrats solidaires et responsables ainsi que la prise en charge des paniers 100% Santé.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:39:34.392073"
+  },
+  {
+    "file_name": "202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+    "file_type": "PDF",
+    "category": "CCN52",
+    "file_hash": "7841fa6473ec",
+    "extraction_method": "docling",
+    "extraction_time_sec": 2.45,
+    "text_length": 62,
+    "pages_count": 4,
+    "tables_count": 0,
+    "analysis_time_sec": 0,
+    "document_type": "",
+    "product_name": "",
+    "effective_date": "",
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [],
+    "quality_score": 0,
+    "summary": "",
+    "status": "failed",
+    "error": "Texte trop court",
+    "timestamp": "2026-01-31T12:39:58.351617"
+  },
+  {
+    "file_name": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "235989399772",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0001,
+    "text_length": 7415,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 9.04,
+    "document_type": "Barème des cotisations",
+    "product_name": "Convention Collective Nationale de 1952 – Avenant 51 (Prévoyance, Santé, Retraite Supplémentaire)",
+    "effective_date": "01/01/2022",
+    "guarantees": [
+      {
+        "nom": "Prévoyance (Décès)",
+        "description": "Capital Décès (Formule 1 à 4 et modulable) : Capital de 250% à 50% du salaire de référence (variable selon formule), montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+        "taux_ou_montant": "Formule 1: 1.00% du SAB; Formule 2+: 0.80% du SAB; Formule 2: 0.60% du SAB; Formule 3: 0.40% du SAB; Formule 4: 0.06% du SAB"
+      },
+      {
+        "nom": "Incapacité temporaire de travail",
+        "description": "Versement d’indemnités journalières à compter du 1er jour d’arrêt de travail.",
+        "taux_ou_montant": "0.19 % TA et 0.22 % TB/TC"
+      },
+      {
+        "nom": "Rente de conjoint OCIRP",
+        "description": "Rente temporaire + rente viagère + majoration enfant ou rente d’orphelin ou capital substitutif (si l’assuré est célibataire, veuf ou divorcé à son décès).",
+        "taux_ou_montant": "Variable selon formule (1 à 5), entre 0.63% et 0.15% du SAB TA/TB/TC"
+      },
+      {
+        "nom": "Frais de Santé",
+        "description": "Forfait de remboursement de frais de santé",
+        "taux_ou_montant": "Forfait hors Alsace-Moselle: Employeur 64.50, Salarié 64.50, Total 129; Forfait Alsace-Moselle: Employeur 47, Salarié 47, Total 94"
+      },
+      {
+        "nom": "Santé + (Modules Soins, Hospitalisation, Optique, Dentaire)",
+        "description": "Différents modules optionnels pour renforcer la couverture santé.",
+        "taux_ou_montant": "Forfait de 10€ à 25€/mois/famille selon les modules choisis"
+      },
+      {
+        "nom": "Retraite Supplémentaire",
+        "description": "Versement d’une rente viagère lors du départ à la retraite, réversible en cas de décès.",
+        "taux_ou_montant": "Variable selon le taux choisi et la répartition par tranches de salaire (TA, TB, TC, au-delà de 8 PASS)"
+      }
+    ],
+    "exclusions": [],
+    "cotisations": {
+      "prevoyance": {
+        "tranche_a": {
+          "part_employeur": "1,24 %",
+          "part_salariale": "0,24 %",
+          "total": "1,48 %"
+        },
+        "tranche_b_c": {
+          "part_employeur": "1,66 %",
+          "part_salariale": "0,99 %",
+          "total": "2,65 %"
+        },
+        "mensualisation": "0,45%"
+      },
+      "retraite_supplementaire": {
+        "tranche_a": {
+          "part_employeur": "1,43 %",
+          "part_salariale": "1,07 %",
+          "total": "2,50 %"
+        },
+        "tranche_b_c": {
+          "part_employeur": "0,20 %",
+          "part_salariale": "0,30 %",
+          "total": "0,50 %"
+        }
+      },
+      "frais_de_sante": {
+        "hors_alsace_moselle": {
+          "part_employeur": "64,50",
+          "part_salariale": "64,50",
+          "total": "129"
+        },
+        "alsace_moselle": {
+          "part_employeur": "47",
+          "part_salariale": "47",
+          "total": "94"
+        }
+      },
+      "apecita": {
+        "tranche_a": {
+          "part_employeur": "0,036%",
+          "part_salariale": "0,024%",
+          "total": "0,06%"
+        },
+        "tranche_b": {
+          "part_employeur": "0,036%",
+          "part_salariale": "0,024%",
+          "total": "0,06%"
+        }
+      }
+    },
+    "key_points": [
+      "Barème des cotisations pour la CCN de 1952, Avenant 51, applicable au 1er janvier 2022.",
+      "Cotisations obligatoires (prévoyance, retraite supplémentaire, frais de santé) et cotisations optionnelles (Santé+, Capital Décès, Incapacité, Rente de conjoint).",
+      "Différenciation des cotisations selon les tranches de salaire (A, B, C) et selon le régime Alsace-Moselle pour les frais de santé.",
+      "La participation de l'employeur au financement de la complémentaire santé est intégrée au revenu imposable du salarié.",
+      "Les cotisations APECITA sont appelées par la CPCEA et reversées à l’organisme concerné."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente le barème des cotisations pour la Convention Collective Nationale de 1952 à partir du 1er janvier 2022. Il détaille les cotisations obligatoires et optionnelles pour la prévoyance, la santé et la retraite supplémentaire, en distinguant les parts employeur et salarié, ainsi que les tranches de salaire et le régime Alsace-Moselle.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:00.812036"
+  },
+  {
+    "file_name": "202201_CG_CCN 52_PREV SANTE_Ref314.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_CG_CCN 52_PREV SANTE_Ref314.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "61ddafd0a855",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0011,
+    "text_length": 158352,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 5.94,
+    "document_type": "Conditions Générales",
+    "product_name": "Régime de protection sociale complémentaire des ingénieurs et cadres des entreprises et exploitations de la production agricole (Convention Collective Nationale du 2 avril 1952)",
+    "effective_date": "1er janvier 2022",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Indemnités journalières complémentaires à celles de la MSA en cas d'arrêt de travail.",
+        "taux_ou_montant": "25% de la fraction du salaire journalier brut inférieure ou égale au plafond journalier de la Sécurité sociale; 70% de la fraction du salaire journalier brut supérieure à ce plafond."
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Pension complémentaire en cas d'attribution d'une pension d'invalidité ou rente AT/MP par la MSA.",
+        "taux_ou_montant": "Non spécifié"
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital en cas de décès du participant.",
+        "taux_ou_montant": "Non spécifié"
+      },
+      {
+        "nom": "Rente Education",
+        "description": "Versement d'une rente pour l'éducation des enfants en cas de décès du participant.",
+        "taux_ou_montant": "Non spécifié"
+      },
+      {
+        "nom": "Indemnité Frais d'Obsèques",
+        "description": "Versement d'une indemnité pour couvrir les frais d'obsèques.",
+        "taux_ou_montant": "Non spécifié"
+      },
+      {
+        "nom": "Garantie Frais de Santé",
+        "description": "Couverture complémentaire des frais de santé.",
+        "taux_ou_montant": "Non spécifié, voir Tableaux de la garantie frais de santé"
+      },
+      {
+        "nom": "Garantie Assistance",
+        "description": "Services d'assistance.",
+        "taux_ou_montant": "Non spécifié, voir Titre 12"
+      }
+    ],
+    "exclusions": [
+      "Exclusions des garanties de prévoyance (non détaillées)",
+      "Limites et exclusions de la garantie frais de santé (non détaillées)"
+    ],
+    "cotisations": {
+      "prevoyance": {
+        "assiette": "Rémunérations brutes entrant dans l’assiette des cotisations de Sécurité sociale",
+        "taux": "Déterminés par les partenaires sociaux de la CCN de 1952."
+      },
+      "sante": {
+        "type": "Forfaitaire mensuelle",
+        "montant": "Identique quelle que soit la rémunération du participant.",
+        "evolution": "Indexée annuellement à hauteur de 50 % de la moyenne des taux d’accroissement des trois dernières années de l’indice national de la consommation médicale totale."
+      }
+    },
+    "key_points": [
+      "Caractère collectif et obligatoire des garanties pour les salariés relevant du régime AGIRC.",
+      "Adhésion des entreprises relevant de la Convention Collective Nationale du 2 avril 1952.",
+      "Gestion des prestations déléguée aux caisses de la Mutualité Sociale Agricole (MSA) en métropole.",
+      "Possibilité de dispense d'affiliation à la garantie frais de santé sous certaines conditions.",
+      "Maintien des garanties en cas de suspension du contrat de travail indemnisée."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les conditions générales du régime de protection sociale complémentaire (prévoyance et santé) pour les ingénieurs et cadres des entreprises agricoles relevant de la CCN de 1952. Il détaille les garanties offertes, les conditions d'adhésion, les obligations des parties, et les modalités de cotisation, avec une date d'effet au 1er janvier 2022.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:11.357379"
+  },
+  {
+    "file_name": "202201_NI_CCN 52_PREV SANTE_Ref31.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_NI_CCN 52_PREV SANTE_Ref31.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "9afb9722a595",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0007,
+    "text_length": 150048,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 6.92,
+    "document_type": "Notice d'Information",
+    "product_name": "CPCEA Prévoyance et Santé (CCN 52 - Avenant 51)",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Versement d'une indemnité journalière complémentaire en cas d'incapacité temporaire de travail suite à maladie, accident, maternité, etc.",
+        "taux_ou_montant": "25% du salaire journalier brut <= plafond SS; 70% du salaire journalier brut > plafond SS"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Versement d'une pension complémentaire en cas d'attribution d'une pension d'invalidité (cat. 2 ou 3) ou rente AT/MP (taux >= 66,66%).",
+        "taux_ou_montant": "40% du salaire annuel brut <= plafond SS; 90% du salaire annuel brut > plafond SS"
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital aux bénéficiaires en cas de décès du salarié.",
+        "taux_ou_montant": "150% du salaire annuel brut (capital de base), majorations familiales possibles"
+      },
+      {
+        "nom": "Rente d'Éducation",
+        "description": "Versement d'une rente aux enfants à charge en cas de décès du salarié.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Indemnité Frais d'Obsèques",
+        "description": "Versement d'une indemnité pour couvrir les frais d'obsèques.",
+        "taux_ou_montant": null
+      },
+      {
+        "nom": "Frais de Santé",
+        "description": "Remboursement des frais de santé.",
+        "taux_ou_montant": "Voir tableaux de garanties (Hors Alsace-Moselle et Alsace-Moselle)"
+      },
+      {
+        "nom": "Garantie Assistance",
+        "description": "Services d'assistance proposés par Mutuaide Assistance.",
+        "taux_ou_montant": null
+      }
+    ],
+    "exclusions": [
+      "Exclusions des garanties de prévoyance (mentionnée sans détail)",
+      "Limites et exclusions de la garantie Frais de Santé (mentionnée sans détail)",
+      "Refus de se soumettre aux contrôles médicaux",
+      "Utilisation de documents inexacts",
+      "Fausses déclarations"
+    ],
+    "cotisations": {
+      "general": "Les taux et montants de cotisations sont définis par les partenaires sociaux de la CCN de 1952.",
+      "assiette": "Assiette des cotisations du régime de base de Sécurité sociale.",
+      "sante": "Cotisation forfaitaire mensuelle, indépendante du montant de la rémunération"
+    },
+    "key_points": [
+      "Ce document est une notice d'information concernant les garanties de prévoyance et de santé de la CPCEA pour les salariés relevant de la Convention Collective Nationale de 1952 (avenant 51).",
+      "L'affiliation aux garanties est obligatoire pour les salariés relevant du régime de retraite complémentaire AGIRC, sauf cas de dispenses spécifiques pour la garantie frais de santé.",
+      "Le document détaille les garanties d'incapacité de travail (temporaire et permanente), de décès, frais de santé et assistance, ainsi que les conditions d'indemnisation et les modalités de versement des prestations.",
+      "La notice informe sur la portabilité des droits en cas de rupture du contrat de travail et sur les obligations de l'employeur et du salarié.",
+      "Lutte contre le blanchiment des capitaux et le financement du terrorisme."
+    ],
+    "quality_score": 9,
+    "summary": "Cette notice d'information détaille les garanties de prévoyance et frais de santé proposées par la CPCEA aux salariés relevant de la CCN 1952, suite à l'avenant 51. Elle précise les conditions d'affiliation, les garanties offertes (incapacité, décès, santé), les modalités de calcul des prestations et les cas de dispenses possibles pour la garantie santé. La notice souligne également l'importance de la portabilité des droits et les obligations des parties prenantes.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:18.803777"
+  },
+  {
+    "file_name": "202201_TG_CCN52 Av51_Ref131.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202201_TG_CCN52 Av51_Ref131.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "2b5f7f6c63a2",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 32484,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 12.87,
+    "document_type": "Tableau Garanties",
+    "product_name": "Convention Collective Nationale de 1952 – Avenant 51",
+    "effective_date": "1er janvier 2022",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail (Maladie Professionnelle, Accident du Travail, Maternité)",
+        "description": "Indemnité journalière complémentaire",
+        "taux_ou_montant": "25% du SAB Tranche A, 70% du SAB au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Incapacité Temporaire de Travail (Maladie ou Accident de la Vie Privée)",
+        "description": "Indemnité journalière complémentaire",
+        "taux_ou_montant": "25% du SAB Tranche A, 70% du SAB au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail non professionnelle (Catégorie 2 ou 3)",
+        "description": "Pension d'invalidité complémentaire",
+        "taux_ou_montant": "40% du SAB Tranche A, 90% du SAB au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail Professionnelle (taux > 66.66%)",
+        "description": "Pension d'invalidité complémentaire",
+        "taux_ou_montant": "40% du SAB Tranche A, 90% du SAB au-delà (Tranche B/C)"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Capital Décès de base",
+        "taux_ou_montant": "150% du SAB"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Majoration familiale (enfant à charge)",
+        "taux_ou_montant": "25% du SAB par enfant à charge"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Majoration familiale (conjoint, PACS, concubin)",
+        "taux_ou_montant": "50% du SAB"
+      },
+      {
+        "nom": "Décès simultané",
+        "description": "Double effet",
+        "taux_ou_montant": "100% du capital décès"
+      },
+      {
+        "nom": "Décès du Salarié",
+        "description": "Rente éducation",
+        "taux_ou_montant": "5 000 points par an et par enfant"
+      },
+      {
+        "nom": "Invalidité Absolue et Définitive du Salarié",
+        "description": "Versement anticipé du capital décès",
+        "taux_ou_montant": "Capital de base"
+      },
+      {
+        "nom": "Décès (salarié, conjoint, enfant)",
+        "description": "Indemnité Frais d'Obsèques",
+        "taux_ou_montant": "Remboursement des frais réels dans la limite de 100% du PMSS"
+      },
+      {
+        "nom": "Soins Courants : Honoraires médicaux généralistes (DPTM)",
+        "description": "Remboursement",
+        "taux_ou_montant": "400% BR"
+      },
+      {
+        "nom": "Soins Courants : Honoraires paramédicaux",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% FR"
+      },
+      {
+        "nom": "Soins Courants : Médecines Douces",
+        "description": "Remboursement",
+        "taux_ou_montant": "50 €/séance limité à 4 séances/an/bénéficiaire"
+      },
+      {
+        "nom": "Médicaments à service médical rendu \"majeur ou important\"",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% BR"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée",
+        "description": "Remboursement",
+        "taux_ou_montant": "50 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Hospitalisation : Frais de Séjour",
+        "description": "Remboursement",
+        "taux_ou_montant": "200% BR"
+      },
+      {
+        "nom": "Hospitalisation : Chambre particulière",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% FR/jour limité à 180 jours/an/bénéficiaire"
+      },
+      {
+        "nom": "Maternité",
+        "description": "Remboursement",
+        "taux_ou_montant": "1/3 du PMSS"
+      },
+      {
+        "nom": "Prime de maternité ou d'adoption",
+        "description": "Montant",
+        "taux_ou_montant": "210 € (2 premiers enfants), 310 € (à partir du 3ème)"
+      },
+      {
+        "nom": "Optique : Équipements 100% Santé (Classe A)",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% FR"
+      },
+      {
+        "nom": "Optique : Monture + 2 verres simples Classe B",
+        "description": "Remboursement",
+        "taux_ou_montant": "420 €"
+      },
+      {
+        "nom": "Lentilles non remboursées par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "470 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Chirurgie réfractive cornéenne de l'œil",
+        "description": "Remboursement",
+        "taux_ou_montant": "1 000 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Dentaire : Soins et prothèses 100% Santé",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% FR"
+      },
+      {
+        "nom": "Prothèses à honoraires libres",
+        "description": "Remboursement",
+        "taux_ou_montant": "480% BR"
+      },
+      {
+        "nom": "Orthodontie remboursée par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "400% BR"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "Crédit de 400 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Implantologie (hors couronne implanto-portée)",
+        "description": "Remboursement",
+        "taux_ou_montant": "Crédit de 1 000 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II ",
+        "description": "Remboursement",
+        "taux_ou_montant": "1 700 €"
+      },
+      {
+        "nom": "Cures thermales : Frais de soins et de séjour",
+        "description": "Remboursement",
+        "taux_ou_montant": "100% BR + Crédit de 195 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Transports remboursés par le régime de base",
+        "description": "Remboursement",
+        "taux_ou_montant": "200% BR"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins",
+      "Participation forfaitaire et franchises médicales (L.160-13 Code Sécurité Sociale)",
+      "Cures thermales (ticket modérateur)",
+      "Médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (ticket modérateur)",
+      "Dépassements d'honoraires des médecins non adhérents à l'un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Tableau des garanties prévoyance et santé applicable au 1er janvier 2022.",
+      "Différenciation des garanties entre le régime général et le régime Alsace-Moselle.",
+      "Prise en charge des paniers de soins 100% Santé (optique, dentaire et audiologie).",
+      "Crédits annuels pour certaines prestations (dentaire, optique, aides auditives).",
+      "Services d'assistance inclus (Mutuaide Assistance)."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau de garanties prévoyance et santé pour la Convention Collective Nationale de 1952, Avenant 51, en vigueur au 1er janvier 2022. Il détaille les prestations en matière d'incapacité, décès, soins courants, hospitalisation, optique, dentaire, aides auditives et cures thermales, en distinguant le régime général et le régime Alsace-Moselle. Des services d'assistance sont également inclus.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:27.231023"
+  },
+  {
+    "file_name": "2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/2024-01-info frais de gestion-CPCEA_xlog_3-2558.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "9f47a4f9d3e5",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0001,
+    "text_length": 3801,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 2.09,
+    "document_type": "Information sur les frais de gestion et les prestations des complémentaires santé",
+    "product_name": "Complémentaires santé CPCEA",
+    "effective_date": "01/01/2024",
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [
+      "Frais de gestion : 13,40% des cotisations sont utilisées pour les frais de gestion.",
+      "Prestations versées : 89,50% des cotisations sont utilisées pour le remboursement des prestations.",
+      "Transparence : CPCEA communique ces indicateurs (frais de gestion et prestations) pour la transparence.",
+      "Avantages fiscaux : Le respect de ces mesures est nécessaire pour bénéficier des avantages fiscaux liés aux contrats responsables.",
+      "Résiliation infra-annuelle : Possibilité de résilier le contrat à tout moment après un an d'adhésion."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document informe les adhérents de CPCEA sur la répartition de leurs cotisations entre les frais de gestion (13,40%) et le remboursement des prestations (89,50%) pour les complémentaires santé. Il souligne l'importance de ces ratios pour les contrats responsables et rappelle la possibilité de résiliation infra-annuelle.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:41.605115"
+  },
+  {
+    "file_name": "202410_CCN 52_CG valant NI_118.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_CCN 52_CG valant NI_118.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "107d74e21f20",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0007,
+    "text_length": 87355,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 6.22,
+    "document_type": "Conditions Générales valant Notice d'Information",
+    "product_name": "Contrat individuel complémentaire santé Evin (Avenant 52)",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Remboursement des frais de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé engagées, en complément du régime de base de Sécurité sociale.",
+        "taux_ou_montant": "Voir tableaux des garanties"
+      },
+      {
+        "nom": "Forfait Patient Urgences (FPU)",
+        "description": "Prise en charge intégrale.",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Participation Forfaitaire Actes Lourds",
+        "description": "Prise en charge intégrale.",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Forfait Journalier Hospitalier",
+        "description": "Prise en charge intégrale, sans limitation de durée (sauf établissements médico-sociaux).",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Equipements Panier 100% Santé (Optique, Audiologie, Dentaire)",
+        "description": "Prise en charge intégrale des frais exposés en sus des tarifs de responsabilité",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Assistance",
+        "description": "Prestations d'assistance en cas de maladie, d'accident ou de décès.",
+        "taux_ou_montant": "Voir Titre 10"
+      }
+    ],
+    "exclusions": [
+      "Frais engagés avant l'entrée en vigueur ou après la cessation de la garantie.",
+      "Actes non pris en charge par le régime de base (sauf exceptions prévues).",
+      "Pénalités pour non-respect du parcours de soins.",
+      "Participation forfaitaire et franchises médicales.",
+      "Forfait journalier hospitalier des établissements médico-sociaux"
+    ],
+    "cotisations": {
+      "type": "Adulte/Enfant",
+      "base": "Cotisation principale + cotisation additionnelle (si ayants droit)",
+      "particularités": "Tarification spécifique pour Alsace-Moselle.",
+      "plafond_loi_Evin": "100% tarif actifs (an 1), 125% (an 2), 150% (an 3)",
+      "abattement_deces": "Abattement de 40% sur le tarif applicable la 3ème année en cas de décès du souscripteur ou conjoint/partenaire PACS/concubin"
+    },
+    "key_points": [
+      "Contrat individuel de maintien de garanties frais de santé (Loi Evin) suite à la cessation des garanties collectives.",
+      "Adossé à la Convention Collective Nationale de 1952 (Avenant 52).",
+      "Gestion déléguée à la MSA (ou CCMO Mutuelle pour les DROM).",
+      "Réseau de soins Carte Blanche Partenaires.",
+      "Possibilité de résiliation annuelle ou infra-annuelle sous conditions."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente les Conditions Générales et la Notice d'Information du contrat individuel complémentaire santé Evin d'AGRICA, destiné aux anciens salariés relevant de la CCN de 1952. Il détaille les garanties offertes, les exclusions, les modalités de cotisations et les conditions de souscription et de résiliation, tout en respectant les obligations des contrats responsables et solidaires.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:45.204213"
+  },
+  {
+    "file_name": "202410_CCN 52_TG BAR_EVIN_177.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_CCN 52_TG BAR_EVIN_177.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "59057e80fb07",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0003,
+    "text_length": 18818,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 6.3,
+    "document_type": "Tableau des Garanties et Barème de Cotisations",
+    "product_name": "Convention Collective Nationale de 1952 – Loi Évin",
+    "effective_date": "1er Octobre 2024",
+    "guarantees": [
+      {
+        "nom": "Optique - Equipement 100% Santé (Classe A)",
+        "description": "Equipement : 2 verres + monture",
+        "taux_ou_montant": "Remboursement du régime de base inclus. 1 équipement par bénéficiaire et pour 2 ans (7). Maximum: 100€ pour la monture de classe B et 30€ pour la monture de classe A"
+      },
+      {
+        "nom": "Optique - Autres équipements - Monture Classe B + 2 verres Classe A",
+        "description": null,
+        "taux_ou_montant": "Frais réels - RO"
+      },
+      {
+        "nom": "Optique - Autres équipements - Monture + 2 verres simples Classe B",
+        "description": null,
+        "taux_ou_montant": "Monture : 100€ - RO\nVerres : Frais réels - RO"
+      },
+      {
+        "nom": "Dentaire - Sains, actes, consultations et prothèses (100% Santé) (8)",
+        "description": null,
+        "taux_ou_montant": "100 % FR- RO"
+      },
+      {
+        "nom": "Aides Auditives - Equipements 100% Santé (Classe 1)",
+        "description": null,
+        "taux_ou_montant": "100%FR-RO"
+      },
+      {
+        "nom": "Cures Thermales - Honoraires de surveillance médicale",
+        "description": null,
+        "taux_ou_montant": "30% BR"
+      },
+      {
+        "nom": "Transports urgents préhospitaliers (T.U.P.H) remboursés par le régime de base",
+        "description": null,
+        "taux_ou_montant": "100 % BR"
+      },
+      {
+        "nom": "Transports sanitaires non urgents remboursés par le régime de base",
+        "description": null,
+        "taux_ou_montant": "145 % BR"
+      },
+      {
+        "nom": "Assistance",
+        "description": null,
+        "taux_ou_montant": "INCLUS"
+      },
+      {
+        "nom": "Réseau de soins",
+        "description": null,
+        "taux_ou_montant": "INCLUS"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d’honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l’article L.160-13 du Code de la Sécurité sociale.",
+      "Cures thermales, médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (pour le ticket modérateur)"
+    ],
+    "cotisations": {
+      "Alsace-Moselle Adulte": "54,69 €",
+      "Alsace-Moselle Enfant": "31,59 €",
+      "Hors Alsace-Moselle Adulte": "75,05 €",
+      "Hors Alsace-Moselle Enfant": "43,35 €"
+    },
+    "key_points": [
+      "Contrat respectant les obligations des contrats « solidaires et responsables ».",
+      "Prise en charge des paniers de soins 100 % santé en optique, dentaire et audiologie.",
+      "Tableau de garanties différent pour l'Alsace-Moselle.",
+      "Cotisations différenciées selon la région (Alsace-Moselle ou hors Alsace-Moselle) et l'âge (adulte ou enfant).",
+      "Le tarif préférentiel Loi Évin est applicable la première année, puis augmente progressivement."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un tableau de garanties et barème de cotisations pour un contrat santé relevant de la CCN 52 et de la Loi Évin, applicable à partir du 1er Octobre 2024. Il détaille les remboursements pour différents postes de soins (optique, dentaire, auditif, cures thermales, etc.) et propose un socle de garanties avec des améliorations possibles. Des tarifs spécifiques sont appliqués pour l'Alsace-Moselle, et la tarification Loi Évin est mentionnée.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:40:52.934854"
+  },
+  {
+    "file_name": "202410_Ex Rembts_CCN 52_SANTE_2813.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_Ex Rembts_CCN 52_SANTE_2813.txt",
+    "file_type": "TXT",
+    "category": "CCN52",
+    "file_hash": "f0fd915eaae7",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0005,
+    "text_length": 12325,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 6.19,
+    "document_type": "Exemples de Remboursements",
+    "product_name": "Contrat d’assurance santé responsable Convention Collective Nationale de 1952 - Socle",
+    "effective_date": "10/2024 (référence du document)",
+    "guarantees": [
+      {
+        "nom": "Hospitalisation - Forfait journalier hospitalier",
+        "description": "Remboursement du forfait journalier hospitalier",
+        "taux_ou_montant": "20,00 € (Remboursement RC HORS Alsace Moselle) / 0,00 € Reste à charge"
+      },
+      {
+        "nom": "Hospitalisation - Frais de séjour en secteur privé (cataracte)",
+        "description": "Remboursement des frais de séjour pour une opération de la cataracte en secteur privé",
+        "taux_ou_montant": "Exemple : 745,54 € (Frais de séjour) / 24,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      },
+      {
+        "nom": "Soins courants - Consultation médecin généraliste secteur 1",
+        "description": "Remboursement consultation médecin traitant généraliste pour un patient de plus de 18 ans",
+        "taux_ou_montant": "Exemple : 25,00 € (Tarif) / 7,50 € Remboursement RC HORS Alsace Moselle / 1,00 € Reste à charge"
+      },
+      {
+        "nom": "Dentaire - Soins et prothèses 100 % santé",
+        "description": "Remboursement pose d’une couronne céramo-métallique sur incisives, canines et premières prémolaires",
+        "taux_ou_montant": "Exemple : 500,00 € (Prix moyen) / 416,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      },
+      {
+        "nom": "Optique - Equipement 100% santé",
+        "description": "Remboursement verres simples et monture",
+        "taux_ou_montant": "Exemple : 112,00 € (Prix moyen) / 91,30 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      },
+      {
+        "nom": "Aides auditives - Equipement 100% santé",
+        "description": "Remboursement par oreille pour un patient de plus de 20 ans",
+        "taux_ou_montant": "Exemple : 950,00 € (Prix moyen) / 710,00 € Remboursement RC HORS Alsace Moselle / 0,00 € Reste à charge"
+      }
+    ],
+    "exclusions": [
+      "Chambre particulière (sur demande du patient) : Selon contrat"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Présentation d'exemples de remboursements pour un contrat santé responsable relevant de la Convention Collective Nationale de 1952.",
+      "Distinction claire entre les remboursements du Régime Obligatoire (RO) et du Régime Complémentaire (RC).",
+      "Illustrations de différents niveaux de prise en charge selon le secteur de soins (secteur 1, OPTAM, secteur 2) et le type de prestation (hospitalisation, soins courants, dentaire, optique, aides auditives).",
+      "Séparation des exemples de remboursements pour les assurés hors Alsace-Moselle et ceux bénéficiant du régime local d'Alsace-Moselle."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un guide d'exemples de remboursements pour un contrat d'assurance santé responsable sous la Convention Collective Nationale de 1952. Il illustre les prises en charge du Régime Obligatoire et du Régime Complémentaire pour divers actes médicaux et équipements, en distinguant les situations hors Alsace-Moselle et celles bénéficiant du régime local. L'objectif est d'aider les assurés à comprendre et comparer les garanties.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:41:00.743521"
+  },
+  {
+    "file_name": "82468_ccpma_santé_oda_cg.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82468_ccpma_santé_oda_cg.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "13c445e1f175",
+    "extraction_method": "docling",
+    "extraction_time_sec": 16.75,
+    "text_length": 148731,
+    "pages_count": 28,
+    "tables_count": 5,
+    "analysis_time_sec": 4.45,
+    "document_type": "Conditions Générales",
+    "product_name": "Régime Frais de Santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Remboursement des dépenses de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé, en complément des prestations du régime de base obligatoire.",
+        "taux_ou_montant": "Variable selon le niveau de garantie (SOCLE, Intermédiaire, Supérieure) et le tableau de garanties."
+      },
+      {
+        "nom": "Prestations d'assistance",
+        "description": "Couverture des conséquences d'une maladie, d'un accident ou d'un décès.",
+        "taux_ou_montant": "Non spécifié dans les conditions générales, voir notice d'information."
+      }
+    ],
+    "exclusions": [
+      "Limitations et exclusions détaillées dans l'article 4.5 et le tableau de garanties.",
+      "Fausse déclaration : nullité de l'assurance (Article 1.6)."
+    ],
+    "cotisations": {
+      "structure": "Socle obligatoire pour les salariés, possibilité d'extension aux ayants droit (obligatoire ou facultative), niveaux optionnels Intermédiaire et Supérieure.",
+      "montant": "Non spécifié dans les conditions générales. Déterminé dans le Bulletin d'adhésion.",
+      "modalites_paiement": "Article 3.3",
+      "defaut_paiement": "Article 3.4"
+    },
+    "key_points": [
+      "Contrat collectif obligatoire pour les salariés des entreprises adhérentes aux Organismes de Développement Agricole (ODA).",
+      "Trois niveaux de garantie : SOCLE (obligatoire), Intermédiaire et Supérieure (optionnels).",
+      "Garanties assurées par CCPMA PREVOYANCE et gestion déléguée à la MSA ou CCMO Mutuelle.",
+      "Accès au réseau de soins Carte Blanche Partenaires.",
+      "Obligation de l'entreprise adhérente d'informer les salariés de leurs droits et obligations."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document sont les conditions générales d'un contrat collectif frais de santé proposé par CCPMA PREVOYANCE aux organismes de développement agricole (ODA) pour leurs salariés. Il définit les garanties, les exclusions, les obligations des parties et les modalités de gestion du contrat, avec différents niveaux de couverture possibles.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:41:08.437119"
+  },
+  {
+    "file_name": "82469 Bareme de cotisation ODA RA 2021.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82469 Bareme de cotisation ODA RA 2021.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "069062d54f23",
+    "extraction_method": "docling",
+    "extraction_time_sec": 3.81,
+    "text_length": 2675,
+    "pages_count": 1,
+    "tables_count": 1,
+    "analysis_time_sec": 5.69,
+    "document_type": "Barème de cotisations",
+    "product_name": "Complémentaire santé collective AGRICA pour le régime agricole",
+    "effective_date": "01/01/2021",
+    "guarantees": [
+      {
+        "nom": "Socle",
+        "description": "Couverture obligatoire de base",
+        "taux_ou_montant": "Voir structure tarifaire"
+      },
+      {
+        "nom": "Intermédiaire",
+        "description": "Extension facultative de la couverture obligatoire",
+        "taux_ou_montant": "Voir structure tarifaire"
+      },
+      {
+        "nom": "Supérieur",
+        "description": "Garanties optionnelles facultatives",
+        "taux_ou_montant": "Voir structure tarifaire"
+      }
+    ],
+    "exclusions": [],
+    "cotisations": {
+      "regime": "Agricole Hors Alsace-Moselle",
+      "base": "Plafond Mensuel de la Sécurité Sociale (PMSS)",
+      "details": [
+        {
+          "profil": "Uniforme",
+          "socle": "2,10 % PMSS",
+          "intermediaire_additionnel": "+ 0,59 % PMSS",
+          "intermediaire_global": "2,69 % PMSS",
+          "superieur_additionnel": "+ 1,49 % PMSS",
+          "superieur_global": "3,59 % PMSS"
+        },
+        {
+          "profil": "Isolé",
+          "socle": "0,98 % PMSS",
+          "intermediaire_additionnel": "+ 0,43 % PMSS",
+          "intermediaire_global": "1,41 % PMSS",
+          "superieur_additionnel": "+ 0,83 % PMSS",
+          "superieur_global": "1,81 % PMSS"
+        },
+        {
+          "profil": "Famille",
+          "socle": "2,42 % PMSS",
+          "intermediaire_additionnel": "+ 0,66 % PMSS",
+          "intermediaire_global": "3,08 % PMSS",
+          "superieur_additionnel": "+ 1,63 % PMSS",
+          "superieur_global": "4,05 % PMSS"
+        },
+        {
+          "profil": "Adulte",
+          "socle": "0,98 % PMSS",
+          "intermediaire_additionnel": "+ 0,43 % PMSS",
+          "intermediaire_global": "1,41 % PMSS",
+          "superieur_additionnel": "+ 0,83 % PMSS",
+          "superieur_global": "1,81 % PMSS"
+        },
+        {
+          "profil": "Adulte / Enfant",
+          "socle": null,
+          "intermediaire_additionnel": null,
+          "intermediaire_global": null,
+          "superieur_additionnel": null,
+          "superieur_global": null
+        }
+      ]
+    },
+    "key_points": [
+      "Cotisations calculées en pourcentage du PMSS.",
+      "Financement employeur minimum de 50% de la cotisation 'Socle'.",
+      "Possibilité de couverture facultative des ayants droit et d'options 'Intermédiaire' et 'Supérieur'.",
+      "Paiement des cotisations par l'employeur via prélèvement sur salaire."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un barème de cotisations AGRICA pour la complémentaire santé collective du régime agricole, applicable hors Alsace-Moselle, à partir du 1er janvier 2021. Il détaille les taux de cotisations, exprimés en pourcentage du PMSS, pour les différents régimes (Socle, Intermédiaire, Supérieur) et profils (Uniforme, Isolé, Famille). Le financement est assuré conjointement par l'employeur et le salarié.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:41:31.151436"
+  },
+  {
+    "file_name": "82470 - ODA_Tableau de garanties_AM 2020.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82470 - ODA_Tableau de garanties_AM 2020.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "83f1a489afd4",
+    "extraction_method": "docling",
+    "extraction_time_sec": 6.17,
+    "text_length": 29377,
+    "pages_count": 2,
+    "tables_count": 2,
+    "analysis_time_sec": 8.24,
+    "document_type": "Tableau de Garanties",
+    "product_name": "Organismes de Développement Agricole (ODA) Frais de santé Alsace-Moselle",
+    "effective_date": "1er janvier 2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires des généralistes adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM",
+        "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 200%BR, Supérieur: 300%BR"
+      },
+      {
+        "nom": "Honoraires des généralistes non adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes non adhérents au DPTM y compris non conventionnés",
+        "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 180%BR, Supérieur: 200%BR"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 30€ /an / bénéficiaire, Supérieur: 50€ /an / bénéficiaire"
+      },
+      {
+        "nom": "Fournitures médicales, pansements",
+        "description": "Remboursement des fournitures médicales et pansements",
+        "taux_ou_montant": "Socle: 100% BR, Intermédiaire: 300% BR, Supérieur: 400% BR"
+      },
+      {
+        "nom": "Chambre particulière y compris en ambulatoire",
+        "description": "Remboursement de la chambre particulière y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "taux_ou_montant": "Intermédiaire: 30€ /jour limité à 90 jours /an /assuré, Supérieur: 60€ /jour limité à 90 jours /an /assuré"
+      },
+      {
+        "nom": "Frais de lit d'accompagnant",
+        "description": "Remboursement des frais de lit d'accompagnant (enfant moins de 16 ans) - max 60j/an/bénéficiaire",
+        "taux_ou_montant": "Intermédiaire: 20€ /jour limité à 60 jours /an /assuré, Supérieur: 40€ /jour limité à 60 jours /an /assuré"
+      },
+      {
+        "nom": "Procréation médicale assistée",
+        "description": "Remboursement pour la procréation médicale assistée",
+        "taux_ou_montant": "Intermédiaire: 500€ /an /assuré, Supérieur: 1000€ /an /assuré"
+      },
+      {
+        "nom": "Monture + 2 verres très complexes Classe B",
+        "description": "Remboursement pour une monture + 2 verres très complexes Classe B",
+        "taux_ou_montant": "Socle: 200 €, Intermédiaire: 600 €, Supérieur: 750 €"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": "Remboursement de l'orthodontie non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 500€ /an /bénéficiaire, Supérieur: 1000€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Implantologie (hors couronne implantoportée)",
+        "description": "Remboursement pour implantologie (hors couronne implantoportée)",
+        "taux_ou_montant": "Intermédiaire: 500€ /an /bénéficiaire, Supérieur: 1000€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement des aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "taux_ou_montant": "Socle: 100% BR, Intermédiaire: 100% BR + 500€, Supérieur: 100% BR + 1000€"
+      },
+      {
+        "nom": "Forfait thermal complémentaire",
+        "description": "Forfait thermal complémentaire",
+        "taux_ou_montant": "Intermédiaire: 300€ / an /assuré, Supérieur: 500€ / an /assuré"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Prime de naissance (sur présentation de justificatifs)",
+        "taux_ou_montant": "Intermédiaire: 300 €, Supérieur: 500 €"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins",
+      "Participation forfaitaire et franchises médicales",
+      "Cures thermales (ticket modérateur)",
+      "Médicaments à service médical rendu faible ou modéré (ticket modérateur)",
+      "Médicaments homéopathiques (ticket modérateur)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Contrat responsable et solidaire (respect des obligations légales)",
+      "4 niveaux de garanties: Socle, Intermédiaire, Supérieur",
+      "Remboursement variable selon l'adhésion du médecin au DPTM (OPTAM/OPTAM-CO)",
+      "Prestations 100% Santé en optique, dentaire et audiologie",
+      "Garanties spécifiques pour l'Alsace-Moselle"
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau de garanties pour un contrat de santé AGRICA ODA spécifique à l'Alsace-Moselle, prenant effet au 1er janvier 2020. Il propose 4 niveaux de couverture (Socle, Intermédiaire, Supérieur) et détaille les remboursements pour différents postes de soins, en tenant compte du dispositif 100% Santé et de l'adhésion des médecins au DPTM.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:41:42.159053"
+  },
+  {
+    "file_name": "82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "9245ebc50ddd",
+    "extraction_method": "docling",
+    "extraction_time_sec": 6.17,
+    "text_length": 29387,
+    "pages_count": 2,
+    "tables_count": 2,
+    "analysis_time_sec": 7.44,
+    "document_type": "Tableau de Garanties",
+    "product_name": "Organismes de Développement Agricole (ODA) Frais de santé - HAM (Hors Alsace-Moselle)",
+    "effective_date": "01/01/2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires des généralistes adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM",
+        "taux_ou_montant": "Socle : 100%BR, Intermédiaire : 200%BR, Supérieur : 300%BR"
+      },
+      {
+        "nom": "Honoraires des généralistes non adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes non adhérents au DPTM, y compris non conventionnés",
+        "taux_ou_montant": "Socle : 100%BR, Intermédiaire : 180%BR, Supérieur : 200%BR"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire : 30€ /an / bénéficiaire, Supérieur : 50€ /an / bénéficiaire"
+      },
+      {
+        "nom": "Honoraires de médecines douces",
+        "description": "Remboursement des honoraires de médecines douces (Ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie)",
+        "taux_ou_montant": "Intermédiaire : 25€ /séance limité à 4 séances /an /bénéficiaire, Supérieur : 50€ /séance limité à 4 séances /an /bénéficiaire"
+      },
+      {
+        "nom": "Chambre particulière y compris en ambulatoire",
+        "description": "Remboursement de la chambre particulière y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "taux_ou_montant": "Intermédiaire : 30€ /jour limité à 90 jours /an /assuré, Supérieur : 60€ /jour limité à 90 jours /an /assuré"
+      },
+      {
+        "nom": "Lentilles remboursées ou non par le régime de base",
+        "description": "Remboursement des lentilles remboursées ou non par le régime de base",
+        "taux_ou_montant": "Socle : 0% ou 100% BR, Intermédiaire : 0% ou 100% BR + 200 € /an /bénéficiaire, Supérieur : 0% ou 100% BR + 400 € /an /bénéficiaire"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": "Remboursement de l'orthodontie non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire : 500€ /an /bénéficiaire, Supérieur : 1000€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement des aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "taux_ou_montant": "Socle : 100% BR, Intermédiaire : 100% BR + 500€, Supérieur : 100% BR + 1000€"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Prime de naissance (sur présentation de justificatifs)",
+        "taux_ou_montant": "Intermédiaire : 300 €, Supérieur : 500 €"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d'honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l'article L.160-13 du Code de la Sécurité sociale",
+      "Cures thermales (sauf honoraires médicaux, transport, hébergement, surveillance remboursés par le régime de base)",
+      "Médicaments à service médical rendu faible ou modéré",
+      "Médicaments homéopathiques"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Contrat solidaire et responsable respectant les obligations légales.",
+      "4 niveaux de garanties : Socle, Intermédiaire, Supérieur (avec des prestations croissantes).",
+      "Prise en charge des paniers de soins 100% santé (optique, dentaire, audiologie).",
+      "Remboursements différenciés selon l'adhésion du médecin au DPTM (OPTAM/OPTAM-CO).",
+      "Prise en charge de médecines douces et d'orthodontie non remboursée par la Sécurité Sociale dans les niveaux de garanties supérieurs."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau de garanties santé proposé par AGRICA pour les Organismes de Développement Agricole (ODA). Il détaille les niveaux de remboursement (Socle, Intermédiaire, Supérieur) pour différents postes de soins (courants, hospitalisation, optique, dentaire, aides auditives, cures thermales) et respecte les obligations des contrats solidaires et responsables. Le document est applicable hors Alsace-Moselle et prend effet au 1er janvier 2020.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:41:58.074919"
+  },
+  {
+    "file_name": "82852_ccpma_sante evin_oda_tg et bar.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82852_ccpma_sante evin_oda_tg et bar.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "e6027f5fc7aa",
+    "extraction_method": "docling",
+    "extraction_time_sec": 24.05,
+    "text_length": 124375,
+    "pages_count": 12,
+    "tables_count": 13,
+    "analysis_time_sec": 7.9,
+    "document_type": "Tableau des Garanties et Barème de Cotisations",
+    "product_name": "Santé Évin",
+    "effective_date": "01/01/2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires des généralistes adhérents au DPTM",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM",
+        "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 200%BR, Supérieur: 300%BR"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 30 €/an/bénéficiaire, Supérieur: 50 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Honoraires de médecines douces",
+        "description": "Remboursement des honoraires de médecines douces (Ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie)",
+        "taux_ou_montant": "Intermédiaire: 25 €/séance limité à 4 séances/an/ bénéficiaire, Supérieur: 50 €/séance limité à 4 séances/an/ bénéficiaire"
+      },
+      {
+        "nom": "Chambre particulière y compris en ambulatoire",
+        "description": "Remboursement de la chambre particulière y compris en ambulatoire (max 90 J/an/ bénéficiaire)",
+        "taux_ou_montant": "Intermédiaire: 30 €/jour limité à 90 jours/an/assuré, Supérieur: 60 €/jour limité à 90 jours/an/assuré"
+      },
+      {
+        "nom": "Monture + 2 verres complexes Classe B",
+        "description": "Remboursement Monture + 2 verres complexes Classe B (8)",
+        "taux_ou_montant": "Socle: 200 €, Intermédiaire: 600 €, Supérieur: 700 €"
+      },
+      {
+        "nom": "Lentilles remboursées ou non par le régime de base",
+        "description": "Remboursement des lentilles remboursées ou non par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 0%ou100%BR+ 200 €/an/bénéficiaire, Supérieur: 0%ou100%BR+ 400 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": "Remboursement de l'orthodontie non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1000 €/an/bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": "Remboursement des Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 100%BR+500€, Supérieur: 100%BR+1000€"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Prime de naissance (sur présentation de justificatifs)",
+        "taux_ou_montant": "Intermédiaire: 300 €, Supérieur: 500 €"
+      }
+    ],
+    "exclusions": [
+      "Non-respect du parcours de soins coordonnés peut impacter les remboursements.",
+      "Les prestations et les équipements de Classe A (100% Santé) sont soumis aux prix limites de vente fixés par la réglementation."
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Le document présente les garanties du contrat Santé Évin hors Alsace-Moselle à compter du 1er janvier 2020.",
+      "Il existe 4 niveaux de garanties: Socle, Intermédiaire, Supérieur.",
+      "Le remboursement varie selon que le médecin est adhérent ou non au DPTM (OPTAM/OPTAM Co).",
+      "Des exemples de remboursement sont fournis pour les niveaux Socle et Intermédiaire.",
+      "Le document détaille les remboursements pour les soins courants, l'hospitalisation, l'optique, le dentaire et les aides auditives."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau des garanties du contrat Santé Évin hors Alsace-Moselle, applicable à partir du 1er janvier 2020. Il détaille les niveaux de remboursement (Socle, Intermédiaire, Supérieur) pour divers postes de santé (soins courants, hospitalisation, optique, dentaire, aides auditives) et inclut des exemples de remboursement. Le niveau de remboursement est impacté par l'adhésion du médecin au DPTM.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:42:13.192558"
+  },
+  {
+    "file_name": "83083 Bareme des cotisations ODA RG 2021.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83083 Bareme des cotisations ODA RG 2021.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "da04d9d43b0c",
+    "extraction_method": "docling",
+    "extraction_time_sec": 3.78,
+    "text_length": 2673,
+    "pages_count": 1,
+    "tables_count": 1,
+    "analysis_time_sec": 6.13,
+    "document_type": "Barème de cotisations",
+    "product_name": "Régime Frais de Santé Organismes de Développement Agricole (ODA)",
+    "effective_date": "01 janvier 2021",
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": {
+      "regime": "Régime Général",
+      "zone_geographique": "Hors Alsace-Moselle",
+      "modalites": "Pourcentage du Plafond Mensuel de la Sécurité Sociale (PMSS)",
+      "details": [
+        {
+          "niveau": "Socle",
+          "cotisation_uniforme": "2,24 % PMSS",
+          "cotisation_isole": "1,05 % PMSS",
+          "cotisation_famille": "2,58 % PMSS",
+          "cotisation_adulte": "1,05 % PMSS"
+        },
+        {
+          "niveau": "Intermédiaire (en complément du Socle)",
+          "cotisation_uniforme": "+ 0,64 % PMSS (Cotisation globale TTC 2,88 % PMSS)",
+          "cotisation_isole": "+ 0,46 % PMSS (Cotisation globale TTC 1,51 % PMSS)",
+          "cotisation_famille": "+ 0,71 % PMSS (Cotisation globale TTC 3,29 % PMSS)",
+          "cotisation_adulte": "+ 0,46 % PMSS (Cotisation globale TTC 1,51 % PMSS)"
+        },
+        {
+          "niveau": "Supérieur (en complément du Socle)",
+          "cotisation_uniforme": "+ 1,58 % PMSS (Cotisation globale TTC 3,82 % PMSS)",
+          "cotisation_isole": "+ 0,89 % PMSS (Cotisation globale TTC 1,94 % PMSS)",
+          "cotisation_famille": "+ 1,73 % PMSS (Cotisation globale TTC 4,31 % PMSS)",
+          "cotisation_adulte": "+ 0,89 % PMSS (Cotisation globale TTC 1,94 % PMSS)"
+        }
+      ],
+      "remarques": [
+        "Financement conjoint employeur/salarié, l'employeur devant prendre en charge au minimum 50% de la cotisation du Socle.",
+        "Possibilité pour l'employeur de couvrir les ayants droit et de participer au financement des niveaux Intermédiaire et Supérieur.",
+        "Sinon, financement intégral par le salarié des ayants droit et des niveaux Intermédiaire et Supérieur."
+      ]
+    },
+    "key_points": [
+      "Barème de cotisations frais de santé AGRICA pour 2021 (hors Alsace-Moselle) basé sur le PMSS.",
+      "Trois niveaux de couverture : Socle (obligatoire), Intermédiaire et Supérieur (facultatifs).",
+      "Financement partagé employeur/salarié pour le Socle, options de financement pour les niveaux supérieurs.",
+      "Cotisations différenciées selon la composition familiale (Uniforme, Isolé, Famille, Adulte)."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un barème de cotisations AGRICA pour la complémentaire santé des Organismes de Développement Agricole, applicable hors Alsace-Moselle à partir du 1er janvier 2021. Il détaille les cotisations pour les régimes Socle, Intermédiaire et Supérieur, en fonction de la composition familiale, exprimées en pourcentage du PMSS, avec des modalités de financement partagé employeur/salarié.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:42:46.658696"
+  },
+  {
+    "file_name": "83856_ccpma_sante evin_oda_cg ni .pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83856_ccpma_sante evin_oda_cg ni .pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "3fcbe0c6356e",
+    "extraction_method": "docling",
+    "extraction_time_sec": 39.75,
+    "text_length": 209985,
+    "pages_count": 38,
+    "tables_count": 15,
+    "analysis_time_sec": 6.7,
+    "document_type": "Conditions Générales valant Notice d'Information",
+    "product_name": "SANTE EVIN",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Frais de Santé",
+        "description": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complément des prestations versées par le régime de base de Sécurité sociale, dans la limite des frais réellement engagés.",
+        "taux_ou_montant": "Variable selon le niveau de couverture (Socle, Intermédiaire, Supérieur) et le tableau de garanties."
+      },
+      {
+        "nom": "Ticket Modérateur",
+        "description": "Prise en charge intégrale pour les dépenses remboursées par le régime de base (sauf exceptions).",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Forfait Journalier Hospitalier",
+        "description": "Prise en charge intégrale sans limitation de durée (facturé par les établissements de santé).",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Panier de soins 100% santé",
+        "description": "Prise en charge intégrale des équipements du panier de soins 100% santé (optique, audiologie, dentaire).",
+        "taux_ou_montant": "100%"
+      },
+      {
+        "nom": "Assistance",
+        "description": "Prestations d'assistance à destination des bénéficiaires, pour couvrir les conséquences d'une maladie, d'un accident ou d'un décès.",
+        "taux_ou_montant": "Variable, voir détails dans la section dédiée."
+      }
+    ],
+    "exclusions": [
+      "Frais engagés avant l'entrée en vigueur ou après la cessation des garanties.",
+      "Actes non pris en charge par le régime de base (sauf exceptions prévues au tableau de garanties).",
+      "Pénalités pour non-respect du parcours de soins.",
+      "Forfait journalier hospitalier des établissements médico-sociaux.",
+      "Dépassement des limites de remboursement en cas d'assurances cumulatives."
+    ],
+    "cotisations": {
+      "type": "Annuelle, exprimée en pourcentage du Plafond Mensuel de la Sécurité Sociale (PMSS)",
+      "structure": "Cotisation Adulte + Cotisation additionnelle (Adulte ou Enfant)",
+      "plafond_loi_evin": [
+        "100% du tarif des actifs la 1ère année",
+        "125% du tarif des actifs la 2ème année",
+        "150% du tarif des actifs la 3ème année",
+        "Révisable au-delà de la 3ème année"
+      ],
+      "periodicite": "Mensuelle, trimestrielle, semestrielle ou annuelle, payable par prélèvement automatique"
+    },
+    "key_points": [
+      "Maintien des garanties frais de santé pour les anciens salariés et leurs ayants droit (Loi Evin).",
+      "Trois niveaux de couverture disponibles : Socle, Intermédiaire, Supérieur.",
+      "Respect du dispositif des contrats responsables.",
+      "Service de tiers payant disponible."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est une notice d'information et conditions générales d'un contrat santé individuelle loi Evin, proposé par AGRICA pour les anciens salariés du secteur agricole. Il détaille les garanties, les exclusions, les conditions de souscription et de résiliation, ainsi que les modalités de calcul des cotisations, offrant ainsi un aperçu complet du contrat.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:42:58.084045"
+  },
+  {
+    "file_name": "ccpma_santé_oda_ni 2018.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/ccpma_santé_oda_ni 2018.pdf",
+    "file_type": "PDF",
+    "category": "CCPMA santé ODA",
+    "file_hash": "3be8ca7194c2",
+    "extraction_method": "docling",
+    "extraction_time_sec": 18.75,
+    "text_length": 154210,
+    "pages_count": 33,
+    "tables_count": 6,
+    "analysis_time_sec": 2.41,
+    "document_type": "Notice d'information",
+    "product_name": "Régime frais de santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+    "effective_date": null,
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [
+      "Contrat collectif obligatoire souscrit par l'employeur (ODA) pour les frais de santé.",
+      "Trois niveaux de garanties : Socle, Intermédiaire, Supérieur.",
+      "Possibilité de souscription facultative pour l'extension aux ayants droit ou pour un niveau de garantie supérieur.",
+      "Délégation de gestion des prestations à la MSA ou CCMO MUTUELLE.",
+      "Services proposés par le réseau de soins Carte Blanche Partenaires."
+    ],
+    "quality_score": 7,
+    "summary": "Ce document est une notice d'information concernant le régime de frais de santé obligatoire pour les employés des organismes de développement agricole (ODA). Il détaille les garanties proposées, les modalités d'affiliation, les obligations de l'employeur et de l'employé, et les procédures en cas de réclamation. Des options facultatives sont disponibles pour étendre la couverture aux ayants droit ou améliorer le niveau de garantie.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:43:46.066506"
+  },
+  {
+    "file_name": "82468_ccpma_santé_oda_cg.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82468_ccpma_santé_oda_cg.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "930f7849376c",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 89767,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 4.47,
+    "document_type": "Conditions Générales",
+    "product_name": "Régime frais de santé ORGANISMES DE DEVELOPPEMENT AGRICOLE",
+    "effective_date": "1er janvier 2016",
+    "guarantees": [],
+    "exclusions": [
+      "Frais engagés avant la date d'entrée en vigueur de la garantie ou après la cessation de cette garantie",
+      "Frais résultant d’actes non pris en considération par le régime de base, sauf exceptions prévues aux tableaux de la garantie figurant à Annexe 2",
+      "Pénalités appliquées en cas de non-respect du parcours de soins, de même que la participation forfaitaire et les franchises médicales mentionnées à l’article L322-2 du code de la Sécurité sociale"
+    ],
+    "cotisations": {
+      "structure_tarifaire": [
+        "Uniforme : une cotisation unique obligatoire couvrant le participant et l’ensemble de ses ayants droit",
+        "Isolé/famille obligatoire : une cotisation obligatoire, dont le montant varie selon que le participant est célibataire ou qu’il a au moins un ayant droit",
+        "Adulte/enfant obligatoire : une cotisation obligatoire « adulte » couvrant le participant et, en fonction de la composition familiale, une cotisation obligatoire pour chaque ayant droit, dont le montant varie selon qu’il s’agit d’un adulte ou d’un enfant (gratuité à partir du 3ème enfant)",
+        "Isolé/famille facultative : une cotisation obligatoire couvrant le participant, et en cas de demande d’extension des garanties, une cotisation additionnelle et unique couvrant l’ensemble des ayants droit",
+        "Adulte/enfant facultatif : une cotisation obligatoire « adulte » couvrant le participant et, une cotisation additionnelle pour chaque ayant droit affilié dont le montant varie selon qu’il s’agit d’un adulte ou d’un enfant (gratuité à partir du 3ème enfant)."
+      ],
+      "indexation": "Indexées annuellement au 1er janvier sur la moyenne des taux d’accroissement de l’indice national annuel de la consommation médicale totale des 3 dernières années."
+    },
+    "key_points": [
+      "Contrat collectif frais de santé pour les salariés des organismes de développement agricole.",
+      "Adhésion obligatoire pour les salariés, avec possibilité d'extension facultative aux ayants droit selon la structure tarifaire choisie par l'entreprise.",
+      "Plusieurs niveaux de garanties disponibles : Socle, Intermédiaire et Supérieur.",
+      "Cotisations basées sur une structure tarifaire choisie par l'entreprise (uniforme, isolé/famille, adulte/enfant).",
+      "Le contrat est régi par le Livre IX du Code de la Sécurité Sociale."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les conditions générales d'un contrat collectif de complémentaire santé proposé par CCPMA PREVOYANCE aux organismes de développement agricole. Il détaille les modalités d'adhésion, les garanties offertes, les exclusions, les cotisations et les obligations des différentes parties (organisme assureur, entreprise adhérente, participant). Le contrat offre différents niveaux de garanties et de structures tarifaires pour s'adapter aux besoins des entreprises et de leurs salariés.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:44:08.746311"
+  },
+  {
+    "file_name": "82469 Bareme de cotisation ODA RA 2021.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82469 Bareme de cotisation ODA RA 2021.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "f78d84975928",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0001,
+    "text_length": 45,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 0,
+    "document_type": "",
+    "product_name": "",
+    "effective_date": "",
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [],
+    "quality_score": 0,
+    "summary": "",
+    "status": "failed",
+    "error": "Texte trop court",
+    "timestamp": "2026-01-31T12:44:14.717665"
+  },
+  {
+    "file_name": "82470 - ODA_Tableau de garanties_AM 2020.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82470 - ODA_Tableau de garanties_AM 2020.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "3c82d6f0df6b",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0001,
+    "text_length": 13127,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 12.28,
+    "document_type": "Tableau Garanties",
+    "product_name": "Frais de santé ODA (Organismes de Développement Agricole) Alsace-Moselle",
+    "effective_date": "Janvier 2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires médicaux (généralistes adhérents DPTM)",
+        "description": null,
+        "taux_ou_montant": "Socle: 100 % BR, Intermédiaire: 200 % BR, Supérieur: 300 % BR"
+      },
+      {
+        "nom": "Honoraires médicaux (généralistes non adhérents DPTM)",
+        "description": null,
+        "taux_ou_montant": "Socle: 100 % BR, Intermédiaire: 180 % BR, Supérieur: 200 % BR"
+      },
+      {
+        "nom": "Honoraires paramédicaux",
+        "description": null,
+        "taux_ou_montant": "Socle: 100 % BR, Intermédiaire: 100 % BR, Supérieur: 100 % BR"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 30€ /an / bénéficiaire, Supérieur: 50€ /an / bénéficiaire"
+      },
+      {
+        "nom": "Honoraires de médecines douces",
+        "description": "Ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie",
+        "taux_ou_montant": "Intermédiaire: 25€ /séance limité à 4 séances /an /bénéficiaire, Supérieur: 50€ /séance limité à 4 séances /an /bénéficiaire"
+      },
+      {
+        "nom": "Chambre particulière",
+        "description": "Y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "taux_ou_montant": "Intermédiaire: 30€ /jour limité à 90 jours /an /assuré, Supérieur: 60€ /jour limité à 90 jours /an /assuré"
+      },
+      {
+        "nom": "Frais de lit d’accompagnant (enfant moins de 16 ans)",
+        "description": "Max 60j/an/bénéficiaire",
+        "taux_ou_montant": "Intermédiaire: 20€ /jour limité à 60 jours /an /assuré, Supérieur: 40€ /jour limité à 60 jours /an /assuré"
+      },
+      {
+        "nom": "Procréation médicale assistée",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 500€ /an /assuré, Supérieur: 1000€ /an /assuré"
+      },
+      {
+        "nom": "Monture + 2 verres simples Classe B",
+        "description": null,
+        "taux_ou_montant": "Socle: 100 €, Intermédiaire: 250 €, Supérieur: 350 €"
+      },
+      {
+        "nom": "Lentilles remboursées ou non par le régime de base",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 0% ou 100% BR + 200 € /an /bénéficiaire, Supérieur: 0% ou 100% BR + 400 € /an /bénéficiaire"
+      },
+      {
+        "nom": "Chirurgie de l’œil",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 300 € /œil /assuré, Supérieur: 600 € /œil /assuré"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 500€ /an /bénéficiaire, Supérieur: 1000€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Implantologie (hors couronne implantoportée)",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 500€ /an /bénéficiaire, Supérieur: 1000€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Parodontologie non remboursée par le régime de base",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 200€ /an /bénéficiaire, Supérieur: 400€ /an /bénéficiaire"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": null,
+        "taux_ou_montant": "Supérieur: 100% BR + 1000€"
+      },
+      {
+        "nom": "Forfait thermal complémentaire",
+        "description": null,
+        "taux_ou_montant": "Intermédiaire: 300€ / an /assuré, Supérieur: 500€ / an /assuré"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Sur présentation de justificatifs",
+        "taux_ou_montant": "Intermédiaire: 300 €, Supérieur: 500 €"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d’honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l’article L.160-13 du Code de la Sécurité sociale.",
+      "Cures thermales, médicaments à service médical rendu faible ou modéré et médicaments homéopathiques (pour le ticket modérateur)",
+      "Dépassements d’honoraires des médecins non adhérents à l’un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) en dehors des paniers de soins 100 % santé"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Contrat solidaire et responsable respectant les exigences du Code de la Sécurité sociale (articles L.871-1, R.871-1 et R.871-2).",
+      "4 niveaux de garanties: Socle, Intermédiaire, Supérieur, avec des remboursements différents selon l'adhésion des médecins au DPTM (OPTAM/OPTAM-CO).",
+      "Prise en charge des paniers de soins 100% santé en optique, dentaire et audiologie.",
+      "Remboursements exprimés en pourcentage de la Base de Remboursement (BR) ou en montants forfaitaires.",
+      "Le remboursement diffère selon que le médecin est adhérent ou non à l'un des Dispositifs de Pratique Tarifaire Maîtrisée (DPTM) prévu à l'article L.871-1 du Code de la Sécurité sociale (OPTAM / OPTAM Co). Pour les médecins non conventionnés, remboursement sur la base du tarif d'autorité."
+    ],
+    "quality_score": 8,
+    "summary": "Il s'agit d'un tableau de garanties santé AGRICA pour les Organismes de Développement Agricole (ODA) en Alsace-Moselle, prenant effet en janvier 2020. Le contrat propose 4 niveaux de couverture (Socle, Intermédiaire et Supérieur) et détaille les remboursements pour divers postes de santé, en respectant les obligations des contrats solidaires et responsables et en intégrant le 100% Santé. Les remboursements varient en fonction de l'adhésion des professionnels de santé aux dispositifs de pratique tarifaire maîtrisée (DPTM).",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:44:14.718442"
+  },
+  {
+    "file_name": "82471 - ODA_Tableau de garanties_HAM 2020.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82471 - ODA_Tableau de garanties_HAM 2020.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "a2227f6f6feb",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 13180,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 7.78,
+    "document_type": "Tableau Garanties",
+    "product_name": "Tableau des garanties santé 2020 HORS Alsace-Moselle (Organismes de Développement Agricole - ODA)",
+    "effective_date": "1er janvier 2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires des généralistes adhérents au DPTM",
+        "description": "Soins courants",
+        "taux_ou_montant": "100 % BR (Socle), 200 % BR (Intermédiaire), 300 % BR (Supérieur)"
+      },
+      {
+        "nom": "Honoraires des généralistes non adhérents au DPTM y compris non conventionnés",
+        "description": "Soins courants",
+        "taux_ou_montant": "100 % BR (Socle), 180 % BR (Intermédiaire), 200 % BR (Supérieur)"
+      },
+      {
+        "nom": "Honoraires paramédicaux",
+        "description": "Soins courants",
+        "taux_ou_montant": "100 % BR (Socle, Intermédiaire, Supérieur)"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Médicaments",
+        "taux_ou_montant": "30€ /an / bénéficiaire (Intermédiaire), 50€ /an / bénéficiaire (Supérieur)"
+      },
+      {
+        "nom": "Chambre particulière y compris en ambulatoire (max 90j/an/bénéficiaire)",
+        "description": "Hospitalisation",
+        "taux_ou_montant": "30€ /jour limité à 90 jours /an /assuré (Intermédiaire), 60€ /jour limité à 90 jours /an /assuré (Supérieur)"
+      },
+      {
+        "nom": "Procréation médicale assistée",
+        "description": "Hospitalisation",
+        "taux_ou_montant": "500€ /an /assuré (Intermédiaire), 1000€ /an /assuré (Supérieur)"
+      },
+      {
+        "nom": "Monture + 2 verres simples Classe B",
+        "description": "Optique",
+        "taux_ou_montant": "100 € (Socle), 250 € (Intermédiaire), 350 € (Supérieur)"
+      },
+      {
+        "nom": "Soins (hors 100% Santé)",
+        "description": "Dentaire",
+        "taux_ou_montant": "100% BR (Socle), 200% BR (Intermédiaire), 300% BR (Supérieur)"
+      },
+      {
+        "nom": "Orthodontie non remboursée par le régime de base",
+        "description": "Dentaire",
+        "taux_ou_montant": "500€ /an /bénéficiaire (Intermédiaire), 1000€ /an /bénéficiaire (Supérieur)"
+      },
+      {
+        "nom": "Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans",
+        "description": "Aides auditives",
+        "taux_ou_montant": "100% BR + 500€ (Intermédiaire), 100% BR + 1000€ (Supérieur)"
+      },
+      {
+        "nom": "Forfait thermal complémentaire",
+        "description": "Cures thermales",
+        "taux_ou_montant": "300€ / an /assuré (Intermédiaire), 500€ / an /assuré (Supérieur)"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Divers",
+        "taux_ou_montant": "300 € (Intermédiaire), 500 € (Supérieur)"
+      }
+    ],
+    "exclusions": [
+      "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d’honoraires autorisés)",
+      "Participation forfaitaire et les franchises médicales mentionnées à l’article L.160-13 du Code de la Sécurité sociale.",
+      "Cures thermales (ticket modérateur)",
+      "Médicaments à service médical rendu faible ou modéré (ticket modérateur)",
+      "Médicaments homéopathiques (ticket modérateur)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Contrat solidaire et responsable",
+      "Respect des règles sur les dépassements d’honoraires des médecins non adhérents à l’un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO)",
+      "Panier de soins 100% santé en optique, dentaire et audiologie",
+      "Différents niveaux de garanties : Socle, Intermédiaire, Supérieur",
+      "Prise en charge progressive des prothèses dentaires 100% santé entre 2020 et 2021."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un tableau de garanties santé pour les Organismes de Développement Agricole (ODA) hors Alsace-Moselle, effectif au 1er janvier 2020. Il propose différents niveaux de couverture (Socle, Intermédiaire, Supérieur) et respecte les obligations des contrats solidaires et responsables, incluant le 100% santé. Le tableau détaille les remboursements pour les soins courants, l'hospitalisation, l'optique, le dentaire, les aides auditives et les cures thermales.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:44:28.501156"
+  },
+  {
+    "file_name": "82852_ccpma_sante evin_oda_tg et bar.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82852_ccpma_sante evin_oda_tg et bar.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "a7d55029b08c",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0006,
+    "text_length": 52083,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 13.37,
+    "document_type": "Tableau de Garanties et Barème de Cotisations",
+    "product_name": "Santé Évin",
+    "effective_date": "1er Janvier 2020",
+    "guarantees": [
+      {
+        "nom": "Honoraires médicaux (généralistes adhérents au DPTM)",
+        "description": "Remboursement des honoraires des généralistes adhérents au DPTM, y compris actes techniques et téléconsultation",
+        "taux_ou_montant": "Socle: 100% BR, Intermédiaire: 200% BR, Supérieur: 300% BR (Hors Alsace-Moselle); Socle: 100% BR, Intermédiaire: 200% BR, Supérieur: 300% BR (Alsace-Moselle)"
+      },
+      {
+        "nom": "Honoraires médicaux (généralistes non adhérents au DPTM)",
+        "description": "Remboursement des honoraires des généralistes non adhérents au DPTM, y compris non conventionnés, actes techniques et téléconsultation",
+        "taux_ou_montant": "Socle: 100% BR, Intermédiaire: 180% BR, Supérieur: 200% BR (Hors Alsace-Moselle); Socle: 100% BR, Intermédiaire: 180% BR, Supérieur: 200% BR (Alsace-Moselle)"
+      },
+      {
+        "nom": "Pharmacie prescrite non remboursée par le régime de base",
+        "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 30 €/an/bénéficiaire, Supérieur: 50 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 30 €/an/bénéficiaire, Supérieur: 50 €/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Honoraires de médecines douces",
+        "description": "Remboursement des honoraires de l'ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie",
+        "taux_ou_montant": "Intermédiaire: 25 €/séance limité à 4 séances/an/bénéficiaire, Supérieur: 50 €/séance limité à 4 séances/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 25 €/séance limité à 4 séances/an/bénéficiaire, Supérieur: 50 €/séance limité à 4 séances/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Chambre particulière",
+        "description": "Remboursement de la chambre particulière, y compris en ambulatoire",
+        "taux_ou_montant": "Intermédiaire: 30 €/jour limité à 90 jours/an/assuré, Supérieur: 60 €/jour limité à 90 jours/an/assuré (Hors Alsace-Moselle); Intermédiaire: 30 €/jour limité à 90 jours/an/assuré, Supérieur: 60 €/jour limité à 90 jours/an/assuré (Alsace-Moselle)"
+      },
+      {
+        "nom": "Frais de lit d’accompagnant (enfant moins de 16 ans)",
+        "description": "Remboursement des frais de lit d’accompagnant (enfant moins de 16 ans)",
+        "taux_ou_montant": "Intermédiaire: 20 €/jour limité à 60 jours/an/assuré, Supérieur: 40 €/jour limité à 60 jours/an/assuré (Hors Alsace-Moselle); Intermédiaire: 20 €/jour limité à 60 jours/an/assuré, Supérieur: 40 €/jour limité à 60 jours/an/assuré (Alsace-Moselle)"
+      },
+      {
+        "nom": "Lentilles",
+        "description": "Remboursement des lentilles remboursées ou non par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 0 % ou 100 % BR + 200 €/an/bénéficiaire, Supérieur: 0 % ou 100 % BR + 400 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 0 % ou 100 % BR + 200 €/an/bénéficiaire, Supérieur: 0 % ou 100 % BR + 400 €/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Orthodontie non remboursée",
+        "description": "Remboursement de l'orthodontie non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Implantologie",
+        "description": "Remboursement de l'implantologie (hors couronne implantoportée)",
+        "taux_ou_montant": "Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 500 €/an/bénéficiaire, Supérieur: 1 000 €/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Parodontologie non remboursée",
+        "description": "Remboursement de la parodontologie non remboursée par le régime de base",
+        "taux_ou_montant": "Intermédiaire: 200 €/an/bénéficiaire, Supérieur: 400 €/an/bénéficiaire (Hors Alsace-Moselle); Intermédiaire: 200 €/an/bénéficiaire, Supérieur: 400 €/an/bénéficiaire (Alsace-Moselle)"
+      },
+      {
+        "nom": "Forfait thermal complémentaire",
+        "description": "Forfait thermal complémentaire pour les cures thermales.",
+        "taux_ou_montant": "Intermédiaire: 300 €/an/assuré, Supérieur: 500 €/an/assuré (Hors Alsace-Moselle); Intermédiaire: 300 €/an/assuré, Supérieur: 500 €/an/assuré (Alsace-Moselle)"
+      },
+      {
+        "nom": "Prime de naissance",
+        "description": "Prime de naissance (sur présentation de justificatifs)",
+        "taux_ou_montant": "Intermédiaire: 300 €, Supérieur: 500 € (Hors Alsace-Moselle); Intermédiaire: 300 €, Supérieur: 500 € (Alsace-Moselle)"
+      }
+    ],
+    "exclusions": [
+      "Établissements médico-sociaux pour le forfait journalier hospitalier.",
+      "Actes non prévus dans la liste des actes de prévention.",
+      "Couronne implantoportée pour l'implantologie."
+    ],
+    "cotisations": {
+      "regime_agricole": {
+        "hors_alsace_moselle": {
+          "socle": {
+            "adulte": "0,91 % PMSS",
+            "enfant": "0,69 % PMSS"
+          },
+          "intermediaire": {
+            "adulte": "+ 0,40 % PMSS (Cotisation totale: 1,31 % PMSS)",
+            "enfant": "+ 0,02 % PMSS (Cotisation totale: 0,71 % PMSS)"
+          },
+          "superieur": {
+            "adulte": "+ 0,77 % PMSS (Cotisation totale: 1,68 % PMSS)",
+            "enfant": "+ 0,12 % PMSS (Cotisation totale: 0,81 % PMSS)"
+          }
+        },
+        "alsace_moselle": {
+          "socle": {
+            "adulte": "0,36 % PMSS",
+            "enfant": "0,25 % PMSS"
+          },
+          "intermediaire": {
+            "adulte": "+ 0,71 % PMSS (Cotisation totale: 1,07 % PMSS)",
+            "enfant": "+ 0,34 % PMSS (Cotisation totale: 0,59 % PMSS)"
+          },
+          "superieur": {
+            "adulte": "+ 1,11 % PMSS (Cotisation totale: 1,47 % PMSS)",
+            "enfant": "+ 0,41 % PMSS (Cotisation totale: 0,66 % PMSS)"
+          }
+        },
+        "gratuit_3eme_enfant": true
+      },
+      "regime_general": "Voir document (image)"
+    },
+    "key_points": [
+      "Différents niveaux de garanties (Socle, Intermédiaire, Supérieur) avec des remboursements croissants.",
+      "Distinction des remboursements selon l'adhésion des médecins au DPTM (OPTAM/OPTAM-CO).",
+      "Prise en charge du 100% Santé en optique, dentaire et auditive avec des équipements de classe A.",
+      "Régime spécifique pour l'Alsace-Moselle avec des bases de remboursement plus élevées par le régime obligatoire.",
+      "Présence de services d'assistance via Mutuaide Assistance en cas d'événements imprévus."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente le tableau des garanties et le barème de cotisations du régime de santé Évin d'AGRICA pour 2020, différenciant les niveaux de couverture (Socle, Intermédiaire et Supérieur) et les spécificités pour l'Alsace-Moselle. Il détaille les remboursements pour divers postes de santé, l'accès au 100% Santé et inclut des services d'assistance.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:44:37.790634"
+  },
+  {
+    "file_name": "83083 Bareme des cotisations ODA RG 2021.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83083 Bareme des cotisations ODA RG 2021.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "f78d84975928",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0002,
+    "text_length": 45,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 0,
+    "document_type": "",
+    "product_name": "",
+    "effective_date": "",
+    "guarantees": [],
+    "exclusions": [],
+    "cotisations": null,
+    "key_points": [],
+    "quality_score": 0,
+    "summary": "",
+    "status": "failed",
+    "error": "Texte trop court",
+    "timestamp": "2026-01-31T12:44:52.672329"
+  },
+  {
+    "file_name": "83856_ccpma_sante evin_oda_cg ni .txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83856_ccpma_sante evin_oda_cg ni .txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "c63c19684d84",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0005,
+    "text_length": 127922,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 7.07,
+    "document_type": "Conditions Générales valant Notice d'Information",
+    "product_name": "SANTE EVIN",
+    "effective_date": null,
+    "guarantees": [
+      {
+        "nom": "Remboursement des dépenses de santé",
+        "description": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complétant, acte par acte, les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais réellement engagés.",
+        "taux_ou_montant": "Selon le niveau de couverture choisi (Socle, Intermédiaire, Supérieur) et le tableau des garanties."
+      },
+      {
+        "nom": "Ticket modérateur",
+        "description": "Prise en charge intégrale du ticket modérateur pour l’ensemble des dépenses de santé remboursées par le régime de base.",
+        "taux_ou_montant": "Intégralité (sauf exceptions)"
+      },
+      {
+        "nom": "Forfait « actes lourds »",
+        "description": "La participation forfaitaire pour les actes mentionnés au I de l’article L.160-16 du Code de la Sécurité sociale.",
+        "taux_ou_montant": "Intégralité"
+      },
+      {
+        "nom": "Forfait journalier hospitalier",
+        "description": "L’intégralité du forfait journalier hospitalier mentionné à l’article L.174-4 du Code de la Sécurité sociale, sans limitation de durée, facturé uniquement par les établissements de santé et non par les établissements médico-sociaux.",
+        "taux_ou_montant": "Intégralité"
+      },
+      {
+        "nom": "Panier de soins 100% santé",
+        "description": "Prise en charge des frais exposés en sus des tarifs de responsabilité pour les équipements du panier de soins 100% santé (optique, audiologie, soins prothétiques dentaires).",
+        "taux_ou_montant": "Intégralité (selon PLV/HLF)"
+      },
+      {
+        "nom": "Garantie Assistance",
+        "description": "Prestations d’assistance à destination des bénéficiaires, pour couvrir les conséquences d’une maladie, d’un accident ou d’un décès.",
+        "taux_ou_montant": "Non spécifié, voir détails dans la section dédiée"
+      }
+    ],
+    "exclusions": [
+      "Frais engagés avant ou après la période de garantie.",
+      "Actes non pris en charge par le régime de base (sauf exceptions prévues au tableau de garanties).",
+      "Pénalités pour non-respect du parcours de soins.",
+      "Forfait journalier hospitalier des établissements médico-sociaux.",
+      "Dépassements d'honoraires des médecins n’ayant pas adhéré à un dispositif de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) au-delà des limites spécifiées",
+      "Non respect des periodes de renouvellement des equipements d'optique medicale et d'aides auditives"
+    ],
+    "cotisations": {
+      "type": "Pourcentage du plafond mensuel de la Sécurité sociale (PMSS)",
+      "base": "Adulte / Enfant",
+      "plafond_evin": "Plafonnée selon la loi Evin (100% du tarif des actifs la 1ère année, 125% la 2ème, 150% la 3ème, puis révisable)",
+      "periodicite": "Mensuelle, trimestrielle, semestrielle ou annuelle (prélèvement automatique)"
+    },
+    "key_points": [
+      "Contrat individuel complémentaire santé Loi Evin pour anciens salariés et ayants droit.",
+      "Maintien des garanties collectives frais de santé avec possibilité de choisir différents niveaux de couverture (Socle, Intermédiaire, Supérieur).",
+      "Adhésion possible dans les 6 mois suivant la rupture du contrat de travail ou la fin de la portabilité.",
+      "Garanties responsables incluant la prise en charge du ticket modérateur, du forfait journalier hospitalier, et du panier 100% Santé.",
+      "Cotisations basées sur un pourcentage du PMSS, plafonnées selon la loi Evin."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document présente les Conditions Générales du contrat SANTE EVIN d'AGRICA, une complémentaire santé individuelle destinée aux anciens salariés agricoles et à leurs ayants droit. Il détaille les garanties offertes, les conditions d'adhésion et de résiliation, ainsi que les modalités de calcul des cotisations, qui sont encadrées par la loi Evin afin de limiter leur augmentation dans le temps. Le contrat se veut responsable, offrant une couverture minimale et encourageant le respect du parcours de soins.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:44:52.673173"
+  },
+  {
+    "file_name": "ccpma_santé_oda_ni 2018.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/ccpma_santé_oda_ni 2018.txt",
+    "file_type": "TXT",
+    "category": "CCPMA santé ODA",
+    "file_hash": "1a8786c5f6e4",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 99602,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 4.66,
+    "document_type": "Notice d'information",
+    "product_name": "Régime Frais de Santé - Ensemble du personnel ODA (Organismes de Développement Agricole)",
+    "effective_date": "2018/01",
+    "guarantees": [],
+    "exclusions": [
+      "Frais engagés au titre d’actes exécutés avant la date d'entrée en vigueur de la garantie frais de santé ou après la cessation de cette garantie",
+      "Frais résultant d’ actes non pris en considération par le régime de base, sauf exceptions prévues au tableau des garanties figurant en Annexe 2",
+      "Pénalités appliquées en cas de non -respect du parcours de soins, de même que la participation forfaitaire et les franchises médicales mentionnées à l’article L. 160-13 du Code de la Sécurité sociale"
+    ],
+    "cotisations": {
+      "structure_tarifaire": [
+        "Uniforme : une cotisation unique obligatoire couvrant l'assuré et l'ensemble de ses ayants droit.",
+        "Isolé/famille obligatoire : une cotisation obligatoire variant selon la situation familiale (célibataire ou avec au moins un ayant droit).",
+        "Adulte/enfant obligatoire : une cotisation obligatoire \"adulte\" pour l'assuré et une cotisation obligatoire pour chaque ayant droit, variant selon qu'il s'agit d'un adulte ou d'un enfant (gratuité à partir du 3ème enfant).",
+        "Isolé/famille facultative : une cotisation obligatoire pour l'assuré et une cotisation additionnelle et unique couvrant l'ensemble des ayants droit en cas de demande d'extension des garanties.",
+        "Adulte/enfant facultatif : une cotisation obligatoire \"adulte\" pour l'assuré et une cotisation additionnelle pour chacun des ayants droit affiliés, variant selon qu'il s'agit d'un adulte ou d'un enfant (gratuité à partir du 3ème enfant)."
+      ],
+      "remarques": "La structure tarifaire choisie par l'entreprise s'applique à l'ensemble du contrat."
+    },
+    "key_points": [
+      "Affiliation obligatoire au régime frais de santé pour les salariés des organismes de développement agricole.",
+      "Possibilité de dispense d'affiliation sous certaines conditions (article R.242-1-6 du Code de la Sécurité sociale).",
+      "Différents niveaux de garanties (Socle, Intermédiaire, Supérieur) avec possibilité de souscription facultative à des options supérieures.",
+      "Maintien des garanties en cas de suspension du contrat de travail sous certaines conditions (maladie, maternité, accident, ou autre cause avec paiement intégral des cotisations).",
+      "Portabilité des droits en cas de rupture du contrat de travail ouvrant droit à l'assurance chômage."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est une notice d'information du régime frais de santé de CCPMA PREVOYANCE pour les salariés des organismes de développement agricole (ODA). Il décrit les garanties, les conditions d'affiliation, les cotisations, les exclusions et les modalités de portabilité et de maintien des droits. Le contrat propose différents niveaux de garanties (Socle, Intermédiaire, Supérieur) et des options pour les ayants droit.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:01.245348"
+  },
+  {
+    "file_name": "202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.pdf",
+    "file_type": "PDF",
+    "category": "Régime d'adhésion",
+    "file_hash": "693a76e7ffab",
+    "extraction_method": "docling",
+    "extraction_time_sec": 2.49,
+    "text_length": 10940,
+    "pages_count": 2,
+    "tables_count": 4,
+    "analysis_time_sec": 6.07,
+    "document_type": "Tableau des Garanties et Barème des Cotisations",
+    "product_name": "Régime d'adhésion Chambre d'agriculture - Prévoyance",
+    "effective_date": "01 janvier 2022",
+    "guarantees": [
+      {
+        "nom": "Incapacité temporaire de travail",
+        "description": "Indemnité journalière en cas d'arrêt de travail (professionnel ou privé). 31% du salaire de référence TA ou 81% du salaire de référence TB-TC.",
+        "taux_ou_montant": "31% du salaire de référence TA ou 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité",
+        "description": "Pension d'invalidité en cas d'incapacité permanente (privée de cat. 1, 2 ou 3 ou professionnelle avec un taux d'incapacité >= 33%).",
+        "taux_ou_montant": "1/12 de 33% du salaire de référence TA ou 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Décès",
+        "description": "Capital décès versé aux bénéficiaires en cas de décès du salarié. Majoration familiales prévues. Indemnités funéraires.",
+        "taux_ou_montant": "Capital de base = 130% du salaire de référence, majorations familiales, indemnités funéraires (100% du PMSS)"
+      },
+      {
+        "nom": "Décès simultané",
+        "description": "Versement d'un capital égal à 130 % du salaire de référence par enfant à charge en cas de décès simultané du salarié et de son conjoint.",
+        "taux_ou_montant": "130% du salaire de référence par enfant à charge"
+      },
+      {
+        "nom": "Invalidité absolue et définitive",
+        "description": "Versement anticipé du capital de base en cas d'invalidité absolue et définitive du salarié.",
+        "taux_ou_montant": "Versement anticipé du capital de base"
+      }
+    ],
+    "exclusions": [
+      "Limitations de durée pour l'incapacité temporaire (1095 jours maximum et tant que le régime de base intervient)",
+      "Cessation des prestations invalidité à la date de liquidation de la pension vieillesse du régime de base ou au décès",
+      "Conditions de lien familial pour le capital décès (conjoint, PACS, concubin, enfants à charge reconnus au jour du décès)",
+      "Délai pour le décès simultané du conjoint (24h ou 12 mois)"
+    ],
+    "cotisations": {
+      "Tranche A": {
+        "Part employeur": "0,85%",
+        "Part salariale": "0,51%",
+        "Total": "1,36%"
+      },
+      "Tranches B-C": {
+        "Part employeur": "1,18%",
+        "Part salariale": "0,70%",
+        "Total": "1,88%"
+      }
+    },
+    "key_points": [
+      "Ce document présente les garanties et cotisations du régime de prévoyance collective des Chambres d'Agriculture.",
+      "Les cotisations sont calculées en pourcentage du salaire brut, par tranches (A, B, C).",
+      "Le régime couvre l'incapacité de travail, l'invalidité et le décès.",
+      "Les prestations sont versées sous conditions, notamment de reconnaissance par la MSA et de lien familial."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau des garanties et des cotisations du régime de prévoyance collective des Chambres d'Agriculture, prenant effet le 1er janvier 2022. Il détaille les couvertures en cas d'incapacité, d'invalidité et de décès, ainsi que les modalités de calcul des cotisations, basées sur des tranches de salaire et réparties entre l'employeur et le salarié.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:07.415120"
+  },
+  {
+    "file_name": "202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+    "file_type": "PDF",
+    "category": "Régime d'adhésion",
+    "file_hash": "dcf0dfd94c19",
+    "extraction_method": "docling",
+    "extraction_time_sec": 6.67,
+    "text_length": 60171,
+    "pages_count": 22,
+    "tables_count": 1,
+    "analysis_time_sec": 5.53,
+    "document_type": "Notice d'Information",
+    "product_name": "REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL",
+    "effective_date": "au lendemain de l'approbation par l'Assemblée Générale des résolutions portant modification du Règlement du régime d'adhésion, à l'exception des dispositions modifiées de l'article 3.1.2 qui entrent en vigueur au 1 er janvier 2023.",
+    "guarantees": [
+      {
+        "nom": "Incapacité temporaire de travail",
+        "description": "Versement d'indemnités journalières complémentaires à celles versées par l'Assurance maladie.",
+        "taux_ou_montant": "31 % de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 81 % de la fraction du salaire de référence supérieure au plafond du régime de base."
+      },
+      {
+        "nom": "Incapacité permanente de travail",
+        "description": "Versement d'une pension d'invalidité complémentaire mensuelle en cas d'attribution par le régime de base d'une pension d'invalidité (catégorie 1, 2 ou 3) ou d'une rente correspondant à un taux d'Incapacité Permanente Partielle au moins égal à 33 %.",
+        "taux_ou_montant": "1/12 éme de 33 % de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 1/12 éme de 81 % de la fraction du salaire de référence supérieure au plafond du régime de base."
+      },
+      {
+        "nom": "Décès toutes causes, Invalidité Absolue et Définitive et « Double effet »",
+        "description": "Versement d'un capital décès aux bénéficiaires.",
+        "taux_ou_montant": "Capital de base : 130 % du salaire de référence, majorations familiales possibles."
+      },
+      {
+        "nom": "Indemnité funéraire",
+        "description": "Versement d'une indemnité funéraire en cas de décès du conjoint, cocontractant d'un PACS, concubin ou d'un enfant à charge.",
+        "taux_ou_montant": "Plafond Mensuel de la Sécurité sociale en vigueur à la date du décès."
+      }
+    ],
+    "exclusions": [
+      "Guerre",
+      "Maladies ou accidents qui sont du fait volontaire de l'assuré ou du bénéficiaire (autre que le suicide pour le décès et l'indemnité funéraire)",
+      "Explosion ou fission du noyau d'un atome ou des radiations ionisantes (décès)",
+      "Participation à une rixe, à un acte de terrorisme, à un délit intentionnel ou à un crime (décès)",
+      "Manipulation d'un engin de guerre dont la détention est illégale (décès)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Régime collectif obligatoire mis en place par l'employeur.",
+      "Couverture des risques incapacité de travail et décès.",
+      "Maintien possible des garanties dans certaines situations de suspension du contrat de travail.",
+      "Portabilité des droits sous conditions en cas de rupture du contrat de travail.",
+      "Importance de la désignation des bénéficiaires pour le capital décès."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est une notice d'information relative au régime de prévoyance collective obligatoire mis en place par l'employeur auprès de CCPMA PREVOYANCE, couvrant les risques d'incapacité de travail et de décès pour les salariés. Il détaille les garanties, les exclusions, les conditions d'indemnisation, et les modalités de portabilité des droits en cas de rupture du contrat de travail.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:17.606524"
+  },
+  {
+    "file_name": "202207_Règlement_Régime d'adhésion_Prévoyance_23.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_Règlement_Régime d'adhésion_Prévoyance_23.pdf",
+    "file_type": "PDF",
+    "category": "Régime d'adhésion",
+    "file_hash": "8dc75aa441bf",
+    "extraction_method": "docling",
+    "extraction_time_sec": 8.13,
+    "text_length": 65125,
+    "pages_count": 20,
+    "tables_count": 3,
+    "analysis_time_sec": 5.88,
+    "document_type": "Règlement",
+    "product_name": "Régime d'adhésion Prévoyance de CCPMA PREVOYANCE",
+    "effective_date": "09/06/2022 (sauf article 3.3.1: 01/01/2023)",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Indemnités journalières complémentaires à celles du régime de base.",
+        "taux_ou_montant": "31% de la fraction du salaire de référence (inférieure ou égale au plafond de la Sécurité Sociale) + 81% de la fraction du salaire de référence (supérieure au plafond de la Sécurité Sociale)."
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Pension mensuelle complémentaire en cas d'attribution d'une pension d'invalidité par le régime de base ou d'une rente correspondant à un taux d'incapacité au moins égal à 33% (accidents du travail et maladies professionnelles).",
+        "taux_ou_montant": "1/12ème de 33% de la fraction du salaire de référence (inférieure ou égale au plafond de la Sécurité Sociale) + 81% de la fraction du salaire de référence (supérieure au plafond de la Sécurité Sociale)."
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital aux bénéficiaires en cas de décès du membre participant.",
+        "taux_ou_montant": "130% du salaire de référence"
+      },
+      {
+        "nom": "Indemnité Funéraire",
+        "description": "Versement d'une indemnité pour les frais funéraires.",
+        "taux_ou_montant": "Non spécifié dans l'extrait"
+      }
+    ],
+    "exclusions": [
+      "Guerre",
+      "Maladies ou accidents qui sont le fait volontaire du membre participant (autre que la tentative de suicide)"
+    ],
+    "cotisations": {
+      "assiette": "Salaire soumis aux cotisations de Sécurité Sociale (article L. 242-1 du Code de la Sécurité sociale et L. 741-10 du Code rural et de la pêche maritime) et revenu de remplacement.",
+      "modalites_paiement": "Déclaration Sociale Nominative (DSN) mensuelle, régularisation annuelle au 1er trimestre N+1. Exigibilité à la date maximale de dépôt de la DSN.",
+      "taux": "Variables selon les branches professionnelles, indiqués au bulletin d'adhésion."
+    },
+    "key_points": [
+      "Adhésion obligatoire de tout le personnel de l'entreprise adhérente.",
+      "Délais de franchise de 90 jours minimum pour l'incapacité temporaire de travail.",
+      "Calcul des prestations basé sur le salaire de référence des 4 trimestres civils précédant l'arrêt de travail.",
+      "Maintien possible de l'affiliation dans certaines situations de suspension du contrat de travail.",
+      "Lutte contre la fraude et le blanchiment des capitaux."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est le règlement du régime d'adhésion de prévoyance de CCPMA PREVOYANCE. Il détaille les conditions d'adhésion, les garanties offertes (incapacité temporaire et permanente de travail, capital décès, indemnité funéraire), les exclusions, les modalités de calcul des cotisations et des prestations, et les obligations des entreprises adhérentes et des membres participants. Le règlement a été approuvé par l'Assemblée Générale Extraordinaire le 8 juin 2022, avec une date d'effet différée pour certaines dispositions.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:31.322483"
+  },
+  {
+    "file_name": "202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.pdf",
+    "file_type": "PDF",
+    "category": "Régime d'adhésion",
+    "file_hash": "1441d5c200e7",
+    "extraction_method": "docling",
+    "extraction_time_sec": 2.73,
+    "text_length": 10512,
+    "pages_count": 2,
+    "tables_count": 4,
+    "analysis_time_sec": 6.64,
+    "document_type": "Tableau Garanties et Barème des Cotisations",
+    "product_name": "Régime d'adhésion Chambre d'agriculture (CCPMA Prévoyance)",
+    "effective_date": "1er janvier 2024",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Indemnité journalière versée en cas d'arrêt de travail d'origine professionnelle ou privée.",
+        "taux_ou_montant": "31% du salaire de référence TA ou 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité",
+        "description": "Pension d'invalidité versée en cas d'incapacité permanente d'origine privée (cat. 1, 2 ou 3) ou professionnelle (taux d'incapacité >= 33%).",
+        "taux_ou_montant": "1/12e de 33% du salaire de référence TA ou 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital en cas de décès du salarié, avec majorations familiales. Garantie double effet en cas de décès simultané du salarié et de son conjoint.",
+        "taux_ou_montant": "Capital de base égal à 130% du salaire de référence (majorations possibles)"
+      },
+      {
+        "nom": "Indemnités Funéraires",
+        "description": "Indemnité versée pour les frais funéraires en cas de décès du conjoint, partenaire de PACS, concubin ou enfant à charge.",
+        "taux_ou_montant": "Dans la limite de 100% du PMSS en vigueur au moment du décès"
+      }
+    ],
+    "exclusions": [
+      "Non spécifiées explicitement, mais implicitement liées aux conditions d'éligibilité de chaque garantie (ex: reconnaissance de l'invalidité par la MSA, conditions liées au conjoint et enfants à charge pour le capital décès)."
+    ],
+    "cotisations": {
+      "structure": "Pourcentage du salaire brut, calculé par tranches (A, B, C) en fonction du Plafond Annuel de la Sécurité Sociale.",
+      "tranches": [
+        {
+          "tranche": "A",
+          "part_employeur": "0,96%",
+          "part_salariale": "0,57%",
+          "total": "1,53%"
+        },
+        {
+          "tranche": "B-C",
+          "part_employeur": "1,33%",
+          "part_salariale": "0,80%",
+          "total": "2,13%"
+        }
+      ]
+    },
+    "key_points": [
+      "Régime de prévoyance complémentaire proposé aux adhérents des Chambres d'Agriculture.",
+      "Couverture des risques d'incapacité de travail, d'invalidité et de décès.",
+      "Cotisations basées sur le salaire brut et réparties entre l'employeur et le salarié, avec une distinction par tranches de salaire.",
+      "Prise en compte des ayants droit (conjoint, enfants à charge) pour certaines garanties, notamment le capital décès."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente le tableau des garanties et le barème des cotisations du régime d'adhésion Prévoyance des Chambres d'Agriculture, entrant en vigueur le 1er janvier 2024. Il détaille les prestations offertes en cas d'incapacité, d'invalidité et de décès, ainsi que les modalités de calcul des cotisations, basées sur des tranches de salaire et réparties entre l'employeur et le salarié.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:46.866333"
+  },
+  {
+    "file_name": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.pdf",
+    "file_type": "PDF",
+    "category": "Régime d'adhésion",
+    "file_hash": "2b04964b1331",
+    "extraction_method": "docling",
+    "extraction_time_sec": 2.51,
+    "text_length": 10805,
+    "pages_count": 2,
+    "tables_count": 4,
+    "analysis_time_sec": 7.93,
+    "document_type": "Tableau des Garanties et Barème des Cotisations",
+    "product_name": "CCPMA Prévoyance - Régime d'adhésion",
+    "effective_date": "1er janvier 2024",
+    "guarantees": [
+      {
+        "nom": "Incapacité temporaire de travail",
+        "description": "Indemnités journalières en cas d'arrêt de travail d'origine professionnelle ou privée",
+        "taux_ou_montant": "31% du salaire de référence de la TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité",
+        "description": "Pension d'invalidité en cas d'incapacité permanente d'origine privée (cat. 1, 2 ou 3) ou professionnelle (taux >= 33%)",
+        "taux_ou_montant": "1/12e de 33% du salaire de référence de la TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Capital décès",
+        "description": "Versement d'un capital en cas de décès du salarié",
+        "taux_ou_montant": "130% du salaire de référence (majorations familiales possibles)"
+      },
+      {
+        "nom": "Garantie double effet (décès simultané du salarié et conjoint)",
+        "description": "Versement d'un capital par enfant à charge en cas de décès simultané du salarié et de son conjoint",
+        "taux_ou_montant": "130% du salaire de référence par enfant à charge"
+      },
+      {
+        "nom": "Versement anticipé du capital décès",
+        "description": "Versement anticipé du capital de base en cas d'invalidité absolue et définitive du salarié",
+        "taux_ou_montant": "Capital de base (versement unique)"
+      },
+      {
+        "nom": "Indemnités funéraires",
+        "description": "Indemnité funéraire en cas de décès du conjoint, partenaire PACS, concubin ou enfant à charge.",
+        "taux_ou_montant": "Limite de 100% du PMSS en vigueur au moment du décès"
+      }
+    ],
+    "exclusions": [
+      "La prestation d'incapacité temporaire cesse lorsque le régime de base cesse d'intervenir.",
+      "La prestation d'invalidité cesse à la date de liquidation de la pension vieillesse du régime de base ou au décès du participant si antérieur.",
+      "Le capital décès est versé sous réserve que le conjoint, partenaire de PACS ou concubin et les enfants à charge soient reconnus comme tels au jour du décès."
+    ],
+    "cotisations": {
+      "description": "Les cotisations sont calculées en pourcentage du salaire brut, par tranche (A, B, C) en fonction du Plafond Annuel de la Sécurité Sociale (PASS).",
+      "tableau_cotisations": [
+        {
+          "prevoyance": "Régime d'adhésion",
+          "tranche": "A",
+          "part_employeur": "0,97%",
+          "part_salariale": "0,58%",
+          "total": "1,55%"
+        },
+        {
+          "prevoyance": "Régime d'adhésion",
+          "tranche": "B-C",
+          "part_employeur": "1,36%",
+          "part_salariale": "0,81%",
+          "total": "2,17%"
+        }
+      ]
+    },
+    "key_points": [
+      "Le document présente les garanties de prévoyance (incapacité, invalidité, décès) du régime d'adhésion CCPMA Prévoyance.",
+      "La date d'effet des garanties et du barème de cotisations est le 1er janvier 2024.",
+      "Les cotisations sont réparties entre l'employeur et le salarié et sont calculées par tranches de salaire (A, B, C).",
+      "Les prestations sont souvent liées à l'intervention des régimes de base et aux conditions familiales au moment du décès."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est un tableau des garanties et barème des cotisations du régime de prévoyance CCPMA pour l'année 2024. Il détaille les prestations en cas d'incapacité, d'invalidité et de décès, ainsi que les modalités de calcul des cotisations employeur/salarié basées sur les tranches de salaire. Les garanties sont liées aux prestations du régime de base et à la situation familiale.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:45:57.776646"
+  },
+  {
+    "file_name": "202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202201_TG Barème cotisations_Régime d'adhésion Ch.Agriculture_Prévoyance_113.txt",
+    "file_type": "TXT",
+    "category": "Régime d'adhésion",
+    "file_hash": "b00de416d22d",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 5688,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 7.49,
+    "document_type": "Tableau Garanties et Barème Cotisations",
+    "product_name": "Régime d’adhésion Chambre d’agriculture - CCPMA PRÉVOYANCE",
+    "effective_date": "2022-01-01",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail (Origine Professionnelle)",
+        "description": "Indemnité journalière versée à partir du 91e jour d'arrêt (variable selon la branche professionnelle) jusqu'à 1095 jours, si le régime de base intervient.",
+        "taux_ou_montant": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Incapacité Temporaire de Travail (Origine Privée)",
+        "description": "Indemnité journalière versée à partir du 91e jour d'arrêt (variable selon la branche professionnelle) jusqu'à 1095 jours, si le régime de base intervient.",
+        "taux_ou_montant": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité (Origine Privée)",
+        "description": "Pension d'invalidité versée en cas d'invalidité de catégorie 1, 2 ou 3 reconnue par la MSA.",
+        "taux_ou_montant": "1/12e de 33% du salaire de référence TA, 1/12e de 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité (Origine Professionnelle)",
+        "description": "Pension d'invalidité versée en cas de rente attribuée par la MSA pour accident du travail ou maladie professionnelle avec un taux d'incapacité supérieur ou égal à 33%.",
+        "taux_ou_montant": "1/12e de 33% du salaire de référence TA, 1/12e de 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital aux ayants droit en cas de décès du salarié.",
+        "taux_ou_montant": "130% du salaire de référence + majorations familiales (50% si conjoint sans enfant, 75% si célibataire avec 1 enfant, 75% si conjoint et 1 enfant, +25% par enfant supplémentaire)"
+      },
+      {
+        "nom": "Garantie Double Effet",
+        "description": "Versement d'un capital supplémentaire par enfant à charge en cas de décès simultané du salarié et de son conjoint.",
+        "taux_ou_montant": "130% du salaire de référence par enfant à charge"
+      },
+      {
+        "nom": "Invalidité Absolue et Définitive",
+        "description": "Versement anticipé du capital décès en cas d'invalidité absolue et définitive (3ème catégorie) nécessitant l'assistance d'une tierce personne.",
+        "taux_ou_montant": "Versement anticipé du capital de base"
+      },
+      {
+        "nom": "Indemnités Funéraires",
+        "description": "Indemnité versée en cas de décès du conjoint, concubin, partenaire de PACS ou enfant à charge.",
+        "taux_ou_montant": "Limite de 100% du PMSS"
+      }
+    ],
+    "exclusions": [
+      "Cessation des prestations invalidité à la liquidation de la pension vieillesse du régime de base ou au décès du membre participant.",
+      "Prestations invalidité liées à un accident du travail ou maladie professionnelle versées si le taux d'incapacité est inférieur à 33%."
+    ],
+    "cotisations": {
+      "Tranche A": {
+        "Part employeur": "0,85%",
+        "Part salariale": "0,51%",
+        "Total": "1,36%"
+      },
+      "Tranches B - C": {
+        "Part employeur": "1,18%",
+        "Part salariale": "0,70%",
+        "Total": "1,88%"
+      }
+    },
+    "key_points": [
+      "Régime de prévoyance complémentaire pour les Chambres d'Agriculture.",
+      "Couverture des risques d'incapacité, d'invalidité et de décès.",
+      "Cotisations réparties entre l'employeur et le salarié, calculées par tranches de salaire (A, B et C).",
+      "Majoration du capital décès en fonction de la situation familiale (conjoint, enfants à charge).",
+      "Indemnités funéraires versées sous conditions."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente le tableau des garanties et le barème des cotisations du régime de prévoyance complémentaire CCPMA PRÉVOYANCE pour les Chambres d'Agriculture à partir du 1er janvier 2022. Il détaille les prestations en cas d'incapacité, d'invalidité et de décès, ainsi que la répartition des cotisations entre l'employeur et le salarié en fonction des tranches de salaire.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:46:09.738658"
+  },
+  {
+    "file_name": "202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+    "file_type": "TXT",
+    "category": "Régime d'adhésion",
+    "file_hash": "2b1633f8b9bb",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0005,
+    "text_length": 59053,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 5.24,
+    "document_type": "Notice d'Information",
+    "product_name": "Régime de Prévoyance Ensemble du Personnel Salariés Régime d’Adhésion",
+    "effective_date": "L'article 3.1.2 entre en vigueur au 1er janvier 2023.",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Versement d'indemnités journalières complémentaires à celles versées par l'Assurance maladie ou accidents du travail et maladies professionnelles après un délai de franchise.",
+        "taux_ou_montant": "31% de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 81% de la fraction du salaire de référence supérieure au plafond du régime de base (365ème partie)."
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Versement d'une pension d'invalidité complémentaire mensuelle en cas d'attribution par le régime de base d'une pension d'invalidité (catégorie 1, 2 ou 3) ou d'une rente pour un taux d’Incapacité Permanente Partielle au moins égal à 33 %.",
+        "taux_ou_montant": "33% de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 81% de la fraction du salaire de référence supérieure au plafond du régime de base (1/12ème)."
+      },
+      {
+        "nom": "Décès toutes causes, Invalidité Absolue et Définitive et « Double effet »",
+        "description": "Versement d'un capital décès aux bénéficiaires désignés en cas de décès ou d'invalidité absolue et définitive.",
+        "taux_ou_montant": "Capital de base : 130% du salaire de référence. Majorations familiales possibles."
+      },
+      {
+        "nom": "Indemnité funéraire",
+        "description": "Versement d'une indemnité funéraire en cas de décès du conjoint, cocontractant d’un PACS, concubin ou d’un enfant à charge, à condition que vous ayez vous-même supporté les frais d’obsèques.",
+        "taux_ou_montant": "Plafond Mensuel de la Sécurité sociale en vigueur à la date du décès."
+      }
+    ],
+    "exclusions": [
+      "Guerre",
+      "Maladies ou accidents qui sont de votre fait volontaire (autre que la tentative de suicide) ou du fait volontaire du bénéficiaire (autre que le suicide pour la garantie décès)",
+      "Explosion ou fission du noyau d'un atome ou des radiations ionisantes (garantie décès)",
+      "Participation à une rixe, à un acte de terrorisme, à un délit intentionnel ou à un crime (garantie décès)",
+      "Manipulation d'un engin de guerre dont la détention est illégale (garantie décès)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Régime collectif obligatoire mis en place par l'employeur.",
+      "Maintien des garanties possible sous certaines conditions en cas de suspension de contrat de travail.",
+      "Modalités de désignation des bénéficiaires du capital décès et ordre de priorité en l'absence de désignation.",
+      "Conditions et modalités de la portabilité des droits.",
+      "Règle de cumul des prestations avec les ressources du bénéficiaire."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est une notice d'information concernant le régime de prévoyance collective obligatoire d'AGRICA pour les salariés, couvrant les risques d'incapacité de travail et de décès. Il détaille les garanties, les exclusions, les conditions d'indemnisation et les modalités de portabilité des droits.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:46:18.729705"
+  },
+  {
+    "file_name": "202207_Règlement_Régime d'adhésion_Prévoyance_23.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_Règlement_Régime d'adhésion_Prévoyance_23.txt",
+    "file_type": "TXT",
+    "category": "Régime d'adhésion",
+    "file_hash": "09db21d67143",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0004,
+    "text_length": 60573,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 4.61,
+    "document_type": "Règlement",
+    "product_name": "Régime d’adhésion Prévoyance",
+    "effective_date": "01/01/2023 (pour l'article 3.3.1)",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail",
+        "description": "Indemnités journalières complémentaires à celles du régime de base.",
+        "taux_ou_montant": "31% de la fraction du salaire de référence (inférieure ou égale au plafond du régime de base) + 81% de la fraction du salaire de référence (supérieure audit plafond) divisé par 365"
+      },
+      {
+        "nom": "Incapacité Permanente de Travail",
+        "description": "Pension mensuelle complémentaire en cas d'attribution d'une pension d'invalidité par le régime de base.",
+        "taux_ou_montant": "1/12ème de 33% de la fraction du salaire de référence (inférieure ou égale au plafond du régime de base) + 81% de la fraction dudit salaire supérieure audit plafond."
+      },
+      {
+        "nom": "Capital Décès",
+        "description": "Versement d'un capital aux bénéficiaires en cas de décès du membre participant.",
+        "taux_ou_montant": "130% du salaire de référence, majorations possibles selon la situation familiale"
+      },
+      {
+        "nom": "Indemnité Funéraire",
+        "description": "Non définie, mais mentionnée comme garantie du régime.",
+        "taux_ou_montant": "Non spécifié"
+      }
+    ],
+    "exclusions": [
+      "Guerre",
+      "Maladies ou accidents qui sont le fait volontaire du membre participant, autre que la tentative de suicide (pour les garanties incapacité de travail et décès)"
+    ],
+    "cotisations": null,
+    "key_points": [
+      "Le régime est un régime d'adhésion de prévoyance géré par CCPMA PREVOYANCE.",
+      "L'adhésion est obligatoire pour l'ensemble du personnel de l'entreprise adhérente.",
+      "Les prestations sont complémentaires à celles du régime de base.",
+      "Des délais de franchise s'appliquent pour la garantie incapacité temporaire de travail.",
+      "Des majorations du capital décès sont prévues en fonction de la situation familiale du membre participant."
+    ],
+    "quality_score": 8,
+    "summary": "Ce document est le règlement du régime d'adhésion de prévoyance de CCPMA PREVOYANCE. Il définit les modalités d'adhésion, les garanties offertes (incapacité de travail, décès, indemnité funéraire), les exclusions, les conditions d'indemnisation et les obligations des entreprises adhérentes et des membres participants. Le document détaille également les modalités de gestion des données personnelles et de traitement des réclamations.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:46:25.488999"
+  },
+  {
+    "file_name": "202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202401_TG Barèmes_Régime Adhésion Chambres Agriculture_Prévoyance_113.txt",
+    "file_type": "TXT",
+    "category": "Régime d'adhésion",
+    "file_hash": "a6b5dd779781",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0002,
+    "text_length": 5564,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 7.91,
+    "document_type": "Tableau des Garanties et Barème des Cotisations",
+    "product_name": "Régime d'adhésion Chambre d'agriculture - CCPMA Prévoyance",
+    "effective_date": "01/01/2024",
+    "guarantees": [
+      {
+        "nom": "Incapacité Temporaire de Travail (Origine Professionnelle)",
+        "description": "Indemnité journalière versée à partir du 91ème jour d'arrêt de travail, égale à 31% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC).",
+        "taux_ou_montant": "31% (TA), 81% (TB-TC)"
+      },
+      {
+        "nom": "Incapacité Temporaire de Travail (Origine Privée)",
+        "description": "Indemnité journalière versée à partir du 91ème jour d'arrêt de travail, égale à 31% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC).",
+        "taux_ou_montant": "31% (TA), 81% (TB-TC)"
+      },
+      {
+        "nom": "Invalidité (Origine Privée Cat. 1, 2 ou 3)",
+        "description": "Pension d'invalidité égale à 1/12ème de 33% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC), versée dès la reconnaissance par la MSA.",
+        "taux_ou_montant": "33% (TA), 81% (TB-TC)"
+      },
+      {
+        "nom": "Invalidité (Origine Professionnelle, taux >= 33%)",
+        "description": "Pension d'invalidité versée dès reconnaissance par la MSA d'une rente AT/MP avec taux d'incapacité >= 33%. Montant égal à 1/12ème de 33% du salaire de référence (TA) ou 81% du salaire de référence (TB-TC).",
+        "taux_ou_montant": "33% (TA), 81% (TB-TC)"
+      },
+      {
+        "nom": "Décès du salarié",
+        "description": "Capital décès de base égal à 130% du salaire de référence, majoré selon la situation familiale (conjoint et/ou enfants à charge).",
+        "taux_ou_montant": "130%"
+      },
+      {
+        "nom": "Décès simultané du salarié et de son conjoint",
+        "description": "Garantie double effet : versement d'un capital égal à 130% du salaire de référence par enfant à charge.",
+        "taux_ou_montant": "130% par enfant"
+      },
+      {
+        "nom": "Invalidité Absolue et Définitive du salarié",
+        "description": "Versement anticipé du capital décès de base en une seule fois.",
+        "taux_ou_montant": "Capital décès de base"
+      },
+      {
+        "nom": "Indemnités Funéraires",
+        "description": "Indemnité funéraire versée en cas de décès du conjoint, partenaire PACS, concubin (justifiant 2 ans de vie commune) ou d'un enfant à charge, dans la limite de 100% du PMSS.",
+        "taux_ou_montant": "100% PMSS"
+      }
+    ],
+    "exclusions": [],
+    "cotisations": {
+      "Tranche A": {
+        "Part employeur": "0,96%",
+        "Part salariale": "0,57%",
+        "Total": "1,53%"
+      },
+      "Tranches B – C": {
+        "Part employeur": "1,33%",
+        "Part salariale": "0,80%",
+        "Total": "2,13%"
+      }
+    },
+    "key_points": [
+      "Le régime couvre l'incapacité temporaire de travail, l'invalidité et le décès.",
+      "Les prestations sont basées sur le salaire de référence et sont exprimées en pourcentage.",
+      "Les cotisations sont réparties entre l'employeur et le salarié, avec des taux différents pour les tranches A et B-C.",
+      "Majoration familiales importantes en cas de décès",
+      "Garantie double effet"
+    ],
+    "quality_score": 9,
+    "summary": "Ce document présente le tableau des garanties et des cotisations du régime d'adhésion Chambre d'agriculture de CCPMA Prévoyance à partir du 1er janvier 2024. Il détaille les prestations en cas d'incapacité, d'invalidité et de décès, ainsi que les cotisations applicables aux tranches A et B-C du salaire.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:46:31.605654"
+  },
+  {
+    "file_name": "202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202401_TG Barèmes_Régime Adhésion_Prévoyance_1070.txt",
+    "file_type": "TXT",
+    "category": "Régime d'adhésion",
+    "file_hash": "68331a2eb1db",
+    "extraction_method": "native",
+    "extraction_time_sec": 0.0003,
+    "text_length": 5606,
+    "pages_count": 1,
+    "tables_count": 0,
+    "analysis_time_sec": 9.68,
+    "document_type": "Tableau des Garanties et des Cotisations",
+    "product_name": "Régime d'adhésion Prévoyance",
+    "effective_date": "01 janvier 2024",
+    "guarantees": [
+      {
+        "nom": "Incapacité temporaire de travail (origine professionnelle)",
+        "description": "Indemnité journalière versée dès le 91e jour d'arrêt (variable selon la branche professionnelle), égale à 31% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse quand le régime de base cesse.",
+        "taux_ou_montant": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Incapacité temporaire de travail (origine privée)",
+        "description": "Indemnité journalière versée dès le 91e jour d'arrêt (variable selon la branche professionnelle), égale à 31% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse quand le régime de base cesse.",
+        "taux_ou_montant": "31% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité (origine privée)",
+        "description": "Pension d'invalidité versée dès la reconnaissance de l'état d'invalidité par la MSA, égale à 1/12e de 33% du salaire de référence TA et 81% du salaire de référence TB-TC. La prestation cesse à la liquidation de la pension vieillesse du régime de base ou au décès du membre participant.",
+        "taux_ou_montant": "1/12e de 33% du salaire de référence TA, 81% du salaire de référence TB-TC"
+      },
+      {
+        "nom": "Invalidité (origine professionnelle)",
+        "description": "Pension d'invalidité versée dès la reconnaissance par la MSA d'une rente AT/MP avec un taux d'incapacité d'au moins 33%.",
+        "taux_ou_montant": "Non spécifié (dépend de la rente MSA)"
+      },
+      {
+        "nom": "Décès (Capital de base)",
+        "description": "Versement d'un capital de base égal à 130% du salaire de référence au conjoint, partenaire de PACS ou concubin et enfants à charge.",
+        "taux_ou_montant": "130% du salaire de référence"
+      },
+      {
+        "nom": "Décès (Majoration Familiale)",
+        "description": "Majoration du capital décès en fonction de la situation familiale : 50% si participant avec conjoint sans enfant à charge, 75% si participant célibataire avec 1 enfant à charge ou avec conjoint et 1 enfant à charge, puis +25% par enfant supplémentaire.",
+        "taux_ou_montant": "50%, 75%, +25% par enfant supplémentaire"
+      },
+      {
+        "nom": "Décès Simultané du Salarié et de son Conjoint",
+        "description": "Versement d'un capital égal à 130% du salaire de référence par enfant à charge.",
+        "taux_ou_montant": "130% du salaire de référence par enfant à charge"
+      },
+      {
+        "nom": "Invalidité Absolue et Définitive",
+        "description": "Versement anticipé du capital de base en cas d'invalidité de 3e catégorie nécessitant l'assistance d'une tierce personne.",
+        "taux_ou_montant": "Capital de base (130% du salaire de référence)"
+      },
+      {
+        "nom": "Indemnités Funéraires",
+        "description": "Indemnité funéraire versée en cas de décès du conjoint, partenaire de PACS, concubin (justifiant d'au moins 2 ans de vie commune) ou d'un enfant à charge, dans la limite de 100% du PMSS.",
+        "taux_ou_montant": "Limite de 100% du PMSS"
+      }
+    ],
+    "exclusions": [
+      "Prestations versées uniquement tant que le régime de base intervient pour l'incapacité et l'invalidité.",
+      "Le décès simultané doit avoir lieu dans les 24h ou 12 mois suivant le décès de l'assuré."
+    ],
+    "cotisations": {
+      "tranche_a": {
+        "part_employeur": "0,97%",
+        "part_salariale": "0,58%",
+        "total": "1,55%"
+      },
+      "tranche_b_c": {
+        "part_employeur": "1,36%",
+        "part_salariale": "0,81%",
+        "total": "2,17%"
+      }
+    },
+    "key_points": [
+      "Le régime couvre l'incapacité, l'invalidité et le décès, avec des prestations exprimées en pourcentage du salaire de référence.",
+      "Les cotisations sont réparties entre l'employeur et le salarié, et calculées par tranches de salaire (A, B et C).",
+      "Les garanties décès incluent des majorations familiales et une garantie double effet en cas de décès simultané des parents.",
+      "Le PMSS est utilisé comme référence pour l'indemnité funéraire et les tranches de cotisations.",
+      "L'organisme assureur est CCPMA PREVOYANCE, membre du GIE AGRICA GESTION."
+    ],
+    "quality_score": 9,
+    "summary": "Ce document est un tableau des garanties et des cotisations du régime d'adhésion prévoyance d'AGRICA, entrant en vigueur le 1er janvier 2024. Il détaille les prestations en cas d'incapacité, d'invalidité et de décès, ainsi que la structure des cotisations par tranches de salaire, partagées entre l'employeur et le salarié. Le régime prévoit des majorations familiales pour le capital décès et une indemnité funéraire.",
+    "status": "success",
+    "error": "",
+    "timestamp": "2026-01-31T12:46:41.029577"
+  }
+]

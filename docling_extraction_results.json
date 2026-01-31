@@ -1,0 +1,387 @@
+[
+  {
+    "file_name": "202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+    "timestamp": "2026-01-31T12:29:07.937144",
+    "status": "success",
+    "extraction": {
+      "file_name": "202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+      "file_path": "Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.pdf",
+      "extraction_method": "docling",
+      "text_length": 60171,
+      "processing_time_sec": 75.14,
+      "tables_count": 1,
+      "pictures_count": 39,
+      "pages_count": 22,
+      "sections_detected": 0
+    },
+    "sections": [],
+    "analysis": {
+      "type_document": "Notice d'Information",
+      "produit": "Régime de Prévoyance Ensemble du Personnel",
+      "date_effet": "L'entrée en vigueur se fait au lendemain de l'approbation par l'Assemblée Générale des résolutions portant modification du Règlement du régime d'adhésion, à l'exception des dispositions modifiées de l'article 3.1.2 qui entrent en vigueur au 1er janvier 2023.",
+      "garanties": [
+        {
+          "nom": "Incapacité Temporaire de Travail",
+          "description": "Versement d'indemnités journalières complémentaires à celles de la Sécurité Sociale après un délai de franchise.",
+          "taux_ou_montant": "31% de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 81% de la fraction du salaire de référence supérieure au plafond du régime de base (365ème partie)."
+        },
+        {
+          "nom": "Incapacité Permanente de Travail",
+          "description": "Versement d'une pension d'invalidité complémentaire mensuelle en cas d'attribution d'une pension d'invalidité de catégorie 1, 2 ou 3 ou d'une rente pour un taux d'IPP >= 33%.",
+          "taux_ou_montant": "33% de la fraction du salaire de référence inférieure ou égale au plafond du régime de base et 81% de la fraction du salaire de référence supérieure au plafond du régime de base (1/12ème)."
+        },
+        {
+          "nom": "Décès toutes causes, Invalidité Absolue et Définitive et « Double effet »",
+          "description": "Versement d'un capital décès aux bénéficiaires désignés ou, à défaut, selon l'ordre de priorité défini.",
+          "taux_ou_montant": "Capital de base : 130% du salaire de référence + majorations familiales."
+        },
+        {
+          "nom": "Indemnité Funéraire",
+          "description": "Versement d'une indemnité funéraire en cas de décès du conjoint, cocontractant d'un PACS, concubin ou d'un enfant à charge.",
+          "taux_ou_montant": "Plafond Mensuel de la Sécurité Sociale en vigueur à la date du décès."
+        }
+      ],
+      "exclusions": [
+        {
+          "type": "Incapacité de travail",
+          "description": "Guerre, maladies ou accidents qui sont du fait volontaire de l'assuré (autre que la tentative de suicide)."
+        },
+        {
+          "type": "Décès",
+          "description": "Guerre, maladies ou accidents qui sont du fait volontaire de l'assuré ou du bénéficiaire (autre que le suicide), explosion ou fission du noyau d'un atome, participation à une rixe, terrorisme, délit intentionnel ou crime, manipulation d'un engin de guerre illégal."
+        },
+        {
+          "type": "Indemnité Funéraire",
+          "description": "Guerre, maladies ou accidents qui sont du fait volontaire de l'assuré ou du bénéficiaire, autre que le suicide."
+        }
+      ],
+      "cotisations": "Les cotisations sont calculées sur la rémunération brute entrant dans l'assiette des cotisations de Sécurité sociale (L.242-1 du Code de la Sécurité sociale).",
+      "points_cles": [
+        "Le régime est collectif et obligatoire, mis en place par l'employeur.",
+        "Les garanties incluent l'incapacité de travail et le décès.",
+        "Il existe un délai de franchise pour l'incapacité temporaire de travail (90, 120, 150 ou 180 jours selon la branche professionnelle).",
+        "Le document doit être complété et signé par le salarié et remis au service du personnel.",
+        "Des exclusions spécifiques s'appliquent à chaque garantie."
+      ],
+      "qualite_extraction": 8,
+      "resume": "Ce document est une notice d'information relative à un régime collectif et obligatoire de prévoyance mis en place par l'employeur, couvrant les risques d'incapacité de travail et de décès. Il détaille les garanties offertes, les conditions d'indemnisation, les exclusions, et les obligations de l'employeur et du salarié."
+    }
+  },
+  {
+    "file_name": "82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+    "timestamp": "2026-01-31T12:30:30.424751",
+    "status": "success",
+    "extraction": {
+      "file_name": "82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+      "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82471 - ODA_Tableau de garanties_HAM 2020.pdf",
+      "extraction_method": "docling",
+      "text_length": 29387,
+      "processing_time_sec": 8.31,
+      "tables_count": 2,
+      "pictures_count": 4,
+      "pages_count": 2,
+      "sections_detected": 0
+    },
+    "sections": [],
+    "analysis": {
+      "type_document": "Tableau de Garanties",
+      "produit": "Organismes de Développement Agricole (ODA) Frais de santé - Hors Alsace-Moselle",
+      "date_effet": "01 janvier 2020",
+      "garanties": [
+        {
+          "nom": "Honoraires généralistes adhérents DPTM",
+          "description": "Remboursement des honoraires des généralistes adhérents au Dispositif de Pratique Tarifaire Maîtrisée.",
+          "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 200%BR, Supérieur: 300%BR"
+        },
+        {
+          "nom": "Honoraires généralistes non adhérents DPTM",
+          "description": "Remboursement des honoraires des généralistes non adhérents au Dispositif de Pratique Tarifaire Maîtrisée.",
+          "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 180%BR, Supérieur: 200%BR"
+        },
+        {
+          "nom": "Honoraires spécialistes adhérents DPTM",
+          "description": "Remboursement des honoraires des spécialistes adhérents au Dispositif de Pratique Tarifaire Maîtrisée.",
+          "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 200%BR, Supérieur: 300%BR"
+        },
+        {
+          "nom": "Honoraires spécialistes non adhérents DPTM",
+          "description": "Remboursement des honoraires des spécialistes non adhérents au Dispositif de Pratique Tarifaire Maîtrisée.",
+          "taux_ou_montant": "Socle: 100%BR, Intermédiaire: 180%BR, Supérieur: 200%BR"
+        },
+        {
+          "nom": "Pharmacie prescrite non remboursée par le régime de base",
+          "description": "Remboursement de la pharmacie prescrite non remboursée par le régime de base.",
+          "taux_ou_montant": "Intermédiaire: 30€/an/bénéficiaire, Supérieur: 50€/an/bénéficiaire"
+        },
+        {
+          "nom": "Honoraires de médecines douces",
+          "description": "Remboursement des honoraires de médecines douces (Ostéopathie, chiropractie, acupuncture, étiopathie, homéopathie, naturopathie)",
+          "taux_ou_montant": "Intermédiaire: 25€/séance (limité à 4 séances/an/bénéficiaire), Supérieur: 50€/séance (limité à 4 séances/an/bénéficiaire)"
+        },
+        {
+          "nom": "Chambre particulière en hospitalisation",
+          "description": "Remboursement de la chambre particulière en hospitalisation (y compris en ambulatoire).",
+          "taux_ou_montant": "Intermédiaire: 30€/jour (limité à 90 jours/an/assuré), Supérieur: 60€/jour (limité à 90 jours/an/assuré)"
+        },
+        {
+          "nom": "Frais de lit d'accompagnant (enfant moins de 16 ans)",
+          "description": "Remboursement des frais de lit d'accompagnant (enfant moins de 16 ans).",
+          "taux_ou_montant": "Intermédiaire: 20€/jour (limité à 60 jours/an/assuré), Supérieur: 40€/jour (limité à 60 jours/an/assuré)"
+        },
+        {
+          "nom": "Procréation médicalement assistée",
+          "description": "Remboursement de la procréation médicalement assistée.",
+          "taux_ou_montant": "Intermédiaire: 500€/an/assuré, Supérieur: 1000€/an/assuré"
+        },
+        {
+          "nom": "Optique (Monture + 2 verres très complexes Classe B)",
+          "description": "Remboursement pour Monture + 2 verres très complexes Classe B.",
+          "taux_ou_montant": "Socle: 200€, Intermédiaire: 600€, Supérieur: 750€"
+        },
+        {
+          "nom": "Lentilles (remboursées ou non)",
+          "description": "Remboursement pour Lentilles remboursées ou non.",
+          "taux_ou_montant": "Intermédiaire: 0% ou 100% BR + 200€/an/bénéficiaire, Supérieur: 0% ou 100% BR + 400€/an/bénéficiaire"
+        },
+        {
+          "nom": "Chirurgie de l'œil",
+          "description": "Remboursement pour Chirurgie de l'œil.",
+          "taux_ou_montant": "Intermédiaire: 300€/oeil/assuré, Supérieur: 600€/oeil/assuré"
+        },
+        {
+          "nom": "Orthodontie non remboursée",
+          "description": "Remboursement pour Orthodontie non remboursée par le régime de base.",
+          "taux_ou_montant": "Intermédiaire: 500€/an/bénéficiaire, Supérieur: 1000€/an/bénéficiaire"
+        },
+        {
+          "nom": "Implantologie",
+          "description": "Remboursement pour Implantologie (hors couronne implantoportée)",
+          "taux_ou_montant": "Intermédiaire: 500€/an/bénéficiaire, Supérieur: 1000€/an/bénéficiaire"
+        },
+        {
+          "nom": "Aides auditives Classe II",
+          "description": "Remboursement pour Aides auditives Classe II prises en charge par le régime de base à partir de 21 ans.",
+          "taux_ou_montant": "Intermédiaire: 100% BR + 500€, Supérieur: 100% BR + 1000€"
+        },
+        {
+          "nom": "Forfait thermal complémentaire",
+          "description": "Remboursement forfaitaire complémentaire pour les cures thermales.",
+          "taux_ou_montant": "Intermédiaire: 300€/an/assuré, Supérieur: 500€/an/assuré"
+        },
+        {
+          "nom": "Prime de naissance",
+          "description": "Prime de naissance (sur présentation de justificatifs).",
+          "taux_ou_montant": "Intermédiaire: 300€, Supérieur: 500€"
+        }
+      ],
+      "exclusions": [
+        "Pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur et dépassements d'honoraires autorisés).",
+        "Participation forfaitaire et les franchises médicales mentionnées à l'article L.160-13 du Code de la Sécurité sociale.",
+        "Cures thermales (ticket modérateur).",
+        "Médicaments à service médical rendu faible ou modéré (ticket modérateur).",
+        "Médicaments homéopathiques (ticket modérateur)."
+      ],
+      "cotisations": [],
+      "points_cles": [
+        "4 niveaux de garanties: Socle, Intermédiaire, Supérieur.",
+        "Respect des obligations des contrats solidaires et responsables (100% Santé).",
+        "Remboursements différenciés selon l'adhésion du médecin au DPTM (OPTAM/OPTAM-CO).",
+        "Présence de forfaits pour la pharmacie non remboursée, les médecines douces, la chambre particulière, le lit d'accompagnant, la PMA, les cures thermales, l'orthodontie non remboursée, l'implantologie.",
+        "Plafonds et planchers pour les optiques hors 100% santé."
+      ],
+      "qualite_extraction": 9,
+      "resume": "Ce document est un tableau de garanties santé de l'AGRICA pour les Organismes de Développement Agricole (ODA), hors Alsace-Moselle, applicable au 1er janvier 2020. Il propose quatre niveaux de couverture (Socle, Intermédiaire, Supérieur) avec des remboursements différenciés selon l'adhésion des professionnels de santé aux dispositifs de pratique tarifaire maîtrisée (DPTM) et inclut des prestations comme l'optique, le dentaire, l'audiologie et des forfaits pour divers postes de dépenses de santé."
+    }
+  },
+  {
+    "file_name": "83083 Bareme des cotisations ODA RG 2021.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83083 Bareme des cotisations ODA RG 2021.pdf",
+    "timestamp": "2026-01-31T12:30:51.228666",
+    "status": "success",
+    "extraction": {
+      "file_name": "83083 Bareme des cotisations ODA RG 2021.pdf",
+      "file_path": "Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83083 Bareme des cotisations ODA RG 2021.pdf",
+      "extraction_method": "docling",
+      "text_length": 2673,
+      "processing_time_sec": 6.99,
+      "tables_count": 1,
+      "pictures_count": 5,
+      "pages_count": 1,
+      "sections_detected": 0
+    },
+    "sections": [],
+    "analysis": {
+      "type_document": "Barème des cotisations",
+      "produit": "Complémentaire santé (frais de santé) ODA (Organismes de Développement Agricole) Régime Général",
+      "date_effet": "01 janvier 2021",
+      "garanties": [
+        {
+          "nom": "Socle",
+          "description": "Couverture obligatoire de base",
+          "taux_ou_montant": null
+        },
+        {
+          "nom": "Intermédiaire",
+          "description": "Extension facultative de la couverture obligatoire",
+          "taux_ou_montant": null
+        },
+        {
+          "nom": "Supérieur",
+          "description": "Garanties optionnelles facultatives",
+          "taux_ou_montant": null
+        }
+      ],
+      "exclusions": [],
+      "cotisations": {
+        "regime": "REGIME GENERAL (Hors Alsace-Moselle)",
+        "base": "Plafond Mensuel de la Sécurité Sociale (PMSS)",
+        "structure": [
+          {
+            "profil": "Uniforme",
+            "socle": "2,24 % PMSS",
+            "intermediaire_additionnel": "0,64 % PMSS",
+            "intermediaire_global": "2,88 % PMSS",
+            "superieur_additionnel": "1,58 % PMSS",
+            "superieur_global": "3,82 % PMSS"
+          },
+          {
+            "profil": "Isolé",
+            "socle": "1,05 % PMSS",
+            "intermediaire_additionnel": "0,46 % PMSS",
+            "intermediaire_global": "1,51 % PMSS",
+            "superieur_additionnel": "0,89 % PMSS",
+            "superieur_global": "1,94 % PMSS"
+          },
+          {
+            "profil": "Famille",
+            "socle": "2,58 % PMSS",
+            "intermediaire_additionnel": "0,71 % PMSS",
+            "intermediaire_global": "3,29 % PMSS",
+            "superieur_additionnel": "1,73 % PMSS",
+            "superieur_global": "4,31 % PMSS"
+          },
+          {
+            "profil": "Adulte",
+            "socle": "1,05 % PMSS",
+            "intermediaire_additionnel": "0,46 % PMSS",
+            "intermediaire_global": "1,51 % PMSS",
+            "superieur_additionnel": "0,89 % PMSS",
+            "superieur_global": "1,94 % PMSS"
+          }
+        ],
+        "remarques": "Financement employeur minimum 50% du Socle. Possibilité de couverture des ayants droit et participation aux niveaux Intermédiaire et Supérieur par l'employeur selon l'acte fondateur."
+      },
+      "points_cles": [
+        "Barème des cotisations frais de santé pour les Organismes de Développement Agricole (ODA) sous le régime général hors Alsace-Moselle.",
+        "Date d'effet au 1er janvier 2021.",
+        "Trois niveaux de couverture : Socle (obligatoire), Intermédiaire et Supérieur (facultatifs).",
+        "Les cotisations sont exprimées en pourcentage du Plafond Mensuel de la Sécurité Sociale (PMSS).",
+        "L'employeur doit prendre en charge au minimum 50% de la cotisation du « Socle »."
+      ],
+      "qualite_extraction": 7,
+      "resume": "Ce document est un barème de cotisations pour une complémentaire santé collective d'Agrica destinée aux entreprises du secteur agricole relevant du régime général, hors Alsace-Moselle. Il détaille les taux de cotisations, exprimés en pourcentage du PMSS, pour différents profils (Uniforme, Isolé, Famille, Adulte) et niveaux de couverture (Socle, Intermédiaire, Supérieur) avec une date d'effet au 1er janvier 2021."
+    }
+  },
+  {
+    "file_name": "202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+    "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+    "timestamp": "2026-01-31T12:31:04.873690",
+    "status": "partial",
+    "extraction": {
+      "file_name": "202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+      "file_path": "Corpus_Offres-Produits_AGRICA/CCN52/202410_Ex Rembts_CCN 52_SANTE_2813.pdf",
+      "extraction_method": "docling",
+      "text_length": 62,
+      "processing_time_sec": 4.54,
+      "tables_count": 0,
+      "pictures_count": 4,
+      "pages_count": 4,
+      "sections_detected": 0
+    },
+    "sections": [],
+    "analysis": {
+      "error": "Texte insuffisant ou Gemini non disponible"
+    }
+  },
+  {
+    "file_name": "82469 Bareme de cotisation ODA RA 2021.pdf",
+    "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82469 Bareme de cotisation ODA RA 2021.pdf",
+    "timestamp": "2026-01-31T12:31:10.423502",
+    "status": "success",
+    "extraction": {
+      "file_name": "82469 Bareme de cotisation ODA RA 2021.pdf",
+      "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82469 Bareme de cotisation ODA RA 2021.pdf",
+      "extraction_method": "docling",
+      "text_length": 2675,
+      "processing_time_sec": 5.79,
+      "tables_count": 1,
+      "pictures_count": 5,
+      "pages_count": 1,
+      "sections_detected": 0
+    },
+    "sections": [],
+    "analysis": {
+      "type_document": "Barème de cotisations",
+      "produit": "Complémentaire santé (frais de santé) ODA RA (Organismes de Développement Agricole Régime Agricole)",
+      "date_effet": "01/01/2021",
+      "garanties": [
+        {
+          "nom": "Socle",
+          "description": "Couverture obligatoire de base",
+          "taux_ou_montant": null
+        },
+        {
+          "nom": "Intermédiaire",
+          "description": "Extension facultative de la couverture obligatoire",
+          "taux_ou_montant": null
+        },
+        {
+          "nom": "Supérieur",
+          "description": "Garanties optionnelles facultatives",
+          "taux_ou_montant": null
+        }
+      ],
+      "exclusions": [],
+      "cotisations": {
+        "base": "Plafond Mensuel de la Sécurité Sociale (PMSS)",
+        "regimes": [
+          {
+            "nom": "Uniforme",
+            "socle": "2,10% PMSS",
+            "intermediaire": "+ 0,59% PMSS (total 2,69% PMSS)",
+            "superieur": "+ 1,49% PMSS (total 3,59% PMSS)"
+          },
+          {
+            "nom": "Isolé",
+            "socle": "0,98% PMSS",
+            "intermediaire": "+ 0,43% PMSS (total 1,41% PMSS)",
+            "superieur": "+ 0,83% PMSS (total 1,81% PMSS)"
+          },
+          {
+            "nom": "Famille",
+            "socle": "2,42% PMSS",
+            "intermediaire": "+ 0,66% PMSS (total 3,08% PMSS)",
+            "superieur": "+ 1,63% PMSS (total 4,05% PMSS)"
+          },
+          {
+            "nom": "Adulte",
+            "socle": "0,98% PMSS",
+            "intermediaire": "+ 0,43% PMSS (total 1,41% PMSS)",
+            "superieur": "+ 0,83% PMSS (total 1,81% PMSS)"
+          }
+        ]
+      },
+      "points_cles": [
+        "Cotisations basées sur le PMSS.",
+        "Existence de 3 niveaux de couverture : Socle (obligatoire), Intermédiaire et Supérieur (facultatifs).",
+        "Financement du socle au minimum à 50% par l'employeur.",
+        "Cotisations prélevées sur la fiche de paye du salarié.",
+        "Les tarifs varient selon la composition familiale (Uniforme, Isolé, Famille, Adulte)."
+      ],
+      "qualite_extraction": 8,
+      "resume": "Ce document présente le barème de cotisations 2021 pour la complémentaire santé AGRICA, régime agricole, hors Alsace-Moselle. Il détaille les taux de cotisation en fonction du niveau de garantie choisi (Socle, Intermédiaire, Supérieur) et de la situation familiale, exprimés en pourcentage du PMSS, avec une participation minimale de l'employeur de 50% pour le socle obligatoire."
+    }
+  }
+]

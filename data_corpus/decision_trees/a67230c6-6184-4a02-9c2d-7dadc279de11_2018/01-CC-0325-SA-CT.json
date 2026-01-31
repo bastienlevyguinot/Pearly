@@ -1,0 +1,89 @@
+{
+  "tree_id": "93beac52-c1a7-4979-863d-41fc677cd41f",
+  "name": "Arbre de décision - Régime frais de santé",
+  "description": "Arbre généré automatiquement depuis ccpma_santé_oda_ni 2018.txt",
+  "product_code": "2018/01-CC-0325-SA-CT",
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Variable selon le niveau de garantie (Socle, Intermédiaire, Supérieur) et le tableau de garanties (Annexe 2)",
+      "result_conditions": [
+        "Affiliation obligatoire au contrat collectif souscrit par l'entreprise.",
+        "Respect des conditions du contrat solidaire et responsable.",
+        "Extension possible aux ayants droit (obligatoire ou facultative).",
+        "Respect des limites et exclusions de la garantie frais de santé (Article 4.4)."
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "dba87a3c-f8bd-4220-8217-bb6bf13c51cc",
+      "description": "Remboursement total ou partiel des dépenses de santé engagées en complément du régime de Sécurité sociale, dans la limite des frais réellement engagés.",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Assistance",
+      "result_decision": "covered",
+      "result_amount": "Variable selon le tableau de garanties d'assistance (Annexe 5)",
+      "result_conditions": [
+        "Conditions exposées en Annexes 4 et 5."
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "006aa38b-5139-4656-a575-89adbdb76494",
+      "description": "Prestations d'assistance pour couvrir les conséquences d'une maladie, d'un accident ou d'un décès.",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:20:22.134575",
+  "validated": false
+}

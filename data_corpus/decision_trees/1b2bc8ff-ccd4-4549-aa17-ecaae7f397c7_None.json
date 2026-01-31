@@ -1,0 +1,360 @@
+{
+  "tree_id": "41a96ab9-2a43-4ee5-9009-9772ab2aa4bb",
+  "name": "Arbre de décision - Convention Collective Nationale de 1952 – Avenant 51",
+  "description": "Arbre généré automatiquement depuis 202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+  "product_code": null,
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "guarantee_2",
+        "guarantee_3",
+        "guarantee_4",
+        "guarantee_5",
+        "guarantee_6",
+        "guarantee_7",
+        "guarantee_8",
+        "guarantee_9",
+        "guarantee_10",
+        "guarantee_11",
+        "guarantee_12",
+        "guarantee_13",
+        "guarantee_14",
+        "guarantee_15",
+        "guarantee_16",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "250% du salaire de référence",
+      "result_conditions": [
+        "Montant doublé en cas de décès par accident",
+        "Montant doublé au titre de la garantie double effet"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "8b58729a-48cb-4eba-b873-c9c362331aae",
+      "description": "Capital de 250 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "200% du salaire de référence",
+      "result_conditions": [
+        "Montant doublé en cas de décès par accident",
+        "Montant doublé au titre de la garantie double effet"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "0c7e5ea6-ef4d-4766-84ef-25619ee2e784",
+      "description": "Capital de 200 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+      "confidence": 0.8
+    },
+    "guarantee_2": {
+      "node_id": "guarantee_2",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "150% du salaire de référence",
+      "result_conditions": [
+        "Montant doublé en cas de décès par accident",
+        "Montant doublé au titre de la garantie double effet"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "121c903d-efac-47ef-a3ed-2478b4d56c33",
+      "description": "Capital de 150 % du salaire de référence, montant doublé en cas de décès par accident et au titre de la garantie double effet.",
+      "confidence": 0.8
+    },
+    "guarantee_3": {
+      "node_id": "guarantee_3",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "50% du salaire de référence + majoration enfant de 50% du salaire de référence",
+      "result_conditions": [
+        "Doublement accident toutes causes",
+        "Garantie double effet"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "46e86a8b-842c-4e60-bc83-1ed7889e9fab",
+      "description": "Capital de 50 % du salaire de référence + majoration enfant de 50 % du salaire de référence, doublement accident toutes causes et garantie double effet.",
+      "confidence": 0.8
+    },
+    "guarantee_4": {
+      "node_id": "guarantee_4",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Décès",
+      "result_decision": "covered",
+      "result_amount": "150% du salaire de référence",
+      "result_conditions": [
+        "Décès accidentel uniquement"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "a6efb769-0e89-40fc-afc7-bc8869c01e22",
+      "description": "Capital de 150 % du salaire de référence en cas de décès accidentel uniquement.",
+      "confidence": 0.8
+    },
+    "guarantee_5": {
+      "node_id": "guarantee_5",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Incapacité de travail",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [
+        "Versement à compter du 1er jour d'arrêt de travail"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "6104a68f-3091-4d20-9049-2ec2faf34525",
+      "description": "Versement d’indemnités journalières à compter du 1er jour d’arrêt de travail.",
+      "confidence": 0.8
+    },
+    "guarantee_6": {
+      "node_id": "guarantee_6",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Rente de conjoint",
+      "result_decision": "covered",
+      "result_amount": "Rente temporaire 6 % + rente viagère 12%",
+      "result_conditions": [
+        "Majoration enfant 10%",
+        "Rente d'orphelin 10%",
+        "Capital substitutif 50% (si célibataire, veuf ou divorcé)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "98dd5391-2831-4bdf-8389-46b733dc5f02",
+      "description": "Rente temporaire 6 % du salaire de référence + rente viagère 12 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé",
+      "confidence": 0.8
+    },
+    "guarantee_7": {
+      "node_id": "guarantee_7",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Rente de conjoint",
+      "result_decision": "covered",
+      "result_amount": "Rente temporaire 5 % + rente viagère 8%",
+      "result_conditions": [
+        "Majoration enfant 10%",
+        "Rente d'orphelin 10%",
+        "Capital substitutif 50% (si célibataire, veuf ou divorcé)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "d4212174-d6a6-48ce-9e01-3cf2a32f116f",
+      "description": "Rente temporaire 5 % du salaire de référence + rente viagère 8 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé ",
+      "confidence": 0.8
+    },
+    "guarantee_8": {
+      "node_id": "guarantee_8",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Rente de conjoint",
+      "result_decision": "covered",
+      "result_amount": "Rente temporaire 5 % + rente viagère 5%",
+      "result_conditions": [
+        "Majoration enfant 10%",
+        "Rente d'orphelin 10%",
+        "Capital substitutif 50% (si célibataire, veuf ou divorcé)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "02178421-4eec-4c4b-a59f-97384dbd4c3d",
+      "description": "Rente temporaire 5 % du salaire de référence + rente viagère 5 % + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé ",
+      "confidence": 0.8
+    },
+    "guarantee_9": {
+      "node_id": "guarantee_9",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Rente de conjoint",
+      "result_decision": "covered",
+      "result_amount": "Rente temporaire 10%",
+      "result_conditions": [
+        "Majoration enfant 10%",
+        "Rente d'orphelin 10%",
+        "Capital substitutif 50% (si célibataire, veuf ou divorcé)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "8e8d9df2-6803-4712-bece-7bb488b30a64",
+      "description": "Rente temporaire 10 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % ou capital substitutif 50 % (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+      "confidence": 0.8
+    },
+    "guarantee_10": {
+      "node_id": "guarantee_10",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Rente de conjoint",
+      "result_decision": "covered",
+      "result_amount": "Rente temporaire 5%",
+      "result_conditions": [
+        "Majoration enfant 10%",
+        "Rente d'orphelin 10%",
+        "Capital substitutif (si célibataire, veuf ou divorcé)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "9ed3447f-6288-4547-9e0c-20362d78fbba",
+      "description": "Rente temporaire 5 % du salaire de référence + majoration enfant 10 % ou rente d’orphelin 10 % du capital substitutif (uniquement si l’assuré est célibataire, veuf ou divorcé à son décès).",
+      "confidence": 0.8
+    },
+    "guarantee_11": {
+      "node_id": "guarantee_11",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Santé",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "14567d33-a5e1-4850-ac6f-498083935b1d",
+      "description": "Module Soins.",
+      "confidence": 0.8
+    },
+    "guarantee_12": {
+      "node_id": "guarantee_12",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Santé",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "0a91238b-9147-4a76-ac5c-14d460a174e8",
+      "description": "Module Soins + Module Hospitalisation et Transports.",
+      "confidence": 0.8
+    },
+    "guarantee_13": {
+      "node_id": "guarantee_13",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Santé",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "24a15d15-0dfd-468d-8e1c-c9b8666f96fa",
+      "description": "Module Soins + Module Optique.",
+      "confidence": 0.8
+    },
+    "guarantee_14": {
+      "node_id": "guarantee_14",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Santé",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "39c0265d-a60d-4478-8093-1355d41433b8",
+      "description": "Module Soins + Module Dentaire.",
+      "confidence": 0.8
+    },
+    "guarantee_15": {
+      "node_id": "guarantee_15",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Santé",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "522e980b-2fd2-48f4-b0be-a5096643a78b",
+      "description": "Module Soins + Module Hospitalisation et Transports + Module Optique + Module Dentaire.",
+      "confidence": 0.8
+    },
+    "guarantee_16": {
+      "node_id": "guarantee_16",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Retraite",
+      "result_decision": "covered",
+      "result_amount": null,
+      "result_conditions": [
+        "Réversible en cas de décès"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "b13e83e9-56e8-4fbd-a7d6-a3d364021a12",
+      "description": "Versement d’une rente viagère lors du départ à la retraite, réversible en cas de décès.",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:16:00.891353",
+  "validated": false
+}

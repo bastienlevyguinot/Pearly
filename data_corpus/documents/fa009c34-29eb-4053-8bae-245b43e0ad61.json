@@ -1,0 +1,97 @@
+{
+  "doc_id": "fa009c34-29eb-4053-8bae-245b43e0ad61",
+  "filename": "202201_CG_CCN 52_PREV SANTE_Ref314.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202201_CG_CCN 52_PREV SANTE_Ref314.txt",
+  "file_hash": "4f4d311455196876224d018070dad5358edf10313f960904ff28400304c66f63",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:16:00.893849",
+  "last_updated": "2026-01-31T12:16:17.434916",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:16:00.894015",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:16:00.916976",
+      "notes": "Extraction terminée: 157675 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:16:00.917386",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:16:17.418234",
+      "notes": "2 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:16:17.425312",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:16:17.425386",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:16:17.425888",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:16:17.429759",
+      "notes": "Arbre généré: 11 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:16:17.430057",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:16:17.431710",
+      "notes": "KG généré: 15 nœuds, 14 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:16:17.432354",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:16:17.434912",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/fa009c34-29eb-4053-8bae-245b43e0ad61_CCN 1952 (Avenant 51).json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/fa009c34-29eb-4053-8bae-245b43e0ad61_kg.json",
+  "raw_text_length": 157675,
+  "extraction": {
+    "product_name": "Régime de protection sociale complémentaire des ingénieurs et cadres des entreprises et exploitations de la production agricole",
+    "product_code": "CCN 1952 (Avenant 51)",
+    "insurer": "CPCEA",
+    "confidence": 0.4,
+    "extracted_count": 14,
+    "missing_count": 9
+  }
+}

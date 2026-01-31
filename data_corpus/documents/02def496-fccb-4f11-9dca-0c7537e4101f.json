@@ -1,0 +1,29 @@
+{
+  "doc_id": "02def496-fccb-4f11-9dca-0c7537e4101f",
+  "filename": "202201_CG_CCN 52_PREV SANTE_Ref314.pdf",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202201_CG_CCN 52_PREV SANTE_Ref314.pdf",
+  "file_hash": "7fd45d4107bb24490afb3042cc8df2d541c2ba2a4114d7e46db2dfed91f2f3af",
+  "state": "processing",
+  "current_stage": "ai_analysis",
+  "validation_status": "pending",
+  "uploaded_at": "2026-01-31T12:15:24.977688",
+  "last_updated": "2026-01-31T12:15:26.250441",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:15:24.977803",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:15:26.250436",
+      "notes": "Extraction terminée: 157675 caractères, 47 pages"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 157675
+}

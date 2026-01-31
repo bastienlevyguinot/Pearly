@@ -1,0 +1,43 @@
+{
+  "report_id": "a9906ae9-d66d-4cb2-9e10-802e2f9c7d7a",
+  "generated_at": "2026-01-31T12:17:53.359752",
+  "documents_checked": [
+    "a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3"
+  ],
+  "trees_checked": [],
+  "kg_version": "data_corpus/knowledge_graphs/a8ab3e79-1bfd-40b0-bb7e-9455b968c2e3_kg.json",
+  "issues": [
+    {
+      "issue_id": "bce176a4-943d-4303-9b82-d0ff4191110a",
+      "issue_type": "missing_link",
+      "severity": "warning",
+      "description": "Arbre de décision non trouvé",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Régénérer l'arbre de décision",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    },
+    {
+      "issue_id": "fcf5e765-381f-4608-856e-c223158a829a",
+      "issue_type": "duplicate",
+      "severity": "info",
+      "description": "Doublons potentiels détectés: plafond, plafond",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Fusionner les entités dupliquées",
+      "auto_resolvable": true,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    }
+  ],
+  "total_checks": 3,
+  "passed_checks": 1,
+  "failed_checks": 2,
+  "is_coherent": true
+}

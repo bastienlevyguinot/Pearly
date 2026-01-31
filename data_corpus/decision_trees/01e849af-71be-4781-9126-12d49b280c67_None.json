@@ -1,0 +1,155 @@
+{
+  "tree_id": "5dab5ec7-e582-4615-bbbc-99b388481d03",
+  "name": "Arbre de décision - SANTE EVIN",
+  "description": "Arbre généré automatiquement depuis 83856_ccpma_sante evin_oda_cg ni .txt",
+  "product_code": null,
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "guarantee_2",
+        "guarantee_3",
+        "guarantee_4",
+        "guarantee_5",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Varie selon le niveau de couverture (Socle, Intermédiaire, Supérieur) et le tableau des garanties.",
+      "result_conditions": [
+        "Être bénéficiaire des garanties (souscripteur ou ayant droit)",
+        "Respecter les conditions de prise en charge mentionnées aux articles L.871-1, R.871-1 et R.871-2 du Code de la Sécurité sociale.",
+        "Les prestations sont exprimées en pourcentage de la base de remboursement (BR) de la Sécurité sociale et/ou en euros.",
+        "Les forfaits exprimés en euros et par an s’entendent par bénéficiaire et par année civile, c’est-à-dire du 1er janvier au 31 décembre, sauf exceptions prévues par la réglementation pour les équipements en optique et en audiologie et cas particuliers prévus au tableau de garanties."
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "51f81abe-e079-4df2-946e-7ec0a98964dc",
+      "description": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complétant, acte par acte, les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Assistance",
+      "result_decision": "covered",
+      "result_amount": "Non spécifié dans l'extrait.",
+      "result_conditions": [
+        "Voir les conditions d'intervention de la garantie assistance (Section 8.3)"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "6e1e58cb-04f9-4eb2-bfaf-0f8b2f178f6e",
+      "description": "Prestations d’assistance à destination des bénéficiaires, pour couvrir les conséquences d’une maladie, d’un accident ou d’un décès.",
+      "confidence": 0.8
+    },
+    "guarantee_2": {
+      "node_id": "guarantee_2",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Intégralité",
+      "result_conditions": [
+        "Cette prise en charge n’est pas obligatoire pour les frais de cure thermale, les médicaments dont le service médical rendu a été classé comme faible ou modéré et l’homéopathie. Néanmoins, elle peut être prévue au tableau de garanties"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "4c29f913-44d8-445c-9f4c-662b79780cb2",
+      "description": "L’intégralité du ticket modérateur pour l’ensemble des dépenses de santé remboursées par le régime de base.",
+      "confidence": 0.8
+    },
+    "guarantee_3": {
+      "node_id": "guarantee_3",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Intégralité",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "5c4a54b5-ba2c-417f-b8df-81dbe9b23271",
+      "description": "La participation forfaitaire pour les actes mentionnés au I de l’article L.160-16 du Code de la Sécurité sociale (forfait « actes lourds »).",
+      "confidence": 0.8
+    },
+    "guarantee_4": {
+      "node_id": "guarantee_4",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Intégralité",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "ce0b642f-98e5-48fc-962e-ea9731afb607",
+      "description": "L’intégralité du forfait journalier hospitalier mentionné à l’article L.174-4 du Code de la Sécurité sociale, sans limitation de durée, facturé uniquement par les établissements de santé et non par le",
+      "confidence": 0.8
+    },
+    "guarantee_5": {
+      "node_id": "guarantee_5",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Intégralité",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "147c3e04-18fc-41be-be73-b4b0ecaeacf7",
+      "description": "L’intégralité des frais exposés en sus des tarifs de responsabilité pour les équipements du panier de soins 100% santé : En optique, à hauteur des prix limites de vente (PLV) des montures et des verre",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:20:12.002444",
+  "validated": false
+}

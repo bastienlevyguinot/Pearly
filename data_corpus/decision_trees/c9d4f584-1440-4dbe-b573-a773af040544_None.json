@@ -1,0 +1,110 @@
+{
+  "tree_id": "1f51f884-df34-4104-8cb8-788f04834f13",
+  "name": "Arbre de décision - SANTE EVIN",
+  "description": "Arbre généré automatiquement depuis 83856_ccpma_sante evin_oda_cg ni .txt",
+  "product_code": null,
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "guarantee_2",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Variable selon le niveau de couverture (Socle, Intermédiaire, Supérieur) et le tableau des garanties.",
+      "result_conditions": [
+        "Être bénéficiaire des garanties (souscripteur ou ayant droit)",
+        "Actes remboursés par le régime de base (sauf exceptions)",
+        "Respect des conditions du contrat responsable (prise en charge du ticket modérateur, forfait journalier hospitalier, etc.)",
+        "Respect des limites et plafonds définis dans le tableau des garanties"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "d232f350-e3b2-417d-b8c8-7ed97fd41451",
+      "description": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complétant, acte par acte, les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Assistance",
+      "result_decision": "covered",
+      "result_amount": "Non spécifié dans l'extrait.",
+      "result_conditions": [
+        "Maladie",
+        "Accident",
+        "Décès"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "9857861e-d4a3-4b06-8459-a77cc6ed5ffb",
+      "description": "Prestations d’assistance à destination des bénéficiaires, pour couvrir les conséquences d’une maladie, d’un accident ou d’un décès.",
+      "confidence": 0.8
+    },
+    "guarantee_2": {
+      "node_id": "guarantee_2",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Service",
+      "result_decision": "covered",
+      "result_amount": "Base de remboursement de la Sécurité sociale",
+      "result_conditions": [
+        "Acceptation du tiers payant par le professionnel de santé",
+        "Présentation de la carte complémentaire"
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "550ad2c4-1aa9-4c1b-9c60-181d23c5ce2f",
+      "description": "Dispense d’avance des frais sur l’ensemble des garanties prévues par ledit contrat, à hauteur de la base de remboursement de la Sécurité sociale.",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:22:26.220503",
+  "validated": false
+}

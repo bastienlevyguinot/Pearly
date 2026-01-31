@@ -1,0 +1,97 @@
+{
+  "doc_id": "510e82fa-8ab3-429d-b84b-32651b03c76b",
+  "filename": "202410_CCN 52_CG valant NI_118.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202410_CCN 52_CG valant NI_118.txt",
+  "file_hash": "4a55bb6a3aea6d51c17b53af7182e4ff483e6cc43f91c560d9cf53ef763ed432",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:17:09.207930",
+  "last_updated": "2026-01-31T12:17:26.887529",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:17:09.208055",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:09.224477",
+      "notes": "Extraction terminée: 87265 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:17:09.225086",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:17:26.871032",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:17:26.874065",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:26.874145",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:17:26.875054",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:26.879128",
+      "notes": "Arbre généré: 4 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:17:26.880318",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:26.885723",
+      "notes": "KG généré: 36 nœuds, 32 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:17:26.886132",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:17:26.887526",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/510e82fa-8ab3-429d-b84b-32651b03c76b_Avenant 52.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/510e82fa-8ab3-429d-b84b-32651b03c76b_kg.json",
+  "raw_text_length": 87265,
+  "extraction": {
+    "product_name": "Contrat individuel complémentaire santé Evin",
+    "product_code": "Avenant 52",
+    "insurer": "CPCEA",
+    "confidence": 0.4,
+    "extracted_count": 15,
+    "missing_count": 6
+  }
+}

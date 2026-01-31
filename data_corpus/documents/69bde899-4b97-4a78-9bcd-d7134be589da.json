@@ -1,0 +1,71 @@
+{
+  "doc_id": "69bde899-4b97-4a78-9bcd-d7134be589da",
+  "filename": "83083 Bareme des cotisations ODA RG 2021.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83083 Bareme des cotisations ODA RG 2021.txt",
+  "file_hash": "69d7e35ddc6d0bf57a4a08245ee4d080a5ec633b6dc9f4072c5e1e157310cec1",
+  "state": "review_required",
+  "current_stage": "tree_generation",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:19:45.604334",
+  "last_updated": "2026-01-31T12:19:50.499272",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:19:45.604536",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:45.605533",
+      "notes": "Extraction terminée: 44 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:45.606260",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:19:50.498444",
+      "notes": "8 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:19:50.499241",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:19:50.499269",
+      "notes": "Auto-approved"
+    }
+  ],
+  "error_log": [
+    {
+      "stage": "ocr_extraction",
+      "error": "Texte extrait trop court",
+      "details": {
+        "length": 44,
+        "min_required": 100
+      },
+      "timestamp": "2026-01-31T12:19:45.605515"
+    }
+  ],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 44,
+  "extraction": {
+    "product_name": null,
+    "product_code": null,
+    "insurer": null,
+    "confidence": 0.0,
+    "extracted_count": 0,
+    "missing_count": 8
+  }
+}

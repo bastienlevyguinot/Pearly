@@ -1,0 +1,80 @@
+{
+  "report_id": "82bcf0c6-c38b-4fa6-ae54-38337ec2b3b2",
+  "generated_at": "2026-01-31T12:17:54.970294",
+  "documents_checked": [
+    "85ab71fc-4992-430d-ad87-e6123f6c8a2e"
+  ],
+  "trees_checked": [
+    "data_corpus/decision_trees/85ab71fc-4992-430d-ad87-e6123f6c8a2e_177 – 10-2024.json"
+  ],
+  "kg_version": "data_corpus/knowledge_graphs/85ab71fc-4992-430d-ad87-e6123f6c8a2e_kg.json",
+  "issues": [
+    {
+      "issue_id": "797fe889-9cb8-4a53-8a16-617b72e875a8",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "description": "Couverture insuffisante: 0.0% (seuil: 80.0%)",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [
+        "guarantee_1e45c8f2-83f9-49e5-9b10-94b85446f8f3",
+        "guarantee_6e1f2737-96eb-4eb9-9ffe-bde34aff3a02",
+        "guarantee_3cb28707-fb94-41ea-ae65-5d177138ecef",
+        "guarantee_2a6195c2-9dda-4bab-a4c1-1b30376b1b4d",
+        "guarantee_72a424b7-7b6f-4a68-af93-5d0ecef6edfd",
+        "guarantee_b7648cca-e892-4bfd-a454-6956d712e546",
+        "guarantee_a0a0a268-540a-44c8-8a7e-4998c93c8829",
+        "guarantee_bee8b8af-e6b1-4b5d-96aa-a16951e46c50",
+        "guarantee_14105909-9241-4f42-9589-e5c40a329065",
+        "guarantee_38ebb483-3b8b-4f07-8d5c-5339965a225c",
+        "guarantee_8ad52861-3483-47bc-a535-ce6069f1c2f5",
+        "guarantee_54ac9818-ac22-4eff-8d51-ce10d877c5b7",
+        "guarantee_f75bd3b9-8e98-4b61-8bef-5a8974ed0100",
+        "guarantee_d3f178af-5ea8-4ce9-a308-33ab50c57fa8",
+        "guarantee_6c8d01f5-83ac-410a-9571-3fba67c33fa3",
+        "guarantee_11e58843-8994-44e0-a372-5f0940bed1ed",
+        "guarantee_9e8c4673-58ed-4d6b-9288-4329e1d866d4",
+        "guarantee_4d015ec5-c9f3-4047-a2c1-8ec559d7b1ec",
+        "guarantee_d3478eff-59a4-4035-8ba8-438e80f89a30",
+        "guarantee_69971dd9-deb8-466f-9bb7-143fdbfd3363",
+        "guarantee_e2189a9c-66a6-4fc8-ae75-09b3a90d0958",
+        "guarantee_2a7fd92f-a9e0-49eb-8a21-178789192f56",
+        "guarantee_3e42e14e-3ac2-4480-b7e3-b21cd335e3f4",
+        "guarantee_df8bead5-de70-4e6a-b4cb-ed1fab3b6816",
+        "guarantee_54af0f40-80d0-4435-be55-d50768954020",
+        "guarantee_11547f97-70de-4da4-9989-21f0d6bae787",
+        "guarantee_07a7e914-a695-4ffb-bf0a-e71b202f9438",
+        "guarantee_d38de949-8ada-4fa7-a79b-264e276de8d2",
+        "guarantee_49596fd9-3f53-439e-a9e1-cf6842d17913",
+        "guarantee_153ef3fa-f9ff-4498-946c-e6d2992761f2",
+        "guarantee_a473f3c9-af39-4f25-9299-410b068b686f",
+        "guarantee_a30cf325-dd9b-4bbd-979a-c4a60d8cfc96",
+        "guarantee_6ed64482-020e-44e8-9f88-9cad1861b02a",
+        "guarantee_ce0f8764-4ca9-4e09-b531-3c3ab6199031"
+      ],
+      "affected_documents": [],
+      "suggested_resolution": "Enrichir l'arbre de décision avec les garanties manquantes",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    },
+    {
+      "issue_id": "e4f291dd-2b8b-40c8-9d9a-f4f73dba4ef9",
+      "issue_type": "duplicate",
+      "severity": "info",
+      "description": "Doublons potentiels détectés: delai, delai, delai, procedure, garantie assistance",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Fusionner les entités dupliquées",
+      "auto_resolvable": true,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    }
+  ],
+  "total_checks": 4,
+  "passed_checks": 2,
+  "failed_checks": 2,
+  "is_coherent": true
+}

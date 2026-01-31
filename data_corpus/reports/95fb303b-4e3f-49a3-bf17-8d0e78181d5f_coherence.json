@@ -1,0 +1,43 @@
+{
+  "report_id": "c2d26b6e-37a1-4a8a-8eb2-6e2823247a0f",
+  "generated_at": "2026-01-31T12:18:21.728619",
+  "documents_checked": [
+    "95fb303b-4e3f-49a3-bf17-8d0e78181d5f"
+  ],
+  "trees_checked": [],
+  "kg_version": "data_corpus/knowledge_graphs/95fb303b-4e3f-49a3-bf17-8d0e78181d5f_kg.json",
+  "issues": [
+    {
+      "issue_id": "b79311c4-d20d-4323-917c-622799a0fdce",
+      "issue_type": "missing_link",
+      "severity": "warning",
+      "description": "Arbre de décision non trouvé",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Régénérer l'arbre de décision",
+      "auto_resolvable": false,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    },
+    {
+      "issue_id": "eed3efc1-f665-4bd2-ab91-756bf9bc5cc3",
+      "issue_type": "duplicate",
+      "severity": "info",
+      "description": "Doublons potentiels détectés: plafond, plafond, retraite supplémentaire, delai, delai",
+      "affected_tree_nodes": [],
+      "affected_kg_nodes": [],
+      "affected_documents": [],
+      "suggested_resolution": "Fusionner les entités dupliquées",
+      "auto_resolvable": true,
+      "resolved": false,
+      "resolved_by": null,
+      "resolution_notes": ""
+    }
+  ],
+  "total_checks": 3,
+  "passed_checks": 1,
+  "failed_checks": 2,
+  "is_coherent": true
+}

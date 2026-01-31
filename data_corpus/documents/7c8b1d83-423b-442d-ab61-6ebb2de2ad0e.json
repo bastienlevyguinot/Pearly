@@ -1,0 +1,61 @@
+{
+  "doc_id": "7c8b1d83-423b-442d-ab61-6ebb2de2ad0e",
+  "filename": "202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+  "file_hash": "3a226cef2aa191b62da65ef4dadd8b80c46d0f3f4e8fa814393947b459ffa2f9",
+  "state": "review_required",
+  "current_stage": "tree_generation",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:20:35.323390",
+  "last_updated": "2026-01-31T12:20:52.722285",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:20:35.323529",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:20:35.336109",
+      "notes": "Extraction terminée: 58975 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:20:35.336559",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:20:52.718162",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:20:52.722248",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:20:52.722283",
+      "notes": "Auto-approved"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 58975,
+  "extraction": {
+    "product_name": "REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL SALARIÉS RÉGIME D’ADHÉSION",
+    "product_code": null,
+    "insurer": "CCPMA PREVOYANCE",
+    "confidence": 0.5,
+    "extracted_count": 11,
+    "missing_count": 8
+  }
+}

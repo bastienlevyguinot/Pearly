@@ -1,0 +1,110 @@
+{
+  "doc_id": "a8a4fb03-9cca-4278-b542-8eaae179a0a7",
+  "filename": "202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/Régime d'adhésion/202207_NI_Régime d'adhésion_Prévoyance_171.txt",
+  "file_hash": "3a226cef2aa191b62da65ef4dadd8b80c46d0f3f4e8fa814393947b459ffa2f9",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:22:49.652085",
+  "last_updated": "2026-01-31T12:23:07.939935",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:22:49.652275",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:22:49.666256",
+      "notes": "Extraction terminée: 58975 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:22:49.666594",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:23:07.929549",
+      "notes": "2 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:23:07.935400",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:23:07.935464",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:23:07.936346",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:23:07.937528",
+      "notes": "Arbre ignoré (erreur)"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:23:07.937580",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "error",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:23:07.938432",
+      "notes": "KG ignoré (erreur)"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:23:07.938491",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:23:07.939925",
+      "notes": "Cohérence validée: 0/2 checks"
+    }
+  ],
+  "error_log": [
+    {
+      "stage": "tree_generation",
+      "error": "'NoneType' object is not subscriptable",
+      "details": {},
+      "timestamp": "2026-01-31T12:23:07.937427"
+    },
+    {
+      "stage": "kg_generation",
+      "error": "'NoneType' object has no attribute 'lower'",
+      "details": {},
+      "timestamp": "2026-01-31T12:23:07.938369"
+    }
+  ],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 58975,
+  "extraction": {
+    "product_name": "REGIME DE PREVOYANCE ENSEMBLE DU PERSONNEL SALARIÉS RÉGIME D’ADHÉSION",
+    "product_code": null,
+    "insurer": "CCPMA PREVOYANCE",
+    "confidence": 0.5,
+    "extracted_count": 15,
+    "missing_count": 8
+  }
+}

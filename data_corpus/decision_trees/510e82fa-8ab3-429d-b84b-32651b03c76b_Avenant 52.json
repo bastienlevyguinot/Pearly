@@ -1,0 +1,93 @@
+{
+  "tree_id": "d26c9ac8-a8e6-4bfb-bf5e-3f18c260aa78",
+  "name": "Arbre de décision - Contrat individuel complémentaire santé Evin",
+  "description": "Arbre généré automatiquement depuis 202410_CCN 52_CG valant NI_118.txt",
+  "product_code": "Avenant 52",
+  "guarantee_type": "sante",
+  "version": "1.0.0",
+  "root_node_id": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "node_type": "condition",
+      "condition_field": "request_type",
+      "condition_operator": "in",
+      "condition_value": [
+        "hospitalisation",
+        "optique",
+        "dentaire",
+        "consultation"
+      ],
+      "result_decision": "",
+      "result_amount": "",
+      "result_conditions": [],
+      "children": [
+        "guarantee_0",
+        "guarantee_1",
+        "default_not_covered"
+      ],
+      "parent_id": null,
+      "source_clause_id": "",
+      "description": "Type de demande de remboursement",
+      "confidence": 0.0
+    },
+    "guarantee_0": {
+      "node_id": "guarantee_0",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Frais de santé",
+      "result_decision": "covered",
+      "result_amount": "Selon les tableaux de garantie (Titre 8), exprimés en pourcentage de la base de remboursement (BR) de la Sécurité sociale et/ou en euros.",
+      "result_conditions": [
+        "Respect du dispositif relatif aux contrats dits « responsables »",
+        "Respect des conditions de prise en charge mentionnées aux articles L.871-1, R.871-1 et R.871-2 du Code de la Sécurité sociale.",
+        "Respect des critères de la couverture minimale prévus aux articles L.911-7 et D.911-1 du Code de la Sécurité sociale.",
+        "Prise en charge de l’intégralité du ticket modérateur pour l’ensemble des dépenses de santé remboursées par le régime de base (sauf exceptions).",
+        "Prise en charge de l’intégralité du forfait patient urgences (FPU).",
+        "Prise en charge de la participation forfaitaire pour les actes mentionnés au I de l’article L.160-16 du Code de la Sécurité sociale (forfait « actes lourds »).",
+        "Prise en charge de l’intégralité du forfait journalier hospitalier mentionné à l’article L.174-4 du Code de la Sécurité sociale, sans limitation de durée, facturé uniquement par les établissements de santé et non par les établissements médico-sociaux.",
+        "Prise en charge des frais exposés en sus des tarifs de responsabilité pour les équipements du panier de soins 100% santé (optique, audiologie, soins prothétiques dentaires).",
+        "Respect des périodes de renouvellement et des plafonds pour les équipements d’optique médicale et les dispositifs médicaux d’aides auditives.",
+        "Remboursement complémentaire après versement des prestations du régime social de base."
+      ],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "8ad52861-3483-47bc-a535-ce6069f1c2f5",
+      "description": "Remboursement total ou partiel des dépenses de santé engagées par les assurés, en complétant, acte par acte, les prestations versées par le régime de base de Sécurité sociale, dans la limite des frais",
+      "confidence": 0.8
+    },
+    "guarantee_1": {
+      "node_id": "guarantee_1",
+      "node_type": "result",
+      "condition_field": "coverage_type",
+      "condition_operator": "contains",
+      "condition_value": "Assistance",
+      "result_decision": "covered",
+      "result_amount": "Voir Titre 10",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "54ac9818-ac22-4eff-8d51-ce10d877c5b7",
+      "description": "Prestations d’assistance à destination des bénéficiaires, pour couvrir les conséquences d’une maladie, d’un accident ou d’un décès.",
+      "confidence": 0.8
+    },
+    "default_not_covered": {
+      "node_id": "default_not_covered",
+      "node_type": "result",
+      "condition_field": "",
+      "condition_operator": "",
+      "condition_value": null,
+      "result_decision": "not_covered",
+      "result_amount": "0",
+      "result_conditions": [],
+      "children": [],
+      "parent_id": "root",
+      "source_clause_id": "",
+      "description": "Situation non couverte par défaut",
+      "confidence": 0.0
+    }
+  },
+  "created_at": "2026-01-31T12:17:26.875200",
+  "validated": false
+}

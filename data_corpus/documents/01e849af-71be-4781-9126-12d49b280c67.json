@@ -1,0 +1,61 @@
+{
+  "doc_id": "01e849af-71be-4781-9126-12d49b280c67",
+  "filename": "83856_ccpma_sante evin_oda_cg ni .txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/83856_ccpma_sante evin_oda_cg ni .txt",
+  "file_hash": "72fe7211eefcbe676b2b35818d11f713e05b02a3eebc329a100aa9fc55fa6335",
+  "state": "review_required",
+  "current_stage": "tree_generation",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:19:50.500183",
+  "last_updated": "2026-01-31T12:20:12.001636",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:19:50.500244",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:50.515199",
+      "notes": "Extraction terminée: 127158 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:19:50.515580",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:20:11.999037",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:20:12.001581",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:20:12.001631",
+      "notes": "Auto-approved"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 127158,
+  "extraction": {
+    "product_name": "SANTE EVIN",
+    "product_code": null,
+    "insurer": "CCPMA PREVOYANCE",
+    "confidence": 0.4,
+    "extracted_count": 25,
+    "missing_count": 7
+  }
+}

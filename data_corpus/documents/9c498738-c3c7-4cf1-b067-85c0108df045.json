@@ -1,0 +1,97 @@
+{
+  "doc_id": "9c498738-c3c7-4cf1-b067-85c0108df045",
+  "filename": "82468_ccpma_santé_oda_cg.txt",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCPMA santé ODA/82468_ccpma_santé_oda_cg.txt",
+  "file_hash": "ba5ce6ad65bdc7358f987029fa824b2928b0c1719bc6695c9765c0e4b0c5e50d",
+  "state": "validated",
+  "current_stage": "completed",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:18:16.157619",
+  "last_updated": "2026-01-31T12:18:28.039755",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:18:16.157766",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:18:16.169770",
+      "notes": "Extraction terminée: 87795 caractères, 1 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:18:16.170153",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:18:28.025673",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:18:28.027599",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:28.027648",
+      "notes": "Auto-approved"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:18:28.028182",
+      "notes": "Génération arbre de décision"
+    },
+    {
+      "from_stage": "tree_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:28.029700",
+      "notes": "Arbre généré: 4 nœuds"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "kg_generation",
+      "timestamp": "2026-01-31T12:18:28.030120",
+      "notes": "Génération Knowledge Graph"
+    },
+    {
+      "from_stage": "kg_generation",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:28.036786",
+      "notes": "KG généré: 105 nœuds, 121 relations"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "coherence_check",
+      "timestamp": "2026-01-31T12:18:28.037271",
+      "notes": "Vérification cohérence"
+    },
+    {
+      "from_stage": "coherence_check",
+      "to_stage": "completed",
+      "timestamp": "2026-01-31T12:18:28.039752",
+      "notes": "Cohérence validée: 2/4 checks"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": "data_corpus/decision_trees/9c498738-c3c7-4cf1-b067-85c0108df045_2016/01-CC-0325-SA-CT.json",
+  "knowledge_graph_path": "data_corpus/knowledge_graphs/9c498738-c3c7-4cf1-b067-85c0108df045_kg.json",
+  "raw_text_length": 87795,
+  "extraction": {
+    "product_name": "Régime frais de santé",
+    "product_code": "2016/01-CC-0325-SA-CT",
+    "insurer": "CCPMA PREVOYANCE",
+    "confidence": 0.3,
+    "extracted_count": 7,
+    "missing_count": 8
+  }
+}

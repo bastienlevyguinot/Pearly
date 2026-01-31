@@ -1,0 +1,61 @@
+{
+  "doc_id": "57bb8b57-22b5-4360-9b0e-41317f594baf",
+  "filename": "202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf",
+  "file_path": "/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/Corpus_Offres-Produits_AGRICA/CCN52/202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.pdf",
+  "file_hash": "8a9dbd830e4325b345dede05015297c1428e486168133b725cb6cac747e63217",
+  "state": "review_required",
+  "current_stage": "tree_generation",
+  "validation_status": "approved",
+  "uploaded_at": "2026-01-31T12:14:38.045108",
+  "last_updated": "2026-01-31T12:15:01.317032",
+  "stage_history": [
+    {
+      "from_stage": "uploaded",
+      "to_stage": "ocr_extraction",
+      "timestamp": "2026-01-31T12:14:38.045255",
+      "notes": "Début extraction"
+    },
+    {
+      "from_stage": "ocr_extraction",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:14:38.138747",
+      "notes": "Extraction terminée: 7347 caractères, 2 pages"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "ai_analysis",
+      "timestamp": "2026-01-31T12:14:38.139229",
+      "notes": "Début analyse IA"
+    },
+    {
+      "from_stage": "ai_analysis",
+      "to_stage": "pending_completion",
+      "timestamp": "2026-01-31T12:15:01.314814",
+      "notes": "1 informations critiques manquantes"
+    },
+    {
+      "from_stage": "pending_completion",
+      "to_stage": "human_validation",
+      "timestamp": "2026-01-31T12:15:01.316976",
+      "notes": "Mode démo activé"
+    },
+    {
+      "from_stage": "human_validation",
+      "to_stage": "tree_generation",
+      "timestamp": "2026-01-31T12:15:01.317028",
+      "notes": "Auto-approved"
+    }
+  ],
+  "error_log": [],
+  "decision_tree_path": null,
+  "knowledge_graph_path": null,
+  "raw_text_length": 7347,
+  "extraction": {
+    "product_name": "Convention Collective Nationale de 1952 – Avenant 51",
+    "product_code": null,
+    "insurer": "AGRICA PREVOYANCE (CPCEA), OCIRP, CPCEA Retraite Supplémentaire",
+    "confidence": 0.4,
+    "extracted_count": 20,
+    "missing_count": 10
+  }
+}
