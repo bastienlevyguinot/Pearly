@@ -4211,13 +4211,22 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
                 except Exception as e:
                     print(f"[RERUN] Erreur normalisation {filename}: {e}")
             
-            # 3. Supprimer les anciens jobs pour ce document
-            supabase.table("pipeline_jobs").delete().eq("document_id", doc["id"]).execute()
+            # 3. Supprimer les KG nodes/edges liés aux garanties de ce document (contraintes FK)
+            # D'abord récupérer les IDs des garanties
+            guarantees_result = supabase.table("guarantees").select("id").eq("document_id", doc["id"]).execute()
+            guarantee_ids = [g["id"] for g in (guarantees_result.data or [])]
             
-            # 4. Supprimer les anciennes garanties
+            # Supprimer les KG nodes qui référencent ces garanties
+            for gid in guarantee_ids:
+                supabase.table("kg_nodes").delete().eq("source_guarantee_id", gid).execute()
+            
+            # 4. Supprimer les anciennes garanties (maintenant sans contraintes FK)
             supabase.table("guarantees").delete().eq("document_id", doc["id"]).execute()
             
-            # 5. Créer un nouveau job
+            # 5. Supprimer les anciens jobs pour ce document
+            supabase.table("pipeline_jobs").delete().eq("document_id", doc["id"]).execute()
+            
+            # 6. Créer un nouveau job
             job_data = {
                 "organization_id": doc.get("organization_id"),
                 "document_id": doc["id"],
@@ -4231,7 +4240,7 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
             supabase.table("pipeline_jobs").insert(job_data).execute()
             reinitialized += 1
             
-            # 6. Remettre le document en statut "uploaded"
+            # 7. Remettre le document en statut "uploaded"
             supabase.table("documents").update({
                 "status": "uploaded",
                 "extracted_text": None,
@@ -4239,7 +4248,7 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
                 "updated_at": datetime.now(timezone.utc).isoformat()
             }).eq("id", doc["id"]).execute()
         
-        # 7. Supprimer les anciens KG nodes et edges pour reconstruire
+        # 8. Supprimer les anciens KG nodes et edges pour reconstruire complètement
         if organization_id:
             supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
             supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
