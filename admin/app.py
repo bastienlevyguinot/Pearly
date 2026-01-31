@@ -19,6 +19,8 @@ import json
 import uuid
 import hashlib
 import asyncio
+import unicodedata
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, List, Dict, Any
@@ -60,13 +62,17 @@ try:
     import google.generativeai as genai
     if GEMINI_API_KEY:
         genai.configure(api_key=GEMINI_API_KEY)
+        # Modèle rapide pour le chat interactif
         LLM_MODEL = genai.GenerativeModel('gemini-2.0-flash')
+        # Modèle plus performant pour l'analyse de documents (meilleure extraction)
+        LLM_MODEL_PRO = genai.GenerativeModel('gemini-1.5-pro')
         LLM_AVAILABLE = True
     else:
         LLM_AVAILABLE = False
 except ImportError:
     LLM_AVAILABLE = False
     LLM_MODEL = None
+    LLM_MODEL_PRO = None
 
 # =============================================================================
 # APP
@@ -155,6 +161,35 @@ class PipelineJobCreate(BaseModel):
     job_type: str = "full_pipeline"
 
 
+class ChatMessageFeedback(BaseModel):
+    """Feedback sur un message de chat spécifique"""
+    message_id: Optional[str] = None
+    session_id: str
+    feedback_type: str  # 'positive', 'negative', 'no_info'
+    comment: Optional[str] = None
+    ai_had_info: Optional[bool] = None  # True si l'IA avait l'info, False sinon
+
+
+class HumanValidationCreate(BaseModel):
+    """Création d'une demande de validation humaine"""
+    organization_id: str
+    document_id: str
+    validation_type: str  # 'missing_info', 'ambiguous_extraction', 'verification_needed'
+    field_name: Optional[str] = None
+    extracted_value: Optional[str] = None
+    ai_confidence: Optional[float] = None
+    ai_comment: Optional[str] = None
+    context_snippet: Optional[str] = None
+
+
+class HumanValidationUpdate(BaseModel):
+    """Mise à jour d'une validation humaine"""
+    status: str  # 'pending', 'validated', 'rejected', 'corrected'
+    validated_value: Optional[str] = None
+    validator_comment: Optional[str] = None
+    validator_id: Optional[str] = None
+
+
 # =============================================================================
 # DECISION TREE - GÉNÉRÉ DYNAMIQUEMENT
 # =============================================================================
@@ -173,6 +208,87 @@ DEFAULT_DT_TREE = {
 # =============================================================================
 # HELPERS
 # =============================================================================
+
+def normalize_filename(filename: str) -> str:
+    """
+    Normalise un nom de fichier en remplaçant les accents et caractères spéciaux.
+    
+    Exemples:
+        "Régime d'adhésion_Prévoyance.pdf" -> "Regime_d_adhesion_Prevoyance.pdf"
+        "Barème_CCN 52_PREV SANTÉ.txt" -> "Bareme_CCN_52_PREV_SANTE.txt"
+    """
+    if not filename:
+        return filename
+    
+    # Séparer l'extension du nom
+    name, ext = os.path.splitext(filename)
+    
+    # Normaliser les caractères Unicode (NFD = décomposition)
+    # puis enlever les caractères diacritiques (accents)
+    normalized = unicodedata.normalize('NFD', name)
+    without_accents = ''.join(
+        char for char in normalized 
+        if unicodedata.category(char) != 'Mn'  # Mn = Mark, Nonspacing (accents)
+    )
+    
+    # Remplacer les caractères spéciaux problématiques
+    replacements = {
+        "'": "_",
+        "'": "_",
+        " ": "_",
+        "(": "_",
+        ")": "_",
+        "[": "_",
+        "]": "_",
+        "&": "_et_",
+        "+": "_plus_",
+        "/": "_",
+        "\\": "_",
+        ":": "_",
+        ";": "_",
+        ",": "_",
+        "!": "",
+        "?": "",
+        '"': "",
+        "«": "",
+        "»": "",
+        "–": "-",
+        "—": "-",
+    }
+    
+    result = without_accents
+    for old, new in replacements.items():
+        result = result.replace(old, new)
+    
+    # Supprimer les underscores multiples et les espaces
+    result = re.sub(r'_+', '_', result)
+    result = re.sub(r'\s+', '_', result)
+    
+    # Supprimer les underscores en début et fin
+    result = result.strip('_')
+    
+    # Ne garder que les caractères alphanumériques, underscores et tirets
+    result = re.sub(r'[^a-zA-Z0-9_\-]', '', result)
+    
+    return result + ext.lower()
+
+
+def normalize_filepath(filepath: str) -> str:
+    """
+    Normalise un chemin complet de fichier en normalisant chaque partie.
+    """
+    parts = filepath.split('/')
+    normalized_parts = []
+    
+    for i, part in enumerate(parts):
+        if i == len(parts) - 1:  # Dernier élément = nom du fichier
+            normalized_parts.append(normalize_filename(part))
+        else:
+            # Normaliser aussi les dossiers
+            normalized_parts.append(normalize_filename(part).rstrip('_'))
+    
+    return '/'.join(normalized_parts)
+
 
 def get_kg_context(organization_id: str) -> str:
     """Récupère le contexte du Knowledge Graph pour une organisation"""
@@ -1485,19 +1601,21 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         # Enregistrer les messages dans session_logs
         now = datetime.now(timezone.utc).isoformat()
         try:
-            # Message utilisateur
+            # Message utilisateur (avec version anonymisée pour audit RGPD)
             supabase.table("session_logs").insert({
                 "session_id": session_id,
                 "log_type": "user_message",
                 "content": request.user_message,
+                "anonymized_content": anonymized_message,  # Version envoyée au LLM
                 "timestamp": now
             }).execute()
             
-            # Réponse du bot
+            # Réponse du bot (avec version avant dé-anonymisation)
             supabase.table("session_logs").insert({
                 "session_id": session_id,
                 "log_type": "bot_response",
                 "content": llm_response,
+                "anonymized_content": llm_response_anonymized,  # Réponse brute du LLM
                 "certitude_score": confidence_score,
                 "timestamp": now
             }).execute()
@@ -1832,15 +1950,19 @@ def extract_text_from_pdf(file_bytes: bytes, filename: str) -> str:
 def analyze_document_with_llm(text: str, filename: str) -> dict:
     """
     Analyse le document avec le LLM pour extraire les informations structurées.
+    Utilise gemini-1.5-pro pour une meilleure qualité d'extraction.
     """
-    if not LLM_AVAILABLE or not LLM_MODEL:
+    # Utiliser le modèle Pro pour l'analyse de documents (plus performant)
+    model_to_use = LLM_MODEL_PRO if LLM_MODEL_PRO else LLM_MODEL
+    
+    if not LLM_AVAILABLE or not model_to_use:
         return {"error": "LLM not available", "guarantees": [], "metadata": {}}
     
     if len(text) < 50:
         return {"error": "Text too short", "guarantees": [], "metadata": {}}
     
-    # Utiliser plus de texte pour les gros documents
-    text_limit = min(len(text), 20000)
+    # Utiliser plus de texte pour les gros documents (le modèle Pro supporte plus)
+    text_limit = min(len(text), 30000)  # 30k chars pour Pro
     
     prompt = f"""Tu es un expert en analyse de documents d'assurance santé et prévoyance. 
 Analyse ce document EXHAUSTIVEMENT et extrait TOUTES les informations sur les garanties.
@@ -1854,6 +1976,7 @@ INSTRUCTIONS IMPORTANTES:
 2. Une garantie peut être : une couverture santé, une prestation, un remboursement, une indemnité, etc.
 3. Extrais au minimum 5-10 garanties si le document parle d'assurance
 4. Pour chaque section du document (hospitalisation, optique, dentaire, etc.), crée des garanties
+5. SIGNALE les informations manquantes ou ambiguës pour validation humaine
 
 Retourne un JSON avec cette structure EXACTE:
 {{
@@ -1872,7 +1995,8 @@ Retourne un JSON avec cette structure EXACTE:
       "waiting_period": "délai de carence si mentionné",
       "conditions": "conditions particulières (texte court)",
       "beneficiaries": "assuré, conjoint, enfants, ayants-droit",
-      "description": "description détaillée de ce qui est couvert"
+      "description": "description détaillée de ce qui est couvert",
+      "confidence": 0.0 à 1.0 (confiance dans l'extraction)
     }}
   ],
   "exclusions": [
@@ -1886,14 +2010,30 @@ Retourne un JSON avec cette structure EXACTE:
       "topic": "sujet (ex: délai de carence, résiliation, portabilité)",
       "content": "information clé extraite du document"
     }}
-  ]
+  ],
+  "missing_info": [
+    {{
+      "field_name": "nom du champ manquant ou ambigu",
+      "description": "explication de ce qui manque ou est ambigu",
+      "context_snippet": "extrait du document où l'info devrait être (max 200 caractères)",
+      "priority": "high|medium|low"
+    }}
+  ],
+  "quality_assessment": {{
+    "extraction_confidence": 0.0 à 1.0 (confiance globale dans l'extraction),
+    "completeness": 0.0 à 1.0 (complétude des infos extraites),
+    "needs_human_review": true/false,
+    "review_reasons": ["raison1", "raison2"]
+  }}
 }}
 
 EXTRAIS UN MAXIMUM DE GARANTIES - même si elles sont décrites de manière générale.
+SIGNALE dans missing_info ce qui n'est pas clair ou manquant.
 Retourne UNIQUEMENT le JSON valide, sans markdown, sans commentaire."""
 
     try:
-        chat = LLM_MODEL.start_chat(history=[])
+        # Utiliser le modèle Pro pour l'analyse
+        chat = model_to_use.start_chat(history=[])
         response = chat.send_message(prompt)
         
         response_text = response.text.strip()
@@ -2094,6 +2234,78 @@ async def run_pipeline(job_id: str):
         print(f"[Pipeline] Created {guarantees_created} guarantees")
         
         # =================================================================
+        # ÉTAPE 4.5: Créer les validations humaines pour infos manquantes
+        # =================================================================
+        missing_info = analysis.get("missing_info", [])
+        quality_assessment = analysis.get("quality_assessment", {})
+        validations_created = 0
+        
+        # Si l'IA a signalé des infos manquantes
+        for info in missing_info:
+            try:
+                validation_data = {
+                    "organization_id": organization_id,
+                    "document_id": document_id,
+                    "validation_type": "missing_info",
+                    "field_name": str(info.get("field_name", ""))[:255],
+                    "extracted_value": None,
+                    "ai_confidence": None,
+                    "ai_comment": str(info.get("description", ""))[:1000],
+                    "context_snippet": str(info.get("context_snippet", ""))[:500] if info.get("context_snippet") else None,
+                    "status": "pending",
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }
+                supabase.table("human_validations").insert(validation_data).execute()
+                validations_created += 1
+            except Exception as e:
+                print(f"[Pipeline] Validation insert error: {e}")
+        
+        # Si l'IA a demandé une revue humaine
+        if quality_assessment.get("needs_human_review"):
+            reasons = quality_assessment.get("review_reasons", [])
+            try:
+                validation_data = {
+                    "organization_id": organization_id,
+                    "document_id": document_id,
+                    "validation_type": "verification_needed",
+                    "field_name": "Document complet",
+                    "extracted_value": f"{len(guarantees)} garanties extraites",
+                    "ai_confidence": quality_assessment.get("extraction_confidence"),
+                    "ai_comment": f"Raisons: {', '.join(reasons)}" if reasons else "Revue demandée par l'IA",
+                    "context_snippet": None,
+                    "status": "pending",
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }
+                supabase.table("human_validations").insert(validation_data).execute()
+                validations_created += 1
+            except Exception as e:
+                print(f"[Pipeline] Validation insert error: {e}")
+        
+        # Si des garanties ont une faible confiance
+        for g in guarantees:
+            confidence = g.get("confidence", 1.0)
+            if confidence < 0.6:  # Confiance faible
+                try:
+                    validation_data = {
+                        "organization_id": organization_id,
+                        "document_id": document_id,
+                        "validation_type": "ambiguous_extraction",
+                        "field_name": f"Garantie: {str(g.get('name', ''))[:100]}",
+                        "extracted_value": str(g.get("base_amount", ""))[:255],
+                        "ai_confidence": confidence,
+                        "ai_comment": f"Extraction incertaine pour: {g.get('name')}",
+                        "context_snippet": str(g.get("description", ""))[:200] if g.get("description") else None,
+                        "status": "pending",
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    supabase.table("human_validations").insert(validation_data).execute()
+                    validations_created += 1
+                except Exception as e:
+                    print(f"[Pipeline] Validation insert error: {e}")
+        
+        print(f"[Pipeline] Created {validations_created} human validations")
+        
+        # =================================================================
         # ÉTAPE 5: RECONSTRUIRE LE KG POUR TOUTE L'ORGANISATION
         # =================================================================
         supabase.table("pipeline_jobs").update({"progress_percent": 70}).eq("id", job_id).execute()
@@ -2193,7 +2405,9 @@ async def rebuild_organization_kg(organization_id: str):
         doc_nodes[doc['id']] = {
             'node_id': doc_node_id,
             'product_name': doc.get('product_name', ''),
-            'document_type': doc.get('document_type', '')
+            'document_type': doc.get('document_type', ''),
+            'convention': doc.get('convention_collective', ''),
+            'label': doc.get('filename', 'Document')
         }
         
         supabase.table("kg_nodes").insert({
@@ -2223,41 +2437,82 @@ async def rebuild_organization_kg(organization_id: str):
         }).execute()
         edges_created += 1
     
-    # 5b. Créer des relations entre documents du même produit
+    # 5b. Créer des relations entre documents (amélioré)
     doc_ids = list(doc_nodes.keys())
     for i, doc_id1 in enumerate(doc_ids):
         for doc_id2 in doc_ids[i+1:]:
             doc1 = doc_nodes[doc_id1]
             doc2 = doc_nodes[doc_id2]
             
-            # Si même produit, créer une relation
-            if doc1['product_name'] and doc2['product_name']:
-                # Vérifier similarité (mêmes mots clés)
+            relation = None
+            properties = {}
+            
+            # Critère 1: Même produit (si product_name existe)
+            if doc1.get('product_name') and doc2.get('product_name'):
                 words1 = set(doc1['product_name'].lower().split())
                 words2 = set(doc2['product_name'].lower().split())
                 common = words1 & words2
-                if len(common) >= 2:  # Au moins 2 mots en commun
-                    # Déterminer le type de relation
-                    relation = "related_to"
-                    if doc1['document_type'] == 'conditions_generales' and doc2['document_type'] == 'notice_information':
-                        relation = "explains"  # CG explique NI
-                    elif doc1['document_type'] == 'notice_information' and doc2['document_type'] == 'conditions_generales':
-                        relation = "summarizes"  # NI résume CG
-                    elif doc1['document_type'] == 'tableau_garanties':
-                        relation = "details"  # TG détaille
-                    elif doc2['document_type'] == 'tableau_garanties':
-                        relation = "detailed_by"
-                    
-                    supabase.table("kg_edges").insert({
-                        "organization_id": organization_id,
-                        "source_node_id": doc1['node_id'],
-                        "target_node_id": doc2['node_id'],
-                        "relation_type": relation,
-                        "properties": json.dumps({"common_product": list(common)}),
-                        "created_at": datetime.now(timezone.utc).isoformat()
-                    }).execute()
-                    edges_created += 1
-                    print(f"[KG] Created relation {relation} between {doc1['node_id']} and {doc2['node_id']}")
+                if len(common) >= 2:
+                    relation = "same_product"
+                    properties["common_words"] = list(common)
+            
+            # Critère 2: Même convention collective
+            if not relation and doc1.get('convention') and doc2.get('convention'):
+                if doc1['convention'].lower() == doc2['convention'].lower():
+                    relation = "same_convention"
+                    properties["convention"] = doc1['convention']
+            
+            # Critère 3: Types de documents complémentaires
+            if not relation:
+                complementary_types = {
+                    ('conditions_generales', 'notice_information'): 'explains',
+                    ('notice_information', 'conditions_generales'): 'summarizes',
+                    ('conditions_generales', 'tableau_garanties'): 'detailed_by',
+                    ('tableau_garanties', 'conditions_generales'): 'details',
+                    ('notice_information', 'tableau_garanties'): 'complemented_by',
+                    ('tableau_garanties', 'notice_information'): 'complements',
+                    ('bareme', 'conditions_generales'): 'pricing_for',
+                    ('conditions_generales', 'bareme'): 'priced_by',
+                    ('bareme', 'tableau_garanties'): 'pricing_for',
+                    ('tableau_garanties', 'bareme'): 'priced_by',
+                }
+                type_pair = (doc1.get('document_type', ''), doc2.get('document_type', ''))
+                if type_pair in complementary_types:
+                    relation = complementary_types[type_pair]
+                    properties["document_types"] = list(type_pair)
+            
+            # Critère 4: Similarité dans le nom de fichier
+            if not relation:
+                filename1 = doc1.get('label', '').lower()
+                filename2 = doc2.get('label', '').lower()
+                # Extraire les mots significatifs (> 3 caractères)
+                words1 = set(w for w in re.split(r'[_\-\s\.]+', filename1) if len(w) > 3)
+                words2 = set(w for w in re.split(r'[_\-\s\.]+', filename2) if len(w) > 3)
+                common = words1 & words2
+                # Ignorer les mots génériques
+                generic_words = {'2020', '2021', '2022', '2023', '2024', '2025', 'ccn', 'prev', 'sante', 'ref', 'bareme'}
+                meaningful_common = common - generic_words
+                if len(meaningful_common) >= 1:
+                    relation = "related_filename"
+                    properties["common_words"] = list(meaningful_common)
+            
+            # Critère 5: Tous les documents de même type sont liés
+            if not relation and doc1.get('document_type') == doc2.get('document_type') and doc1.get('document_type'):
+                relation = "same_type"
+                properties["document_type"] = doc1['document_type']
+            
+            # Créer l'edge si une relation a été trouvée
+            if relation:
+                supabase.table("kg_edges").insert({
+                    "organization_id": organization_id,
+                    "source_node_id": doc1['node_id'],
+                    "target_node_id": doc2['node_id'],
+                    "relation_type": relation,
+                    "properties": json.dumps(properties),
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }).execute()
+                edges_created += 1
+                print(f"[KG] Created relation {relation} between {doc1['node_id']} and {doc2['node_id']}")
     
     # 6. Créer les nœuds garanties groupés par type
     coverage_types = {}
@@ -3916,6 +4171,350 @@ async def process_all_pending_jobs(background_tasks: BackgroundTasks):
     background_tasks.add_task(process_pending_batch)
     
     return {"message": f"Traitement de {count} jobs lancé en arrière-plan", "count": count}
+
+
+@app.post("/api/pipelines/rerun-all")
+async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Optional[str] = None):
+    """
+    Réinitialise TOUS les jobs (completed, failed) en pending et relance le traitement.
+    Normalise aussi les noms de fichiers avec accents.
+    """
+    try:
+        # 1. Récupérer tous les documents
+        query = supabase.table("documents").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        docs_result = query.execute()
+        documents = docs_result.data or []
+        
+        reinitialized = 0
+        normalized = 0
+        
+        for doc in documents:
+            # 2. Normaliser le nom de fichier si nécessaire
+            filename = doc.get("filename", "")
+            file_path = doc.get("file_path", "")
+            
+            normalized_filename = normalize_filename(filename)
+            normalized_path = normalize_filepath(file_path)
+            
+            # Mettre à jour si changé
+            if normalized_filename != filename or normalized_path != file_path:
+                try:
+                    supabase.table("documents").update({
+                        "filename": normalized_filename,
+                        "file_path": normalized_path,
+                        "updated_at": datetime.now(timezone.utc).isoformat()
+                    }).eq("id", doc["id"]).execute()
+                    normalized += 1
+                    print(f"[RERUN] Normalisé: {filename} -> {normalized_filename}")
+                except Exception as e:
+                    print(f"[RERUN] Erreur normalisation {filename}: {e}")
+            
+            # 3. Supprimer les anciens jobs pour ce document
+            supabase.table("pipeline_jobs").delete().eq("document_id", doc["id"]).execute()
+            
+            # 4. Supprimer les anciennes garanties
+            supabase.table("guarantees").delete().eq("document_id", doc["id"]).execute()
+            
+            # 5. Créer un nouveau job
+            job_data = {
+                "organization_id": doc.get("organization_id"),
+                "document_id": doc["id"],
+                "job_type": "full_pipeline",
+                "status": "pending",
+                "progress_percent": 0,
+                "retry_count": 0,
+                "max_retries": 3,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            supabase.table("pipeline_jobs").insert(job_data).execute()
+            reinitialized += 1
+            
+            # 6. Remettre le document en statut "uploaded"
+            supabase.table("documents").update({
+                "status": "uploaded",
+                "extracted_text": None,
+                "analysis": None,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }).eq("id", doc["id"]).execute()
+        
+        # 7. Supprimer les anciens KG nodes et edges pour reconstruire
+        if organization_id:
+            supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
+            supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
+            supabase.table("decision_tree_nodes").delete().eq("organization_id", organization_id).execute()
+        else:
+            # Supprimer pour toutes les organisations
+            for doc in documents:
+                org_id = doc.get("organization_id")
+                if org_id:
+                    supabase.table("kg_edges").delete().eq("organization_id", org_id).execute()
+                    supabase.table("kg_nodes").delete().eq("organization_id", org_id).execute()
+                    supabase.table("decision_tree_nodes").delete().eq("organization_id", org_id).execute()
+        
+        # 8. Lancer le worker
+        background_tasks.add_task(process_pending_batch)
+        
+        return {
+            "success": True,
+            "message": f"Relance de {reinitialized} documents",
+            "documents_reinitialized": reinitialized,
+            "filenames_normalized": normalized,
+            "organization_id": organization_id
+        }
+        
+    except Exception as e:
+        print(f"[RERUN] Erreur: {e}")
+        return {"success": False, "error": str(e)}
+
+
+# =============================================================================
+# ROUTES - VALIDATION HUMAINE
+# =============================================================================
+
+@app.get("/api/human-validations")
+async def list_human_validations(
+    organization_id: Optional[str] = None,
+    status: Optional[str] = None,
+    limit: int = 50
+):
+    """Liste les demandes de validation humaine"""
+    try:
+        query = supabase.table("human_validations").select("*")
+        
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        if status:
+            query = query.eq("status", status)
+        
+        result = query.order("created_at", desc=True).limit(limit).execute()
+        validations = result.data or []
+        
+        # Enrichir avec les infos document
+        for v in validations:
+            if v.get("document_id"):
+                try:
+                    doc = supabase.table("documents").select("filename").eq("id", v["document_id"]).single().execute()
+                    v["document_name"] = doc.data.get("filename") if doc.data else None
+                except:
+                    v["document_name"] = None
+        
+        return {"validations": validations, "total": len(validations)}
+    except Exception as e:
+        return {"validations": [], "total": 0, "error": str(e)}
+
+
+@app.get("/api/human-validations/stats")
+async def get_human_validations_stats(organization_id: Optional[str] = None):
+    """Statistiques des validations humaines"""
+    try:
+        query = supabase.table("human_validations").select("status, validation_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.execute()
+        data = result.data or []
+        
+        by_status = {}
+        by_type = {}
+        
+        for v in data:
+            status = v.get("status", "unknown")
+            by_status[status] = by_status.get(status, 0) + 1
+            
+            vtype = v.get("validation_type", "unknown")
+            by_type[vtype] = by_type.get(vtype, 0) + 1
+        
+        return {
+            "total": len(data),
+            "by_status": by_status,
+            "by_type": by_type,
+            "pending_count": by_status.get("pending", 0)
+        }
+    except Exception as e:
+        return {"total": 0, "by_status": {}, "by_type": {}, "error": str(e)}
+
+
+@app.post("/api/human-validations")
+async def create_human_validation(validation: HumanValidationCreate):
+    """Créer une demande de validation humaine"""
+    try:
+        data = {
+            "organization_id": validation.organization_id,
+            "document_id": validation.document_id,
+            "validation_type": validation.validation_type,
+            "field_name": validation.field_name,
+            "extracted_value": validation.extracted_value,
+            "ai_confidence": validation.ai_confidence,
+            "ai_comment": validation.ai_comment,
+            "context_snippet": validation.context_snippet,
+            "status": "pending",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        result = supabase.table("human_validations").insert(data).execute()
+        return {"validation": result.data[0], "message": "Validation créée"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.put("/api/human-validations/{validation_id}")
+async def update_human_validation(validation_id: str, update: HumanValidationUpdate):
+    """Mettre à jour une validation humaine"""
+    try:
+        data = {
+            "status": update.status,
+            "validated_value": update.validated_value,
+            "validator_comment": update.validator_comment,
+            "validator_id": update.validator_id,
+            "validated_at": datetime.now(timezone.utc).isoformat()
+        }
+        result = supabase.table("human_validations").update(data).eq("id", validation_id).execute()
+        return {"validation": result.data[0], "message": "Validation mise à jour"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.delete("/api/human-validations/{validation_id}")
+async def delete_human_validation(validation_id: str):
+    """Supprimer une validation humaine"""
+    try:
+        supabase.table("human_validations").delete().eq("id", validation_id).execute()
+        return {"message": "Validation supprimée"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# ROUTES - FEEDBACK CHAT
+# =============================================================================
+
+@app.post("/api/chat/feedback")
+async def submit_chat_feedback(feedback: ChatMessageFeedback):
+    """
+    Enregistrer le feedback sur un message de chat.
+    Permet de savoir si:
+    - L'utilisateur a trouvé la réponse utile (positive/negative)
+    - L'IA avait l'information ou pas (ai_had_info)
+    """
+    try:
+        # 1. Enregistrer le feedback dans session_logs
+        log_data = {
+            "session_id": feedback.session_id,
+            "log_type": "user_feedback",
+            "content": json.dumps({
+                "feedback_type": feedback.feedback_type,
+                "comment": feedback.comment,
+                "ai_had_info": feedback.ai_had_info,
+                "message_id": feedback.message_id
+            }),
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
+        supabase.table("session_logs").insert(log_data).execute()
+        
+        # 2. Mettre à jour le résumé de la session
+        try:
+            session = supabase.table("conversation_sessions").select("*").eq("id", feedback.session_id).single().execute()
+            if session.data:
+                current_feedback = session.data.get("user_feedback") or ""
+                
+                # Déterminer le nouveau feedback global
+                if feedback.feedback_type == "positive":
+                    new_feedback = "satisfied"
+                elif feedback.feedback_type == "negative":
+                    new_feedback = "not_satisfied"
+                elif feedback.feedback_type == "no_info":
+                    new_feedback = "info_missing"
+                else:
+                    new_feedback = current_feedback or "pending"
+                
+                supabase.table("conversation_sessions").update({
+                    "user_feedback": new_feedback,
+                    "feedback_comment": feedback.comment,
+                    "feedback_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", feedback.session_id).execute()
+        except Exception as e:
+            print(f"[FEEDBACK] Erreur mise à jour session: {e}")
+        
+        # 3. Si l'IA n'avait pas l'info, créer une validation humaine
+        if feedback.ai_had_info == False:
+            try:
+                # Récupérer le dernier message bot pour contexte
+                logs = supabase.table("session_logs").select("*").eq("session_id", feedback.session_id).eq("log_type", "bot_response").order("timestamp", desc=True).limit(1).execute()
+                
+                if logs.data:
+                    last_response = logs.data[0]
+                    session = supabase.table("conversation_sessions").select("organization_id").eq("id", feedback.session_id).single().execute()
+                    
+                    if session.data:
+                        validation_data = {
+                            "organization_id": session.data["organization_id"],
+                            "document_id": None,  # Pas lié à un document spécifique
+                            "validation_type": "info_missing_user_report",
+                            "field_name": "Réponse chat",
+                            "extracted_value": last_response.get("content", "")[:500],
+                            "ai_confidence": last_response.get("certitude_score"),
+                            "ai_comment": f"L'utilisateur indique que l'info n'était pas disponible. Commentaire: {feedback.comment}",
+                            "context_snippet": None,
+                            "status": "pending",
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        }
+                        supabase.table("human_validations").insert(validation_data).execute()
+                        print(f"[FEEDBACK] Validation humaine créée pour info manquante")
+            except Exception as e:
+                print(f"[FEEDBACK] Erreur création validation: {e}")
+        
+        return {
+            "success": True,
+            "message": "Feedback enregistré",
+            "feedback_type": feedback.feedback_type
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/chat/feedback/stats")
+async def get_chat_feedback_stats(organization_id: Optional[str] = None):
+    """Statistiques sur les feedbacks des chats"""
+    try:
+        query = supabase.table("conversation_sessions").select("user_feedback")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.execute()
+        data = result.data or []
+        
+        stats = {
+            "total_sessions": len(data),
+            "satisfied": 0,
+            "not_satisfied": 0,
+            "info_missing": 0,
+            "no_feedback": 0
+        }
+        
+        for s in data:
+            fb = s.get("user_feedback")
+            if fb == "satisfied":
+                stats["satisfied"] += 1
+            elif fb == "not_satisfied":
+                stats["not_satisfied"] += 1
+            elif fb == "info_missing":
+                stats["info_missing"] += 1
+            else:
+                stats["no_feedback"] += 1
+        
+        # Calcul du taux de satisfaction
+        total_with_feedback = stats["satisfied"] + stats["not_satisfied"] + stats["info_missing"]
+        if total_with_feedback > 0:
+            stats["satisfaction_rate"] = round((stats["satisfied"] / total_with_feedback) * 100, 1)
+        else:
+            stats["satisfaction_rate"] = None
+        
+        return stats
+        
+    except Exception as e:
+        return {"error": str(e)}
 
 
 async def process_pending_batch():

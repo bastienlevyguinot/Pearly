@@ -638,6 +638,11 @@
                 <i class="fas fa-history"></i>
                 Sessions
             </div>
+            <div class="nav-link" onclick="showSection('human-validation')">
+                <i class="fas fa-user-check"></i>
+                Validation Humaine
+                <span class="badge bg-danger" id="validation-badge">0</span>
+            </div>
         </div>
     </div>
     
@@ -1303,6 +1308,107 @@
             </div>
         </div>
         
+        <!-- VALIDATION HUMAINE -->
+        <div id="section-human-validation" class="content-section">
+            <div class="page-header">
+                <h1>👤 Validation Humaine</h1>
+                <button class="btn btn-outline-primary btn-refresh" onclick="loadHumanValidations()">
+                    <i class="fas fa-sync-alt"></i> Actualiser
+                </button>
+            </div>
+            
+            <div class="alert alert-info mb-4">
+                <i class="fas fa-info-circle"></i>
+                <strong>À quoi sert cette page ?</strong>
+                Cette section regroupe les cas où l'IA a besoin d'une validation humaine :
+                <ul class="mb-0 mt-2">
+                    <li><strong>Information manquante:</strong> L'IA n'a pas trouvé certaines informations dans les documents</li>
+                    <li><strong>Extraction ambiguë:</strong> L'IA n'est pas sûre de l'interprétation d'une donnée</li>
+                    <li><strong>Retour utilisateur:</strong> Un utilisateur a signalé que l'IA n'avait pas l'information</li>
+                </ul>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon" style="background: #fff3cd;">
+                            <i class="fas fa-clock" style="color: #856404;"></i>
+                        </div>
+                        <div class="value" id="validation-pending-count">0</div>
+                        <div class="label">En attente</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon" style="background: #d4edda;">
+                            <i class="fas fa-check" style="color: #155724;"></i>
+                        </div>
+                        <div class="value" id="validation-validated-count">0</div>
+                        <div class="label">Validés</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon" style="background: #f8d7da;">
+                            <i class="fas fa-times" style="color: #721c24;"></i>
+                        </div>
+                        <div class="value" id="validation-rejected-count">0</div>
+                        <div class="label">Rejetés</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="icon" style="background: #cce5ff;">
+                            <i class="fas fa-edit" style="color: #004085;"></i>
+                        </div>
+                        <div class="value" id="validation-corrected-count">0</div>
+                        <div class="label">Corrigés</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-bar">
+                <label><i class="fas fa-filter"></i> Statut:</label>
+                <select class="form-select" id="validation-status-filter" onchange="loadHumanValidations()">
+                    <option value="">Tous</option>
+                    <option value="pending" selected>En attente</option>
+                    <option value="validated">Validé</option>
+                    <option value="rejected">Rejeté</option>
+                    <option value="corrected">Corrigé</option>
+                </select>
+                <label><i class="fas fa-tag"></i> Type:</label>
+                <select class="form-select" id="validation-type-filter" onchange="loadHumanValidations()">
+                    <option value="">Tous types</option>
+                    <option value="missing_info">Info manquante</option>
+                    <option value="ambiguous_extraction">Extraction ambiguë</option>
+                    <option value="verification_needed">Vérification requise</option>
+                    <option value="info_missing_user_report">Signalement utilisateur</option>
+                </select>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <table class="table" id="validations-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Document</th>
+                                <th>Champ</th>
+                                <th>Valeur extraite</th>
+                                <th>Confiance IA</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="validations-tbody">
+                            <tr><td colspan="8" class="text-center text-muted">Chargement...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
     </div>
     
     <!-- Modals -->
@@ -1577,6 +1683,7 @@
                 case 'pipelines': loadPipelines(); break;
                 case 'sessions': loadSessions(); break;
                 case 'chat': loadChatOrgs(); break;
+                case 'human-validation': loadHumanValidations(); break;
             }
         }
         
@@ -2910,6 +3017,8 @@
                                 </div>
                             </div>
                         ` : ''}
+                        
+                        ${addFeedbackButtons(currentSessionId)}
                     </div>
                 `;
                 
@@ -3087,6 +3196,212 @@
             });
             
             document.getElementById('opa-details-summary').innerHTML = detailsHtml;
+        }
+        
+        // =====================================================================
+        // HUMAN VALIDATION
+        // =====================================================================
+        async function loadHumanValidations() {
+            const statusFilter = document.getElementById('validation-status-filter')?.value || 'pending';
+            const typeFilter = document.getElementById('validation-type-filter')?.value || '';
+            
+            try {
+                // Load stats first
+                const statsRes = await fetch(`${API_BASE}/human-validations/stats`);
+                const stats = await statsRes.json();
+                
+                document.getElementById('validation-pending-count').textContent = stats.by_status?.pending || 0;
+                document.getElementById('validation-validated-count').textContent = stats.by_status?.validated || 0;
+                document.getElementById('validation-rejected-count').textContent = stats.by_status?.rejected || 0;
+                document.getElementById('validation-corrected-count').textContent = stats.by_status?.corrected || 0;
+                document.getElementById('validation-badge').textContent = stats.by_status?.pending || 0;
+                
+                // Load validations list
+                let url = `${API_BASE}/human-validations?`;
+                if (statusFilter) url += `status=${statusFilter}&`;
+                if (typeFilter) url += `type=${typeFilter}`;
+                
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                const tbody = document.getElementById('validations-tbody');
+                
+                if (!data.validations || data.validations.length === 0) {
+                    tbody.innerHTML = `
+                        <tr><td colspan="8" class="text-center text-muted">
+                            <i class="fas fa-check-circle text-success"></i> Aucune validation en attente
+                        </td></tr>
+                    `;
+                    return;
+                }
+                
+                tbody.innerHTML = data.validations.map(v => {
+                    const typeLabels = {
+                        'missing_info': '<span class="badge bg-warning">Info manquante</span>',
+                        'ambiguous_extraction': '<span class="badge bg-info">Ambigu</span>',
+                        'verification_needed': '<span class="badge bg-primary">Vérification</span>',
+                        'info_missing_user_report': '<span class="badge bg-danger">Signalement</span>'
+                    };
+                    const statusLabels = {
+                        'pending': '<span class="badge badge-status badge-pending">En attente</span>',
+                        'validated': '<span class="badge badge-status badge-completed">Validé</span>',
+                        'rejected': '<span class="badge badge-status badge-failed">Rejeté</span>',
+                        'corrected': '<span class="badge badge-status badge-running">Corrigé</span>'
+                    };
+                    
+                    return `
+                        <tr>
+                            <td><small>${new Date(v.created_at).toLocaleString('fr-FR')}</small></td>
+                            <td>${typeLabels[v.validation_type] || v.validation_type}</td>
+                            <td><small>${v.document_name || '-'}</small></td>
+                            <td><strong>${v.field_name || '-'}</strong></td>
+                            <td><small class="text-muted">${(v.extracted_value || '').substring(0, 50)}${(v.extracted_value || '').length > 50 ? '...' : ''}</small></td>
+                            <td>${v.ai_confidence ? `<span class="badge ${v.ai_confidence > 0.7 ? 'bg-success' : v.ai_confidence > 0.4 ? 'bg-warning' : 'bg-danger'}">${(v.ai_confidence * 100).toFixed(0)}%</span>` : '-'}</td>
+                            <td>${statusLabels[v.status] || v.status}</td>
+                            <td>
+                                ${v.status === 'pending' ? `
+                                    <button class="btn btn-sm btn-success me-1" onclick="validateHumanValidation('${v.id}', 'validated')" title="Valider">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-warning me-1" onclick="showCorrectionModal('${v.id}')" title="Corriger">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="validateHumanValidation('${v.id}', 'rejected')" title="Rejeter">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                ` : `
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="viewValidationDetails('${v.id}')" title="Détails">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                `}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+                
+            } catch(e) {
+                console.error('Error loading human validations:', e);
+                document.getElementById('validations-tbody').innerHTML = `
+                    <tr><td colspan="8" class="text-center text-danger">Erreur: ${e.message}</td></tr>
+                `;
+            }
+        }
+        
+        async function validateHumanValidation(validationId, newStatus) {
+            const comment = newStatus === 'rejected' ? prompt('Commentaire de rejet (optionnel):') : null;
+            
+            try {
+                const res = await fetch(`${API_BASE}/human-validations/${validationId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        status: newStatus,
+                        validator_comment: comment
+                    })
+                });
+                
+                if (res.ok) {
+                    loadHumanValidations();
+                } else {
+                    alert('Erreur lors de la mise à jour');
+                }
+            } catch(e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        function showCorrectionModal(validationId) {
+            const newValue = prompt('Valeur corrigée:');
+            if (newValue !== null) {
+                const comment = prompt('Commentaire de correction (optionnel):');
+                validateWithCorrection(validationId, newValue, comment);
+            }
+        }
+        
+        async function validateWithCorrection(validationId, correctedValue, comment) {
+            try {
+                const res = await fetch(`${API_BASE}/human-validations/${validationId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        status: 'corrected',
+                        validated_value: correctedValue,
+                        validator_comment: comment
+                    })
+                });
+                
+                if (res.ok) {
+                    loadHumanValidations();
+                } else {
+                    alert('Erreur lors de la mise à jour');
+                }
+            } catch(e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        // =====================================================================
+        // CHAT FEEDBACK
+        // =====================================================================
+        async function submitChatFeedback(feedbackType, sessionId) {
+            let comment = null;
+            let aiHadInfo = null;
+            
+            if (feedbackType === 'negative') {
+                const reason = prompt('Qu\'est-ce qui n\'allait pas avec la réponse?');
+                comment = reason;
+            }
+            
+            if (feedbackType === 'no_info') {
+                aiHadInfo = false;
+                comment = prompt('Quelle information manquait?');
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE}/chat/feedback`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId || currentSessionId,
+                        feedback_type: feedbackType,
+                        comment: comment,
+                        ai_had_info: aiHadInfo
+                    })
+                });
+                
+                if (res.ok) {
+                    // Update the feedback buttons to show submitted state
+                    const feedbackDiv = document.getElementById('feedback-buttons-' + (sessionId || currentSessionId));
+                    if (feedbackDiv) {
+                        const feedbackLabels = {
+                            'positive': '✅ Merci pour votre retour positif!',
+                            'negative': '📝 Merci, nous améliorerons nos réponses.',
+                            'no_info': '📋 Signalement enregistré pour validation humaine.'
+                        };
+                        feedbackDiv.innerHTML = `<small class="text-success">${feedbackLabels[feedbackType] || 'Feedback enregistré'}</small>`;
+                    }
+                }
+            } catch(e) {
+                console.error('Feedback error:', e);
+            }
+        }
+        
+        // Function to add feedback buttons after bot response
+        function addFeedbackButtons(sessionId) {
+            return `
+                <div id="feedback-buttons-${sessionId}" class="mt-2 pt-2 border-top">
+                    <small class="text-muted me-2">Cette réponse vous a-t-elle aidé?</small>
+                    <button class="btn btn-sm btn-outline-success me-1" onclick="submitChatFeedback('positive', '${sessionId}')" title="Oui, utile">
+                        <i class="fas fa-thumbs-up"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger me-1" onclick="submitChatFeedback('negative', '${sessionId}')" title="Non, pas utile">
+                        <i class="fas fa-thumbs-down"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="submitChatFeedback('no_info', '${sessionId}')" title="L'info n'était pas disponible">
+                        <i class="fas fa-question-circle"></i> Info manquante
+                    </button>
+                </div>
+            `;
         }
         
         function resetChat() {
