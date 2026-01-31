@@ -1,5 +1,0 @@
-networkx>=3.2
-# PDF text extraction (recommended for ingesting the Corpus_Offres-Produits_AGRICA PDFs)
-pypdf>=4.0.0
-# Excel parsing (optional; used if you want to ingest Questions_clients_AGRICA.xlsx)
-openpyxl>=3.1.2
