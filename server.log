@@ -1,0 +1,61 @@
+/Users/evanmse/Documents/Github/Hack-In-Saclay---Conseiller-en-Assurance-virtuelle/admin/app.py:60: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+INFO:     Started server process [84659]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+[STARTUP] Initialisation du serveur...
+[STARTUP] Aucun job en attente
+INFO:     127.0.0.1:53235 - "GET /api/organizations HTTP/1.1" 200 OK
+Storage endpoint URL should have a trailing slash.
+[ORG] Created S3 folder for org bd70d7d8-7804-4ea3-bc14-4f5e4a7b4597
+INFO:     127.0.0.1:53247 - "POST /api/organizations HTTP/1.1" 200 OK
+[ORG] Permanent deletion of org bd70d7d8-7804-4ea3-bc14-4f5e4a7b4597
+[ORG] Deleted 1 files from S3
+[ORG] Cleaned guarantees
+[ORG] Cleaned pipeline_jobs
+[ORG] Cleaned kg_edges
+[ORG] Cleaned kg_nodes
+[ORG] Cleaned decision_tree_nodes
+[ORG] Cleaned documents
+[ORG] Cleaned conversation_sessions
+[ORG] Cleaned users
+[ORG] Organization bd70d7d8-7804-4ea3-bc14-4f5e4a7b4597 permanently deleted
+INFO:     127.0.0.1:53267 - "DELETE /api/organizations/bd70d7d8-7804-4ea3-bc14-4f5e4a7b4597?permanent=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53293 - "GET /api/organizations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53472 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/knowledge-graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/decision-tree?_t=1769890662177 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/pipelines HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/pipelines/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/organizations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/dashboard/recent-sessions?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53809 - "GET /api/dashboard/recent-users?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54014 - "GET /api/organizations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54073 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54073 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54073 - "GET /api/dashboard/recent-sessions?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54073 - "GET /api/dashboard/recent-users?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54073 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54160 - "GET /api/knowledge-graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "GET /api/decision-tree?_t=1769890843845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54160 - "GET /api/pipelines HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "GET /api/pipelines/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54160 - "GET /api/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54246 - "GET /api/organizations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54248 - "GET /api/users HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [84659]
