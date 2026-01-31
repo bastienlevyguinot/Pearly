@@ -341,6 +341,16 @@ async def root():
     return FileResponse(Path(__file__).parent / "templates" / "index.html")
 
 
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for Railway"""
+    return {
+        "status": "healthy",
+        "supabase": "connected" if SUPABASE_URL else "not_configured",
+        "llm": "available" if LLM_AVAILABLE else "unavailable"
+    }
+
+
 @app.get("/visualization.html", response_class=HTMLResponse)
 async def visualization():
     viz_path = Path(__file__).parent.parent / "visualization.html"
