@@ -76,12 +76,16 @@ COMMENT ON COLUMN human_validations.context_snippet IS 'Extrait du document où 
 -- Activer RLS si pas déjà fait
 ALTER TABLE human_validations ENABLE ROW LEVEL SECURITY;
 
+-- Supprimer les policies existantes avant de les recréer
+DROP POLICY IF EXISTS "Admins can manage all validations" ON human_validations;
+DROP POLICY IF EXISTS "Users can view own org validations" ON human_validations;
+
 -- Policy pour les admins (accès complet)
-CREATE POLICY IF NOT EXISTS "Admins can manage all validations" ON human_validations
+CREATE POLICY "Admins can manage all validations" ON human_validations
     FOR ALL USING (true);
 
 -- Policy pour les utilisateurs de l'organisation
-CREATE POLICY IF NOT EXISTS "Users can view own org validations" ON human_validations
+CREATE POLICY "Users can view own org validations" ON human_validations
     FOR SELECT USING (
         organization_id IN (
             SELECT organization_id FROM users WHERE id = auth.uid()
