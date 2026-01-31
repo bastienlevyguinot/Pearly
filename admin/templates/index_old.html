@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 AGRICA Admin Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c5e1a;
+            --primary-dark: #1e4012;
+            --secondary: #4a8c2a;
+            --accent: #8bc34a;
+            --bg-light: #f8faf6;
+            --sidebar-width: 260px;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-light);
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .sidebar-header h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+        
+        .sidebar-header small {
+            opacity: 0.7;
+            font-size: 0.8em;
+        }
+        
+        .nav-section {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-section-title {
+            padding: 5px 20px;
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .nav-link i {
+            width: 24px;
+            margin-right: 12px;
+            text-align: center;
+        }
+        
+        .nav-link .badge {
+            margin-left: auto;
+            font-size: 0.7em;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 20px 30px;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .page-header h1 {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .value {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        /* Tables */
+        .table {
+            margin: 0;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-top: none;
+        }
+        
+        .table td {
+            vertical-align: middle;
+        }
+        
+        /* Badges */
+        .badge-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8em;
+        }
+        
+        .badge-active { background: #d4edda; color: #155724; }
+        .badge-pending { background: #fff3cd; color: #856404; }
+        .badge-completed { background: #cce5ff; color: #004085; }
+        .badge-error { background: #f8d7da; color: #721c24; }
+        
+        /* Chat Container */
+        .chat-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        
+        .chat-messages {
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .chat-bubble {
+            padding: 18px 22px;
+            margin: 12px 0;
+            border-radius: 18px;
+            max-width: 90%;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .bot-bubble h2, .bot-bubble h3 { 
+            color: white; 
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 8px;
+        }
+        
+        .bot-bubble table { 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        .bot-bubble th, .bot-bubble td { 
+            border-color: rgba(255,255,255,0.2) !important; 
+            padding: 8px 12px; 
+        }
+        
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 14px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            background: white;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        /* Session Card */
+        .session-card {
+            border-left: 4px solid var(--primary);
+            transition: all 0.2s;
+        }
+        
+        .session-card:hover {
+            border-left-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 16px;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Form */
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 12px 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 94, 26, 0.1);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        /* Hidden Sections */
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="fas fa-seedling"></i> AGRICA</h4>
+            <small>Admin Platform v2.0</small>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Principal</div>
+            <a class="nav-link active" data-section="dashboard">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Gestion</div>
+            <a class="nav-link" data-section="organizations">
+                <i class="fas fa-building"></i> Organisations
+                <span class="badge bg-primary" id="org-count">-</span>
+            </a>
+            <a class="nav-link" data-section="users">
+                <i class="fas fa-users"></i> Utilisateurs
+                <span class="badge bg-primary" id="user-count">-</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Conseiller Virtuel</div>
+            <a class="nav-link" data-section="chat-test">
+                <i class="fas fa-comments"></i> Test Chat (Assuré)
+            </a>
+            <a class="nav-link" data-section="sessions">
+                <i class="fas fa-history"></i> Sessions
+                <span class="badge bg-info" id="session-count">-</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Pipeline</div>
+            <a class="nav-link" data-section="documents">
+                <i class="fas fa-file-pdf"></i> Documents
+            </a>
+            <a class="nav-link" data-section="pipelines">
+                <i class="fas fa-cogs"></i> Jobs Pipeline
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Knowledge Base</div>
+            <a class="nav-link" data-section="knowledge-graph">
+                <i class="fas fa-project-diagram"></i> Knowledge Graph
+            </a>
+            <a class="nav-link" data-section="decision-tree">
+                <i class="fas fa-sitemap"></i> Decision Tree
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- DASHBOARD -->
+        <section id="section-dashboard" class="section active">
+            <div class="page-header">
+                <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+                <button class="btn btn-outline-primary btn-sm" onclick="loadDashboard()">
+                    <i class="fas fa-sync"></i> Actualiser
+                </button>
+            </div>
+            
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(44,94,26,0.1); color: var(--primary);">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="value" id="stat-orgs">-</div>
+                    <div class="label">Organisations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(52,152,219,0.1); color: #3498db;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="value" id="stat-users">-</div>
+                    <div class="label">Utilisateurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(155,89,182,0.1); color: #9b59b6;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="value" id="stat-docs">-</div>
+                    <div class="label">Documents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(46,204,113,0.1); color: #2ecc71;">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="value" id="stat-sessions">-</div>
+                    <div class="label">Sessions Chat</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(241,196,15,0.1); color: #f1c40f;">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="value" id="stat-kg-nodes">-</div>
+                    <div class="label">Nœuds KG</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon" style="background: rgba(231,76,60,0.1); color: #e74c3c;">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="value" id="stat-dt-nodes">-</div>
+                    <div class="label">Nœuds DT</div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-clock"></i> Sessions Récentes
+                        </div>
+                        <div class="card-body" id="recent-sessions">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-building"></i> Organisations
+                        </div>
+                        <div class="card-body" id="recent-orgs">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ORGANISATIONS -->
+        <section id="section-organizations" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-building"></i> Organisations</h1>
+                <button class="btn btn-primary" onclick="showOrgModal()">
+                    <i class="fas fa-plus"></i> Nouvelle Organisation
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <table class="table table-hover" id="orgs-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Slug</th>
+                                <th>Utilisateurs</th>
+                                <th>Documents</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- UTILISATEURS -->
+        <section id="section-users" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-users"></i> Utilisateurs</h1>
+                <button class="btn btn-primary" onclick="showUserModal()">
+                    <i class="fas fa-plus"></i> Nouvel Utilisateur
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <select class="form-select" id="user-org-filter" style="max-width: 300px;">
+                            <option value="">Toutes les organisations</option>
+                        </select>
+                    </div>
+                    <table class="table table-hover" id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Nom</th>
+                                <th>Organisation</th>
+                                <th>Rôle</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CHAT TEST -->
+        <section id="section-chat-test" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-comments"></i> Test Chat (Vue Assuré)</h1>
+                <div>
+                    <select class="form-select form-select-sm d-inline-block" id="chat-org-select" style="width: 200px;">
+                        <option value="">Sélectionner une organisation</option>
+                    </select>
+                    <button class="btn btn-outline-primary btn-sm ms-2" onclick="resetChat()">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-container">
+                <div class="text-center mb-3">
+                    <img src="https://www.agrica.com/assets/img/logo-agrica.svg" alt="AGRICA" style="height: 35px;" onerror="this.style.display='none'">
+                    <h5 class="mt-2"><i class="fas fa-robot"></i> Conseiller Virtuel AGRICA</h5>
+                </div>
+                <div id="chat-messages" class="chat-messages"></div>
+                <div id="chat-options" class="mt-3"></div>
+            </div>
+        </section>
+        
+        <!-- SESSIONS -->
+        <section id="section-sessions" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-history"></i> Sessions (Vue Assureur)</h1>
+                <div>
+                    <select class="form-select form-select-sm d-inline-block" id="session-org-filter" style="width: 200px;">
+                        <option value="">Toutes les organisations</option>
+                    </select>
+                    <select class="form-select form-select-sm d-inline-block ms-2" id="session-status-filter" style="width: 150px;">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Terminée</option>
+                        <option value="escalated">Escaladée</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row mb-4" id="session-stats">
+                <!-- Stats chargées dynamiquement -->
+            </div>
+            
+            <div class="card">
+                <div class="card-body" id="sessions-list">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DOCUMENTS -->
+        <section id="section-documents" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-file-pdf"></i> Documents</h1>
+                <button class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Importer
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body" id="documents-list">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PIPELINES -->
+        <section id="section-pipelines" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-cogs"></i> Jobs Pipeline</h1>
+            </div>
+            
+            <div class="row mb-4" id="pipeline-stats">
+                <!-- Stats -->
+            </div>
+            
+            <div class="card">
+                <div class="card-body" id="pipelines-list">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- KNOWLEDGE GRAPH -->
+        <section id="section-knowledge-graph" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-project-diagram"></i> Knowledge Graph</h1>
+                <a href="/visualization.html" target="_blank" class="btn btn-outline-primary">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir Visualisation
+                </a>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <iframe src="/visualization.html#kg-tab" style="width: 100%; height: 600px; border: none; border-radius: 8px;"></iframe>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DECISION TREE -->
+        <section id="section-decision-tree" class="section">
+            <div class="page-header">
+                <h1><i class="fas fa-sitemap"></i> Decision Tree</h1>
+                <a href="/visualization.html" target="_blank" class="btn btn-outline-primary">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir Visualisation
+                </a>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <iframe src="/visualization.html#dt-tab" style="width: 100%; height: 600px; border: none; border-radius: 8px;"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal Organisation -->
+    <div class="modal fade" id="orgModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-building"></i> <span id="org-modal-title">Nouvelle Organisation</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="org-form">
+                        <input type="hidden" id="org-id">
+                        <div class="mb-3">
+                            <label class="form-label">Nom *</label>
+                            <input type="text" class="form-control" id="org-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Slug *</label>
+                            <input type="text" class="form-control" id="org-slug" required placeholder="mon-organisation">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="org-description" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Couleur principale</label>
+                            <input type="color" class="form-control form-control-color" id="org-color" value="#2c5e1a">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveOrganization()">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Utilisateur -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user"></i> <span id="user-modal-title">Nouvel Utilisateur</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="user-form">
+                        <input type="hidden" id="user-id">
+                        <div class="mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="user-email" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" class="form-control" id="user-firstname">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom</label>
+                                <input type="text" class="form-control" id="user-lastname">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Organisation *</label>
+                            <select class="form-select" id="user-org" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rôle *</label>
+                            <select class="form-select" id="user-role" required>
+                                <option value="assure">Assuré</option>
+                                <option value="assureur">Assureur</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUser()">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Session Details -->
+    <div class="modal fade" id="sessionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-comments"></i> Détails de la Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="session-details">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // =================================================================
+        // Configuration
+        // =================================================================
+        const API_BASE = '';
+        let organizations = [];
+        let currentChatSession = null;
+        let decisionTree = {};
+        
+        // =================================================================
+        // Navigation
+        // =================================================================
+        document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                showSection(section);
+            });
+        });
+        
+        function showSection(section) {
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`[data-section="${section}"]`)?.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`section-${section}`)?.classList.add('active');
+            
+            // Load section data
+            switch(section) {
+                case 'dashboard': loadDashboard(); break;
+                case 'organizations': loadOrganizations(); break;
+                case 'users': loadUsers(); break;
+                case 'chat-test': initChat(); break;
+                case 'sessions': loadSessions(); break;
+                case 'documents': loadDocuments(); break;
+                case 'pipelines': loadPipelines(); break;
+            }
+        }
+        
+        // =================================================================
+        // Dashboard
+        // =================================================================
+        async function loadDashboard() {
+            try {
+                const res = await fetch(`${API_BASE}/api/dashboard/stats`);
+                const data = await res.json();
+                
+                document.getElementById('stat-orgs').textContent = data.organizations || 0;
+                document.getElementById('stat-users').textContent = data.users || 0;
+                document.getElementById('stat-docs').textContent = data.documents || 0;
+                document.getElementById('stat-sessions').textContent = data.sessions || 0;
+                document.getElementById('stat-kg-nodes').textContent = data.knowledge_graph?.nodes || 0;
+                document.getElementById('stat-dt-nodes').textContent = data.decision_tree_nodes || 0;
+                
+                // Update badges
+                document.getElementById('org-count').textContent = data.organizations || 0;
+                document.getElementById('user-count').textContent = data.users || 0;
+                document.getElementById('session-count').textContent = data.sessions || 0;
+                
+                // Load recent data
+                loadRecentOrgs();
+                loadRecentSessions();
+            } catch (e) {
+                console.error('Dashboard error:', e);
+            }
+        }
+        
+        async function loadRecentOrgs() {
+            try {
+                const res = await fetch(`${API_BASE}/api/organizations`);
+                const data = await res.json();
+                organizations = data.organizations || [];
+                
+                let html = '<div class="list-group list-group-flush">';
+                organizations.slice(0, 5).forEach(org => {
+                    html += `
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>${org.name}</strong>
+                                <small class="text-muted d-block">${org.slug}</small>
+                            </div>
+                            <span class="badge ${org.is_active ? 'badge-active' : 'badge-error'}">${org.is_active ? 'Actif' : 'Inactif'}</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                document.getElementById('recent-orgs').innerHTML = html || '<div class="empty-state"><i class="fas fa-building"></i><p>Aucune organisation</p></div>';
+            } catch (e) {
+                document.getElementById('recent-orgs').innerHTML = '<div class="text-danger">Erreur de chargement</div>';
+            }
+        }
+        
+        async function loadRecentSessions() {
+            try {
+                const res = await fetch(`${API_BASE}/api/sessions?limit=5`);
+                const data = await res.json();
+                
+                let html = '<div class="list-group list-group-flush">';
+                if (data.sessions?.length) {
+                    data.sessions.forEach(s => {
+                        const date = new Date(s.started_at).toLocaleString('fr-FR');
+                        html += `
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">${date}</small>
+                                    <span class="badge badge-${s.status === 'active' ? 'active' : 'completed'}">${s.status}</span>
+                                </div>
+                                <div class="mt-1">
+                                    <small>${s.users?.email || 'Anonyme'} - ${s.organizations?.name || '-'}</small>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html += '<div class="empty-state"><i class="fas fa-comments"></i><p>Aucune session</p></div>';
+                }
+                html += '</div>';
+                document.getElementById('recent-sessions').innerHTML = html;
+            } catch (e) {
+                document.getElementById('recent-sessions').innerHTML = '<div class="text-danger">Erreur de chargement</div>';
+            }
+        }
+        
+        // =================================================================
+        // Organizations
+        // =================================================================
+        async function loadOrganizations() {
+            try {
+                const res = await fetch(`${API_BASE}/api/organizations`);
+                const data = await res.json();
+                organizations = data.organizations || [];
+                
+                const tbody = document.querySelector('#orgs-table tbody');
+                tbody.innerHTML = '';
+                
+                organizations.forEach(org => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><strong>${org.name}</strong></td>
+                            <td><code>${org.slug}</code></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="badge badge-${org.is_active ? 'active' : 'error'}">${org.is_active ? 'Actif' : 'Inactif'}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" onclick="editOrg('${org.id}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteOrg('${org.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                updateOrgSelects();
+            } catch (e) {
+                console.error('Orgs error:', e);
+            }
+        }
+        
+        function updateOrgSelects() {
+            const selects = ['user-org', 'chat-org-select', 'user-org-filter', 'session-org-filter'];
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (!select) return;
+                
+                const currentValue = select.value;
+                const isFilter = id.includes('filter') || id.includes('select');
+                
+                select.innerHTML = isFilter ? '<option value="">Toutes / Sélectionner</option>' : '';
+                organizations.forEach(org => {
+                    select.innerHTML += `<option value="${org.id}">${org.name}</option>`;
+                });
+                
+                if (currentValue) select.value = currentValue;
+            });
+        }
+        
+        function showOrgModal(org = null) {
+            document.getElementById('org-modal-title').textContent = org ? 'Modifier Organisation' : 'Nouvelle Organisation';
+            document.getElementById('org-id').value = org?.id || '';
+            document.getElementById('org-name').value = org?.name || '';
+            document.getElementById('org-slug').value = org?.slug || '';
+            document.getElementById('org-description').value = org?.description || '';
+            document.getElementById('org-color').value = org?.primary_color || '#2c5e1a';
+            
+            new bootstrap.Modal(document.getElementById('orgModal')).show();
+        }
+        
+        async function saveOrganization() {
+            const id = document.getElementById('org-id').value;
+            const data = {
+                name: document.getElementById('org-name').value,
+                slug: document.getElementById('org-slug').value,
+                description: document.getElementById('org-description').value,
+                primary_color: document.getElementById('org-color').value
+            };
+            
+            try {
+                const url = id ? `${API_BASE}/api/organizations/${id}` : `${API_BASE}/api/organizations`;
+                const method = id ? 'PUT' : 'POST';
+                
+                await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                bootstrap.Modal.getInstance(document.getElementById('orgModal')).hide();
+                loadOrganizations();
+                loadDashboard();
+            } catch (e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        function editOrg(id) {
+            const org = organizations.find(o => o.id === id);
+            if (org) showOrgModal(org);
+        }
+        
+        async function deleteOrg(id) {
+            if (!confirm('Désactiver cette organisation ?')) return;
+            try {
+                await fetch(`${API_BASE}/api/organizations/${id}`, { method: 'DELETE' });
+                loadOrganizations();
+            } catch (e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        // =================================================================
+        // Users
+        // =================================================================
+        async function loadUsers() {
+            const orgFilter = document.getElementById('user-org-filter')?.value;
+            try {
+                const url = orgFilter ? `${API_BASE}/api/users?organization_id=${orgFilter}` : `${API_BASE}/api/users`;
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                const tbody = document.querySelector('#users-table tbody');
+                tbody.innerHTML = '';
+                
+                (data.users || []).forEach(user => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${user.email}</td>
+                            <td>${user.first_name || ''} ${user.last_name || ''}</td>
+                            <td>${user.organizations?.name || '-'}</td>
+                            <td><span class="badge bg-secondary">${user.role}</span></td>
+                            <td><span class="badge badge-${user.is_active ? 'active' : 'error'}">${user.is_active ? 'Actif' : 'Inactif'}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" onclick="editUser('${user.id}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) {
+                console.error('Users error:', e);
+            }
+        }
+        
+        function showUserModal(user = null) {
+            document.getElementById('user-modal-title').textContent = user ? 'Modifier Utilisateur' : 'Nouvel Utilisateur';
+            document.getElementById('user-id').value = user?.id || '';
+            document.getElementById('user-email').value = user?.email || '';
+            document.getElementById('user-firstname').value = user?.first_name || '';
+            document.getElementById('user-lastname').value = user?.last_name || '';
+            document.getElementById('user-org').value = user?.organization_id || '';
+            document.getElementById('user-role').value = user?.role || 'assure';
+            
+            new bootstrap.Modal(document.getElementById('userModal')).show();
+        }
+        
+        async function saveUser() {
+            const id = document.getElementById('user-id').value;
+            const data = {
+                email: document.getElementById('user-email').value,
+                first_name: document.getElementById('user-firstname').value,
+                last_name: document.getElementById('user-lastname').value,
+                organization_id: document.getElementById('user-org').value,
+                role: document.getElementById('user-role').value
+            };
+            
+            try {
+                const url = id ? `${API_BASE}/api/users/${id}` : `${API_BASE}/api/users`;
+                const method = id ? 'PUT' : 'POST';
+                
+                await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+                loadUsers();
+            } catch (e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        // =================================================================
+        // Chat Test
+        // =================================================================
+        async function initChat() {
+            // Load decision tree
+            try {
+                const res = await fetch(`${API_BASE}/api/chat/tree`);
+                const data = await res.json();
+                decisionTree = data.tree || {};
+            } catch (e) {
+                console.error('Chat tree error:', e);
+            }
+            
+            resetChat();
+        }
+        
+        function resetChat() {
+            currentChatSession = null;
+            renderChatNode('root');
+        }
+        
+        function renderChatNode(nodeId) {
+            const node = decisionTree[nodeId];
+            if (!node) {
+                document.getElementById('chat-messages').innerHTML = '<div class="alert alert-warning">Nœud non trouvé</div>';
+                return;
+            }
+            
+            const content = node.question || node.answer || '';
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="chat-bubble bot-bubble">${marked.parse(content)}</div>
+            `;
+            
+            let optionsHtml = '';
+            if (node.options?.length) {
+                node.options.forEach(opt => {
+                    optionsHtml += `
+                        <button class="option-btn" onclick="selectChatOption('${opt.next}')">
+                            ${opt.label}
+                        </button>
+                    `;
+                });
+            }
+            document.getElementById('chat-options').innerHTML = optionsHtml;
+            
+            // Scroll to bottom
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+        }
+        
+        function selectChatOption(nextId) {
+            renderChatNode(nextId);
+        }
+        
+        // =================================================================
+        // Sessions
+        // =================================================================
+        async function loadSessions() {
+            const orgFilter = document.getElementById('session-org-filter')?.value;
+            const statusFilter = document.getElementById('session-status-filter')?.value;
+            
+            try {
+                let url = `${API_BASE}/api/sessions?limit=50`;
+                if (orgFilter) url += `&organization_id=${orgFilter}`;
+                if (statusFilter) url += `&status=${statusFilter}`;
+                
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                let html = '';
+                if (data.sessions?.length) {
+                    data.sessions.forEach(s => {
+                        const date = new Date(s.started_at).toLocaleString('fr-FR');
+                        html += `
+                            <div class="card session-card mb-3" onclick="showSessionDetails('${s.id}')" style="cursor: pointer;">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <strong>${s.users?.email || 'Anonyme'}</strong>
+                                            <span class="badge bg-secondary ms-2">${s.organizations?.name || '-'}</span>
+                                        </div>
+                                        <span class="badge badge-${s.status === 'active' ? 'active' : s.status === 'escalated' ? 'error' : 'completed'}">${s.status}</span>
+                                    </div>
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="fas fa-clock"></i> ${date}
+                                        <span class="ms-3"><i class="fas fa-comments"></i> ${s.total_messages || 0} messages</span>
+                                        ${s.user_feedback ? `<span class="ms-3"><i class="fas fa-star"></i> ${s.user_feedback}</span>` : ''}
+                                    </small>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html = '<div class="empty-state"><i class="fas fa-comments"></i><p>Aucune session</p></div>';
+                }
+                document.getElementById('sessions-list').innerHTML = html;
+                
+                // Load stats
+                const statsRes = await fetch(`${API_BASE}/api/sessions/stats${orgFilter ? '?organization_id=' + orgFilter : ''}`);
+                const stats = await statsRes.json();
+                
+                document.getElementById('session-stats').innerHTML = `
+                    <div class="col-md-3">
+                        <div class="card stats-card">
+                            <div class="value">${stats.total || 0}</div>
+                            <div class="label">Total Sessions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card">
+                            <div class="value">${stats.by_status?.active || 0}</div>
+                            <div class="label">Actives</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card">
+                            <div class="value">${stats.by_status?.completed || 0}</div>
+                            <div class="label">Terminées</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card">
+                            <div class="value">${stats.by_feedback?.positive || 0}</div>
+                            <div class="label">Positives</div>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('sessions-list').innerHTML = '<div class="text-danger">Erreur de chargement</div>';
+            }
+        }
+        
+        async function showSessionDetails(sessionId) {
+            const modal = new bootstrap.Modal(document.getElementById('sessionModal'));
+            modal.show();
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/sessions/${sessionId}`);
+                const data = await res.json();
+                
+                let logsHtml = '';
+                (data.logs || []).forEach(log => {
+                    const time = new Date(log.timestamp).toLocaleTimeString('fr-FR');
+                    logsHtml += `
+                        <div class="border-start border-2 ps-3 mb-3">
+                            <small class="text-muted">${time}</small>
+                            <div>${log.content || '-'}</div>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('session-details').innerHTML = `
+                    <div class="mb-4">
+                        <h6>Informations</h6>
+                        <p><strong>Utilisateur:</strong> ${data.session?.users?.email || 'Anonyme'}</p>
+                        <p><strong>Organisation:</strong> ${data.session?.organizations?.name || '-'}</p>
+                        <p><strong>Statut:</strong> <span class="badge badge-${data.session?.status}">${data.session?.status}</span></p>
+                        <p><strong>Messages:</strong> ${data.session?.total_messages || 0}</p>
+                    </div>
+                    <div>
+                        <h6>Historique (${data.total_logs || 0} logs)</h6>
+                        ${logsHtml || '<p class="text-muted">Aucun log</p>'}
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('session-details').innerHTML = '<div class="text-danger">Erreur de chargement</div>';
+            }
+        }
+        
+        // =================================================================
+        // Documents & Pipelines
+        // =================================================================
+        async function loadDocuments() {
+            try {
+                const res = await fetch(`${API_BASE}/api/documents`);
+                const data = await res.json();
+                
+                let html = '<table class="table table-hover"><thead><tr><th>Fichier</th><th>Organisation</th><th>Type</th><th>Statut</th><th>Date</th></tr></thead><tbody>';
+                
+                (data.documents || []).forEach(doc => {
+                    const date = new Date(doc.created_at).toLocaleDateString('fr-FR');
+                    html += `
+                        <tr>
+                            <td><i class="fas fa-file-pdf text-danger"></i> ${doc.filename}</td>
+                            <td>${doc.organizations?.name || '-'}</td>
+                            <td>${doc.document_type || '-'}</td>
+                            <td><span class="badge badge-${doc.pipeline_status === 'completed' ? 'completed' : doc.pipeline_status === 'error' ? 'error' : 'pending'}">${doc.pipeline_status}</span></td>
+                            <td>${date}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('documents-list').innerHTML = data.documents?.length ? html : '<div class="empty-state"><i class="fas fa-file-pdf"></i><p>Aucun document</p></div>';
+            } catch (e) {
+                document.getElementById('documents-list').innerHTML = '<div class="text-danger">Erreur</div>';
+            }
+        }
+        
+        async function loadPipelines() {
+            try {
+                const res = await fetch(`${API_BASE}/api/pipelines`);
+                const data = await res.json();
+                
+                let html = '<table class="table table-hover"><thead><tr><th>Document</th><th>Type</th><th>Statut</th><th>Progression</th><th>Date</th></tr></thead><tbody>';
+                
+                (data.pipelines || []).forEach(p => {
+                    const date = new Date(p.created_at).toLocaleDateString('fr-FR');
+                    html += `
+                        <tr>
+                            <td>${p.documents?.filename || '-'}</td>
+                            <td>${p.job_type}</td>
+                            <td><span class="badge badge-${p.status === 'completed' ? 'completed' : p.status === 'failed' ? 'error' : 'pending'}">${p.status}</span></td>
+                            <td>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" style="width: ${p.progress_percent || 0}%"></div>
+                                </div>
+                            </td>
+                            <td>${date}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('pipelines-list').innerHTML = data.pipelines?.length ? html : '<div class="empty-state"><i class="fas fa-cogs"></i><p>Aucun job</p></div>';
+            } catch (e) {
+                document.getElementById('pipelines-list').innerHTML = '<div class="text-danger">Erreur</div>';
+            }
+        }
+        
+        // =================================================================
+        // Event Listeners
+        // =================================================================
+        document.getElementById('user-org-filter')?.addEventListener('change', loadUsers);
+        document.getElementById('session-org-filter')?.addEventListener('change', loadSessions);
+        document.getElementById('session-status-filter')?.addEventListener('change', loadSessions);
+        
+        // Auto-generate slug from name
+        document.getElementById('org-name')?.addEventListener('input', (e) => {
+            const slug = e.target.value.toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '');
+            document.getElementById('org-slug').value = slug;
+        });
+        
+        // =================================================================
+        // Init
+        // =================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>

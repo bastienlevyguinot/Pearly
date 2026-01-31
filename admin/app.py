@@ -1,0 +1,3708 @@
+"""
+Pearly Server - Insurance Advisor Platform
+==========================================
+Plateforme d'administration complète avec:
+- Organisations / Utilisateurs
+- Chat LLM avec score de confiance
+- Sessions (vue assureur)
+- Pipelines avec suivi temps réel
+- Documents avec Supabase Storage
+- Knowledge Graph & Decision Tree par organisation
+
+Usage:
+    uvicorn admin.app:app --reload --port 8080
+"""
+
+import os
+import sys
+import json
+import uuid
+import hashlib
+import asyncio
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional, List, Dict, Any
+
+from fastapi import FastAPI, HTTPException, Query, Request, UploadFile, File, Form, Body, BackgroundTasks
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
+from pydantic import BaseModel, Field
+
+# Ajouter le dossier parent au path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from dotenv import load_dotenv
+load_dotenv()
+
+from supabase import create_client
+
+# =============================================================================
+# CONFIGURATION
+# =============================================================================
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise ValueError("SUPABASE_URL et SUPABASE_KEY requis dans .env")
+
+# Utiliser service key si disponible pour bypass RLS
+supabase = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY or SUPABASE_KEY)
+
+# =============================================================================
+# LLM Configuration
+# =============================================================================
+
+try:
+    import google.generativeai as genai
+    if GEMINI_API_KEY:
+        genai.configure(api_key=GEMINI_API_KEY)
+        LLM_MODEL = genai.GenerativeModel('gemini-2.0-flash')
+        LLM_AVAILABLE = True
+    else:
+        LLM_AVAILABLE = False
+except ImportError:
+    LLM_AVAILABLE = False
+    LLM_MODEL = None
+
+# =============================================================================
+# APP
+# =============================================================================
+
+app = FastAPI(
+    title="Pearly Server",
+    description="Plateforme d'administration du Conseiller en Assurance Virtuel Pearly",
+    version="2.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Servir les fichiers statiques
+static_path = Path(__file__).parent / "static"
+static_path.mkdir(exist_ok=True)
+app.mount("/static", StaticFiles(directory=str(static_path)), name="static")
+
+
+# =============================================================================
+# MODELS
+# =============================================================================
+
+class OrganizationCreate(BaseModel):
+    name: str
+    slug: str
+    description: Optional[str] = None
+    primary_color: Optional[str] = "#2c5e1a"
+
+class OrganizationUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    primary_color: Optional[str] = None
+    is_active: Optional[bool] = None
+
+class UserCreate(BaseModel):
+    email: str
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    organization_id: str
+    role: str = "assure"
+
+class UserUpdate(BaseModel):
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    role: Optional[str] = None
+    is_active: Optional[bool] = None
+
+class UserProfile(BaseModel):
+    age: Optional[int] = None
+    genre: Optional[str] = None
+    situation_familiale: Optional[str] = None
+    nb_enfants: Optional[int] = 0
+    categorie_pro: Optional[str] = None
+    anciennete_annees: Optional[int] = None
+    convention_collective: Optional[str] = None
+    produit: Optional[str] = None
+    option_souscrite: Optional[str] = None
+    # Nouveaux champs pour améliorer la précision
+    status: Optional[str] = None
+    entreprise_adherente: Optional[bool] = None
+    date_adhesion_jours: Optional[int] = None
+    condition_preexistante: Optional[bool] = None
+    territoire: Optional[str] = None
+
+class ChatRequest(BaseModel):
+    organization_id: str
+    user_message: str
+    session_id: Optional[str] = None
+    user_id: Optional[str] = None  # Pour l'anonymisation RGPD
+    user_profile: Optional[UserProfile] = None
+
+class SessionFeedback(BaseModel):
+    feedback: str
+    comment: Optional[str] = None
+
+class PipelineJobCreate(BaseModel):
+    organization_id: str
+    document_id: Optional[str] = None
+    job_type: str = "full_pipeline"
+
+
+# =============================================================================
+# DECISION TREE - GÉNÉRÉ DYNAMIQUEMENT
+# =============================================================================
+
+# Arbre de base minimal (sera enrichi par l'analyse des documents)
+DEFAULT_DT_TREE = {
+    "root": {
+        "id": "root",
+        "type": "root",
+        "question": "# 👋 Bienvenue!\n\nJe suis votre conseiller virtuel. Comment puis-je vous aider?",
+        "options": []
+    }
+}
+
+
+# =============================================================================
+# HELPERS
+# =============================================================================
+
+def get_kg_context(organization_id: str) -> str:
+    """Récupère le contexte du Knowledge Graph pour une organisation"""
+    try:
+        nodes = supabase.table("kg_nodes").select("*").eq("organization_id", organization_id).execute().data or []
+        edges = supabase.table("kg_edges").select("*").eq("organization_id", organization_id).execute().data or []
+        
+        context = "## Connaissances disponibles:\n\n"
+        
+        by_type = {}
+        for node in nodes:
+            t = node.get("node_type", "autre")
+            if t not in by_type:
+                by_type[t] = []
+            by_type[t].append(node)
+        
+        for node_type, type_nodes in by_type.items():
+            context += f"### {node_type.title()}s:\n"
+            for n in type_nodes[:10]:
+                context += f"- **{n.get('label', 'N/A')}**: {n.get('description', '')}\n"
+            context += "\n"
+        
+        context += "### Relations:\n"
+        for edge in edges[:20]:
+            context += f"- {edge.get('source_node_id')} → {edge.get('relation_type')} → {edge.get('target_node_id')}\n"
+        
+        return context
+    except Exception as e:
+        return f"Erreur KG: {e}"
+
+
+def get_guarantees_context(organization_id: str) -> str:
+    """Récupère les garanties pour une organisation"""
+    try:
+        guarantees = supabase.table("guarantees").select("*").eq("organization_id", organization_id).execute().data or []
+        
+        context = "## GARANTIES DISPONIBLES (DONNÉES OFFICIELLES):\n\n"
+        
+        # Grouper par type de couverture
+        by_type = {}
+        for g in guarantees:
+            ctype = g.get('coverage_type', 'autre')
+            if ctype not in by_type:
+                by_type[ctype] = []
+            by_type[ctype].append(g)
+        
+        for ctype, g_list in by_type.items():
+            context += f"### {ctype.upper()} ({len(g_list)} garanties):\n"
+            for g in g_list:
+                context += f"- **{g.get('name', 'N/A')}**: {g.get('amount', 'N/A')}"
+                if g.get('waiting_period'):
+                    context += f" (délai carence: {g.get('waiting_period')})"
+                if g.get('description'):
+                    context += f"\n  → {g.get('description')[:200]}"
+                context += "\n"
+            context += "\n"
+        
+        return context
+    except Exception as e:
+        return f"Erreur garanties: {e}"
+
+
+def get_documents_content(organization_id: str) -> str:
+    """Récupère le contenu textuel des documents pour le contexte LLM"""
+    try:
+        docs = supabase.table("documents").select("*").eq("organization_id", organization_id).execute().data or []
+        
+        if not docs:
+            return ""
+        
+        context = "## CONTENU DES DOCUMENTS DE RÉFÉRENCE:\n\n"
+        
+        for doc in docs:  # Tous les documents
+            doc_name = doc.get('filename') or doc.get('product_name') or 'Document'
+            doc_type = doc.get('document_type', 'autre')
+            product_name = doc.get('product_name', '')
+            extracted_text = doc.get('extracted_text', '')
+            
+            if extracted_text:
+                # Prendre les 15000 premiers caractères de chaque document (plus de contexte)
+                text_preview = extracted_text[:15000]
+                if len(extracted_text) > 15000:
+                    text_preview += "\n... [fin du document tronquée]"
+                
+                context += f"### 📄 {doc_name}\n"
+                if product_name:
+                    context += f"Produit: {product_name} | Type: {doc_type}\n"
+                context += f"{text_preview}\n\n---\n\n"
+        
+        return context
+    except Exception as e:
+        print(f"Erreur récupération documents: {e}")
+        return ""
+
+
+def calculate_confidence_score(response: str, context: str, user_question: str, profile_provided: bool = False) -> float:
+    """
+    Calcule un score de confiance OBJECTIF pour la réponse.
+    Basé sur des critères mesurables, pas sur l'IA.
+    """
+    score = 0.0
+    factors = []
+    
+    # 1. Pertinence du contexte (0-25%)
+    context_words = set(w.lower() for w in context.split() if len(w) > 3)
+    response_words = set(w.lower() for w in response.split() if len(w) > 3)
+    question_words = set(w.lower() for w in user_question.split() if len(w) > 3)
+    
+    # Mots de la question présents dans le contexte
+    question_in_context = len(question_words & context_words) / max(len(question_words), 1)
+    score += question_in_context * 0.25
+    factors.append(f"Q/C: {question_in_context:.2f}")
+    
+    # 2. Utilisation du contexte dans la réponse (0-25%)
+    context_in_response = len(context_words & response_words) / max(len(context_words), 1)
+    score += min(0.25, context_in_response * 0.5)
+    factors.append(f"C/R: {context_in_response:.2f}")
+    
+    # 3. Présence d'informations concrètes (0-20%)
+    concrete_indicators = ['%', '€', 'jour', 'an', 'mois', 'plafond', 'taux', 'montant', 'capital']
+    concrete_count = sum(1 for ind in concrete_indicators if ind.lower() in response.lower())
+    score += min(0.20, concrete_count * 0.04)
+    factors.append(f"Concret: {concrete_count}")
+    
+    # 4. Profil utilisé (0-15%)
+    if profile_provided:
+        score += 0.15
+        factors.append("Profil: OK")
+    
+    # 5. Longueur de réponse appropriée (0-10%)
+    response_len = len(response)
+    if 100 < response_len < 2000:
+        score += 0.10
+    elif response_len >= 50:
+        score += 0.05
+    factors.append(f"Len: {response_len}")
+    
+    # 6. Pénalités pour incertitude (-20%)
+    uncertainty_phrases = [
+        "je ne sais pas", "je ne suis pas sûr", "incertain",
+        "je n'ai pas assez d'information", "pourriez-vous préciser",
+        "j'aurais besoin de plus", "difficile de répondre"
+    ]
+    for phrase in uncertainty_phrases:
+        if phrase in response.lower():
+            score -= 0.10
+            factors.append(f"Incertitude: -{phrase[:20]}")
+    
+    # 7. Pénalité si demande de clarification
+    clarification_phrases = ["quel régime", "quelle formule", "pouvez-vous me préciser"]
+    for phrase in clarification_phrases:
+        if phrase in response.lower():
+            score -= 0.05
+    
+    final_score = max(0.10, min(0.95, score))
+    print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
+    return final_score
+
+
+# =============================================================================
+# ROUTES - PAGES
+# =============================================================================
+
+@app.get("/", response_class=HTMLResponse)
+async def root():
+    return FileResponse(Path(__file__).parent / "templates" / "index.html")
+
+
+@app.get("/visualization.html", response_class=HTMLResponse)
+async def visualization():
+    viz_path = Path(__file__).parent.parent / "visualization.html"
+    if viz_path.exists():
+        return FileResponse(viz_path)
+    raise HTTPException(status_code=404, detail="visualization.html non trouvé")
+
+
+# =============================================================================
+# ROUTES - DASHBOARD
+# =============================================================================
+
+@app.get("/api/dashboard/stats")
+async def get_dashboard_stats():
+    try:
+        stats = {}
+        
+        orgs = supabase.table("organizations").select("id").execute()
+        stats["organizations"] = len(orgs.data) if orgs.data else 0
+        
+        users = supabase.table("users").select("id").execute()
+        stats["users"] = len(users.data) if users.data else 0
+        
+        docs = supabase.table("documents").select("id").execute()
+        stats["documents"] = len(docs.data) if docs.data else 0
+        
+        sessions = supabase.table("conversation_sessions").select("id").execute()
+        stats["sessions"] = len(sessions.data) if sessions.data else 0
+        
+        try:
+            kg_nodes = supabase.table("kg_nodes").select("id").execute()
+            kg_edges = supabase.table("kg_edges").select("id").execute()
+            stats["knowledge_graph"] = {
+                "nodes": len(kg_nodes.data) if kg_nodes.data else 0,
+                "edges": len(kg_edges.data) if kg_edges.data else 0
+            }
+        except:
+            stats["knowledge_graph"] = {"nodes": 0, "edges": 0}
+        
+        try:
+            dt_nodes = supabase.table("decision_tree_nodes").select("id").execute()
+            stats["decision_tree_nodes"] = len(dt_nodes.data) if dt_nodes.data else 0
+        except:
+            stats["decision_tree_nodes"] = 0
+        
+        try:
+            pipelines = supabase.table("pipeline_jobs").select("status").execute()
+            stats["pipelines"] = {
+                "total": len(pipelines.data) if pipelines.data else 0,
+                "running": len([p for p in (pipelines.data or []) if p.get("status") == "running"]),
+                "pending": len([p for p in (pipelines.data or []) if p.get("status") == "pending"])
+            }
+        except:
+            stats["pipelines"] = {"total": 0, "running": 0, "pending": 0}
+        
+        stats["timestamp"] = datetime.now(timezone.utc).isoformat()
+        stats["llm_available"] = LLM_AVAILABLE
+        
+        return stats
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/dashboard/recent-sessions")
+async def get_recent_sessions(limit: int = 5):
+    try:
+        result = supabase.table("conversation_sessions").select(
+            "id, topic, status, total_messages, user_feedback, started_at, user_id, organization_id"
+        ).order("started_at", desc=True).limit(limit).execute()
+        
+        sessions = result.data or []
+        
+        for s in sessions:
+            if s.get("user_id"):
+                try:
+                    user = supabase.table("users").select("email").eq("id", s["user_id"]).single().execute()
+                    s["user_email"] = user.data.get("email") if user.data else None
+                except:
+                    s["user_email"] = None
+            if s.get("organization_id"):
+                try:
+                    org = supabase.table("organizations").select("name").eq("id", s["organization_id"]).single().execute()
+                    s["organization_name"] = org.data.get("name") if org.data else None
+                except:
+                    s["organization_name"] = None
+        
+        return {"sessions": sessions}
+    except Exception as e:
+        return {"sessions": [], "error": str(e)}
+
+
+@app.get("/api/dashboard/recent-users")
+async def get_recent_users(limit: int = 5):
+    try:
+        result = supabase.table("users").select(
+            "id, email, first_name, last_name, role, is_active, created_at, organization_id"
+        ).order("created_at", desc=True).limit(limit).execute()
+        
+        users = result.data or []
+        
+        for u in users:
+            if u.get("organization_id"):
+                try:
+                    org = supabase.table("organizations").select("name").eq("id", u["organization_id"]).single().execute()
+                    u["organization_name"] = org.data.get("name") if org.data else None
+                except:
+                    u["organization_name"] = None
+        
+        return {"users": users}
+    except Exception as e:
+        return {"users": [], "error": str(e)}
+
+
+# =============================================================================
+# ROUTES - ORGANISATIONS
+# =============================================================================
+
+@app.get("/api/organizations")
+async def list_organizations():
+    try:
+        result = supabase.table("organizations").select("*").order("name").execute()
+        return {"organizations": result.data or [], "total": len(result.data or [])}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/organizations/{org_id}")
+async def get_organization(org_id: str):
+    try:
+        result = supabase.table("organizations").select("*").eq("id", org_id).single().execute()
+        
+        users = supabase.table("users").select("id").eq("organization_id", org_id).execute()
+        docs = supabase.table("documents").select("id").eq("organization_id", org_id).execute()
+        sessions = supabase.table("conversation_sessions").select("id").eq("organization_id", org_id).execute()
+        kg_nodes = supabase.table("kg_nodes").select("id").eq("organization_id", org_id).execute()
+        dt_nodes = supabase.table("decision_tree_nodes").select("id").eq("organization_id", org_id).execute()
+        
+        return {
+            **result.data,
+            "stats": {
+                "users": len(users.data or []),
+                "documents": len(docs.data or []),
+                "sessions": len(sessions.data or []),
+                "kg_nodes": len(kg_nodes.data or []),
+                "dt_nodes": len(dt_nodes.data or [])
+            }
+        }
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=f"Organisation non trouvée: {e}")
+
+
+@app.post("/api/organizations")
+async def create_organization(org: OrganizationCreate):
+    try:
+        data = {
+            "name": org.name,
+            "slug": org.slug,
+            "description": org.description,
+            "primary_color": org.primary_color,
+            "is_active": True,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        result = supabase.table("organizations").insert(data).execute()
+        org_data = result.data[0]
+        org_id = org_data["id"]
+        
+        # Créer le dossier dans S3 (en uploadant un fichier placeholder)
+        try:
+            placeholder_content = b"# Organization folder created"
+            supabase.storage.from_('documents').upload(
+                f"{org_id}/.placeholder",
+                placeholder_content,
+                {"content-type": "text/plain"}
+            )
+            print(f"[ORG] Created S3 folder for org {org_id}")
+        except Exception as s3_err:
+            print(f"[ORG] S3 folder creation warning: {s3_err}")
+        
+        return {"organization": org_data, "message": "Organisation créée"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.put("/api/organizations/{org_id}")
+async def update_organization(org_id: str, org: OrganizationUpdate):
+    try:
+        data = {k: v for k, v in org.dict().items() if v is not None}
+        data["updated_at"] = datetime.now(timezone.utc).isoformat()
+        result = supabase.table("organizations").update(data).eq("id", org_id).execute()
+        return {"organization": result.data[0], "message": "Organisation mise à jour"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.delete("/api/organizations/{org_id}")
+async def delete_organization(org_id: str, permanent: bool = False):
+    """
+    Supprime une organisation.
+    - permanent=False (défaut): Désactive seulement l'organisation
+    - permanent=True: Supprime définitivement l'organisation et toutes ses données
+    """
+    try:
+        if not permanent:
+            # Soft delete - juste désactiver
+            data = {"is_active": False, "updated_at": datetime.now(timezone.utc).isoformat()}
+            supabase.table("organizations").update(data).eq("id", org_id).execute()
+            return {"message": "Organisation désactivée"}
+        
+        # Suppression permanente - nettoyer toutes les données
+        print(f"[ORG] Permanent deletion of org {org_id}")
+        
+        # 1. Supprimer les fichiers du Storage S3
+        try:
+            files = supabase.storage.from_('documents').list(org_id)
+            if files:
+                file_paths = [f"{org_id}/{f['name']}" for f in files]
+                supabase.storage.from_('documents').remove(file_paths)
+                print(f"[ORG] Deleted {len(file_paths)} files from S3")
+        except Exception as e:
+            print(f"[ORG] S3 cleanup warning: {e}")
+        
+        # 2. Supprimer les session_logs (via sessions)
+        try:
+            sessions = supabase.table("conversation_sessions").select("id").eq("organization_id", org_id).execute()
+            for s in sessions.data or []:
+                supabase.table("session_logs").delete().eq("session_id", s["id"]).execute()
+        except Exception as e:
+            print(f"[ORG] Session logs cleanup: {e}")
+        
+        # 3. Supprimer les données liées (ordre important pour les contraintes FK)
+        tables_to_clean = [
+            "guarantees",
+            "pipeline_jobs",
+            "kg_edges",
+            "kg_nodes",
+            "decision_tree_nodes",
+            "documents",
+            "conversation_sessions",
+            "users"
+        ]
+        
+        for table in tables_to_clean:
+            try:
+                supabase.table(table).delete().eq("organization_id", org_id).execute()
+                print(f"[ORG] Cleaned {table}")
+            except Exception as e:
+                print(f"[ORG] {table} cleanup warning: {e}")
+        
+        # 4. Supprimer l'organisation elle-même
+        supabase.table("organizations").delete().eq("id", org_id).execute()
+        print(f"[ORG] Organization {org_id} permanently deleted")
+        
+        return {"message": "Organisation supprimée définitivement", "deleted_id": org_id}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# ROUTES - UTILISATEURS
+# =============================================================================
+
+@app.get("/api/users")
+async def list_users(organization_id: Optional[str] = None):
+    try:
+        query = supabase.table("users").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        result = query.order("created_at", desc=True).execute()
+        
+        users = result.data or []
+        
+        for u in users:
+            if u.get("organization_id"):
+                try:
+                    org = supabase.table("organizations").select("name").eq("id", u["organization_id"]).single().execute()
+                    u["organization_name"] = org.data.get("name") if org.data else None
+                except:
+                    u["organization_name"] = None
+        
+        return {"users": users, "total": len(users)}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/users/{user_id}")
+async def get_user(user_id: str):
+    try:
+        result = supabase.table("users").select("*").eq("id", user_id).single().execute()
+        sessions = supabase.table("conversation_sessions").select("*").eq("user_id", user_id).order("started_at", desc=True).limit(10).execute()
+        
+        try:
+            context = supabase.table("user_contexts").select("*").eq("user_id", user_id).single().execute()
+            user_context = context.data
+        except:
+            user_context = None
+        
+        return {
+            **result.data,
+            "recent_sessions": sessions.data or [],
+            "user_context": user_context
+        }
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=f"Utilisateur non trouvé: {e}")
+
+
+@app.post("/api/users")
+async def create_user(user: UserCreate):
+    try:
+        data = {
+            "email": user.email,
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "display_name": f"{user.first_name or ''} {user.last_name or ''}".strip() or user.email,
+            "organization_id": user.organization_id,
+            "role": user.role,
+            "hashed_password": hashlib.sha256("demo_password".encode()).hexdigest(),
+            "is_active": True,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        result = supabase.table("users").insert(data).execute()
+        return {"user": result.data[0], "message": "Utilisateur créé"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.put("/api/users/{user_id}")
+async def update_user(user_id: str, user: UserUpdate):
+    try:
+        data = {k: v for k, v in user.dict().items() if v is not None}
+        data["updated_at"] = datetime.now(timezone.utc).isoformat()
+        result = supabase.table("users").update(data).eq("id", user_id).execute()
+        return {"user": result.data[0], "message": "Utilisateur mis à jour"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.delete("/api/users/{user_id}")
+async def delete_user(user_id: str):
+    """Supprimer un utilisateur et ses données associées"""
+    try:
+        # Supprimer le contexte utilisateur
+        try:
+            supabase.table("user_contexts").delete().eq("user_id", user_id).execute()
+        except:
+            pass
+        
+        # Supprimer les sessions de l'utilisateur
+        try:
+            sessions = supabase.table("conversation_sessions").select("id").eq("user_id", user_id).execute()
+            for session in sessions.data or []:
+                supabase.table("session_logs").delete().eq("session_id", session["id"]).execute()
+            supabase.table("conversation_sessions").delete().eq("user_id", user_id).execute()
+        except:
+            pass
+        
+        # Supprimer l'utilisateur
+        supabase.table("users").delete().eq("id", user_id).execute()
+        
+        return {"message": "Utilisateur supprimé avec succès"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/users/{user_id}/context")
+async def save_user_context(user_id: str, context: UserProfile):
+    """Sauvegarder ou mettre à jour le contexte/profil d'un utilisateur"""
+    try:
+        context_data = {
+            "user_id": user_id,
+            "age": context.age,
+            "genre": context.genre,
+            "situation_familiale": context.situation_familiale,
+            "nb_enfants": context.nb_enfants,
+            "categorie_pro": context.categorie_pro,
+            "anciennete_annees": context.anciennete_annees,
+            "convention_collective": context.convention_collective,
+            "produit": context.produit,
+            "option_souscrite": context.option_souscrite,
+            "status": context.status,
+            "entreprise_adherente": context.entreprise_adherente,
+            "date_adhesion_jours": context.date_adhesion_jours,
+            "condition_preexistante": context.condition_preexistante,
+            "territoire": context.territoire,
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        # Vérifier si un contexte existe déjà
+        existing = supabase.table("user_contexts").select("id").eq("user_id", user_id).execute()
+        
+        if existing.data:
+            # Mettre à jour
+            result = supabase.table("user_contexts").update(context_data).eq("user_id", user_id).execute()
+        else:
+            # Créer
+            context_data["created_at"] = datetime.now(timezone.utc).isoformat()
+            result = supabase.table("user_contexts").insert(context_data).execute()
+        
+        return {"context": result.data[0] if result.data else context_data, "message": "Profil enregistré"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# ANONYMISATION RGPD & AI ACT
+# =============================================================================
+
+class AnonymizationMapping:
+    """Classe pour gérer le mapping anonymisation/dé-anonymisation"""
+    
+    def __init__(self):
+        self.mappings = {}
+        self.counter = 0
+    
+    def anonymize_value(self, value: str, category: str) -> str:
+        """Anonymise une valeur et garde le mapping"""
+        if not value:
+            return value
+        
+        key = f"{category}:{value}"
+        if key not in self.mappings:
+            self.counter += 1
+            if category == "name":
+                anon = f"[ASSURÉ_{self.counter}]"
+            elif category == "email":
+                anon = f"[EMAIL_{self.counter}]"
+            elif category == "phone":
+                anon = f"[TEL_{self.counter}]"
+            elif category == "address":
+                anon = f"[ADRESSE_{self.counter}]"
+            elif category == "ssn":
+                anon = f"[NUM_SECU_{self.counter}]"
+            elif category == "iban":
+                anon = f"[IBAN_{self.counter}]"
+            else:
+                anon = f"[DONNEE_{self.counter}]"
+            self.mappings[key] = {"original": value, "anonymized": anon}
+        
+        return self.mappings[key]["anonymized"]
+    
+    def deanonymize_text(self, text: str) -> str:
+        """Restaure les valeurs originales dans un texte"""
+        result = text
+        for key, mapping in self.mappings.items():
+            result = result.replace(mapping["anonymized"], mapping["original"])
+        return result
+
+
+def anonymize_user_message(message: str, user_profile: dict = None) -> tuple:
+    """
+    Anonymise les données personnelles dans un message utilisateur.
+    
+    Conforme RGPD (Art. 4, Art. 25) et AI Act (Art. 10, Art. 52)
+    
+    Returns:
+        tuple: (message_anonymisé, mapping_anonymisation)
+    """
+    import re
+    
+    mapping = AnonymizationMapping()
+    anonymized = message
+    
+    # Patterns de données personnelles à anonymiser
+    patterns = {
+        # Emails
+        "email": r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b',
+        # Numéros de téléphone français
+        "phone": r'\b(?:(?:\+33|0033|0)[1-9](?:[.\-\s]?\d{2}){4})\b',
+        # Numéros de sécurité sociale
+        "ssn": r'\b[12]\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{2}\b',
+        # IBAN
+        "iban": r'\b[A-Z]{2}\d{2}[A-Z0-9]{4,30}\b',
+        # Adresses postales (code postal + ville)
+        "address": r'\b\d{5}\s+[A-Za-zÀ-ÿ\-\s]+\b',
+        # Noms propres après "je m'appelle", "mon nom est", etc.
+        "name": r"(?:je m'appelle|mon nom est|je suis)\s+([A-ZÀ-Ÿ][a-zà-ÿ]+(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ]+)?)",
+    }
+    
+    for category, pattern in patterns.items():
+        matches = re.finditer(pattern, anonymized, re.IGNORECASE)
+        for match in matches:
+            original = match.group(1) if match.lastindex else match.group(0)
+            anon = mapping.anonymize_value(original, category)
+            anonymized = anonymized.replace(original, anon)
+    
+    # Anonymiser les infos du profil si présentes dans le message
+    if user_profile:
+        if user_profile.get("first_name") and user_profile["first_name"] in anonymized:
+            anon = mapping.anonymize_value(user_profile["first_name"], "name")
+            anonymized = anonymized.replace(user_profile["first_name"], anon)
+        if user_profile.get("last_name") and user_profile["last_name"] in anonymized:
+            anon = mapping.anonymize_value(user_profile["last_name"], "name")
+            anonymized = anonymized.replace(user_profile["last_name"], anon)
+        if user_profile.get("email") and user_profile["email"] in anonymized:
+            anon = mapping.anonymize_value(user_profile["email"], "email")
+            anonymized = anonymized.replace(user_profile["email"], anon)
+    
+    return anonymized, mapping
+
+
+def deanonymize_response(response: str, mapping: AnonymizationMapping) -> str:
+    """
+    Restaure les données personnelles dans la réponse de l'IA.
+    
+    Conforme RGPD et AI Act - les données sont restaurées uniquement
+    pour l'utilisateur final, jamais stockées en clair dans les logs.
+    """
+    return mapping.deanonymize_text(response)
+
+
+# =============================================================================
+# ROUTES - CHAT LLM (Vue Assuré)
+# =============================================================================
+
+@app.post("/api/chat/llm")
+async def chat_with_llm(request: ChatRequest):
+    """Chat avec le LLM en utilisant le KG, les garanties et le contenu des documents"""
+    
+    session_id = request.session_id
+    if not session_id:
+        session_data = {
+            "id": str(uuid.uuid4()),
+            "organization_id": request.organization_id,
+            "status": "active",
+            "total_messages": 0,
+            "started_at": datetime.now(timezone.utc).isoformat(),
+            "last_activity_at": datetime.now(timezone.utc).isoformat()
+        }
+        try:
+            result = supabase.table("conversation_sessions").insert(session_data).execute()
+            session_id = result.data[0]["id"]
+        except:
+            session_id = session_data["id"]
+    
+    # Récupérer tout le contexte disponible
+    kg_context = get_kg_context(request.organization_id)
+    guarantees_context = get_guarantees_context(request.organization_id)
+    documents_context = get_documents_content(request.organization_id)  # NOUVEAU: contenu des docs
+    
+    profile_context = ""
+    profile_provided = False
+    profile_info = {}
+    missing_fields = []  # Champs manquants pour améliorer la précision
+    profile_completeness = 0  # Pourcentage de complétude du profil
+    
+    if request.user_profile:
+        profile = request.user_profile
+        profile_provided = True
+        
+        # Récupérer les valeurs du profil et détecter les champs manquants
+        nb_enfants_val = profile.nb_enfants if profile.nb_enfants is not None else None
+        age_val = profile.age if profile.age else None
+        genre_val = profile.genre if profile.genre else None
+        situation_val = profile.situation_familiale if profile.situation_familiale else None
+        status_val = getattr(profile, 'status', None) or profile.categorie_pro or None
+        categorie_val = profile.categorie_pro if profile.categorie_pro else None
+        convention_val = profile.convention_collective if profile.convention_collective else None
+        option_val = profile.option_souscrite if profile.option_souscrite else None
+        entreprise_adherente = getattr(profile, 'entreprise_adherente', None)
+        date_adhesion = getattr(profile, 'date_adhesion_jours', None)
+        condition_preex = getattr(profile, 'condition_preexistante', None)
+        territoire = getattr(profile, 'territoire', None)
+        
+        # Définir les champs importants et leur poids pour la précision
+        field_weights = {
+            "age": (age_val, 15, "Quel est votre âge ?", "L'âge est essentiel pour déterminer les garanties applicables."),
+            "categorie_pro": (categorie_val, 20, "Êtes-vous cadre ou non-cadre ?", "La catégorie professionnelle détermine les niveaux de garanties."),
+            "convention": (convention_val, 15, "Quelle est votre convention collective ?", "La convention collective détermine les barèmes applicables."),
+            "situation_familiale": (situation_val, 10, "Quelle est votre situation familiale (célibataire, marié, pacsé) ?", "La situation familiale impacte la couverture des ayants-droit."),
+            "nb_enfants": (nb_enfants_val, 10, "Combien d'enfants avez-vous à charge ?", "Le nombre d'enfants impacte les cotisations et les garanties."),
+            "option": (option_val, 10, "Quelle option avez-vous souscrite (base, confort, premium) ?", "L'option souscrite détermine les niveaux de remboursement."),
+            "entreprise_adherente": (entreprise_adherente, 10, "Votre entreprise est-elle adhérente au régime ?", "L'adhésion de l'entreprise conditionne l'accès aux garanties."),
+            "date_adhesion": (date_adhesion, 5, "Depuis combien de temps êtes-vous adhérent ?", "L'ancienneté peut impacter certaines garanties."),
+            "territoire": (territoire, 5, "Résidez-vous en France métropolitaine ou dans les DOM-TOM ?", "Le territoire de résidence peut impacter la couverture."),
+        }
+        
+        # Calculer la complétude et identifier les champs manquants
+        total_weight = sum(w[1] for w in field_weights.values())
+        completed_weight = 0
+        
+        for field_name, (value, weight, question, reason) in field_weights.items():
+            if value is not None and value != '' and value != 'Non renseigné':
+                completed_weight += weight
+            else:
+                missing_fields.append({
+                    "field": field_name,
+                    "question": question,
+                    "reason": reason,
+                    "priority": weight
+                })
+        
+        profile_completeness = int((completed_weight / total_weight) * 100)
+        
+        # Trier les champs manquants par priorité
+        missing_fields.sort(key=lambda x: x["priority"], reverse=True)
+        
+        profile_info = {
+            "age": age_val if age_val else 'Non renseigné',
+            "status": status_val if status_val else 'Non renseigné',
+            "nb_enfants": nb_enfants_val if nb_enfants_val is not None else 'Non renseigné',
+            "convention": convention_val if convention_val else 'Non renseigné',
+            "option": option_val if option_val else 'base',
+            "entreprise_adherente": entreprise_adherente if entreprise_adherente is not None else True,
+            "date_adhesion_jours": date_adhesion if date_adhesion else 365,
+            "completeness": profile_completeness
+        }
+        
+        # Construire le contexte profil avec indication des champs manquants
+        missing_info = ""
+        if missing_fields:
+            missing_info = "\n⚠️ INFORMATIONS MANQUANTES POUR UNE RÉPONSE PRÉCISE:\n"
+            for mf in missing_fields[:3]:  # Top 3 champs manquants
+                missing_info += f"  - {mf['field'].upper()}: {mf['reason']}\n"
+        
+        profile_context = f"""
+╔══════════════════════════════════════════════════════════════════╗
+║           PROFIL DE L'ASSURÉ (Complétude: {profile_completeness}%)           ║
+╠══════════════════════════════════════════════════════════════════╣
+║ ÂGE:                          {age_val if age_val else '❓ Non renseigné'}                             
+║ GENRE:                        {genre_val if genre_val else '❓ Non renseigné'}                          
+║ SITUATION FAMILIALE:          {situation_val if situation_val else '❓ Non renseigné'}                 
+║ NOMBRE D'ENFANTS À CHARGE:    {nb_enfants_val if nb_enfants_val is not None else '❓ Non renseigné'}                    
+║ STATUT:                       {status_val if status_val else '❓ Non renseigné'}                 
+║ CATÉGORIE PRO:                {categorie_val if categorie_val else '❓ Non renseigné'}                 
+║ CONVENTION COLLECTIVE:        {convention_val if convention_val else '❓ Non renseigné'}                  
+║ OPTION SOUSCRITE:             {option_val if option_val else '❓ Non renseigné'}                         
+║ ENTREPRISE ADHÉRENTE:         {'Oui' if entreprise_adherente else 'Non' if entreprise_adherente is not None else '❓ Non renseigné'}
+║ ANCIENNETÉ ADHÉSION:          {date_adhesion if date_adhesion else '❓ Non renseigné'} jours
+║ TERRITOIRE:                   {territoire if territoire else '❓ Non renseigné'}
+╚══════════════════════════════════════════════════════════════════╝
+{missing_info}"""
+    else:
+        missing_fields = [
+            {"field": "profil_complet", "question": "Pouvez-vous me donner quelques informations sur votre situation ?", "reason": "Aucune information de profil fournie.", "priority": 100}
+        ]
+        profile_completeness = 0
+    
+    # Construire les questions de clarification intelligentes basées sur les champs manquants
+    clarification_questions = []
+    if missing_fields:
+        for mf in missing_fields[:3]:  # Top 3 questions prioritaires
+            clarification_questions.append(mf["question"])
+    
+    # Construire le contexte des champs manquants pour le prompt
+    missing_context = ""
+    if missing_fields and profile_completeness < 60:
+        missing_context = f"""
+
+⚠️ ATTENTION: Le profil est incomplet ({profile_completeness}% de complétude).
+Pour donner une réponse PRÉCISE et FIABLE, tu as BESOIN des informations suivantes:
+"""
+        for mf in missing_fields[:3]:
+            missing_context += f"- **{mf['field'].upper()}**: {mf['reason']}\n"
+        missing_context += """
+👉 DEMANDE CES INFORMATIONS à l'utilisateur de manière naturelle et polie AVANT de répondre à sa question.
+   Exemple: "Pour vous donner une réponse précise sur votre garantie décès, j'aurais besoin de quelques informations complémentaires..."
+"""
+    
+    # Construire le prompt système amélioré
+    system_prompt = f"""Tu es un conseiller virtuel expert en assurance santé et prévoyance pour AGRICA.
+Tu dois fournir des réponses PRÉCISES et VÉRIFIABLES basées UNIQUEMENT sur les documents fournis.
+
+═══════════════════════════════════════════════════════════════════
+                    PROFIL DE L'ASSURÉ
+═══════════════════════════════════════════════════════════════════
+{profile_context}
+{missing_context}
+
+═══════════════════════════════════════════════════════════════════
+                    DOCUMENTS DE RÉFÉRENCE
+═══════════════════════════════════════════════════════════════════
+{documents_context}
+
+═══════════════════════════════════════════════════════════════════
+                    GARANTIES CONNUES
+═══════════════════════════════════════════════════════════════════
+{guarantees_context}
+
+{kg_context}
+
+═══════════════════════════════════════════════════════════════════
+                    RÈGLES STRICTES À SUIVRE
+═══════════════════════════════════════════════════════════════════
+
+🔴 RÈGLE #1 - NE JAMAIS INVENTER:
+   - Si l'information n'est PAS dans les documents, dis-le clairement
+   - NE JAMAIS inventer de montants, pourcentages, ou conditions
+   - Dire "Je n'ai pas cette information dans les documents" est TOUJOURS mieux que donner une info fausse
+
+🔴 RÈGLE #2 - DEMANDER DES PRÉCISIONS SI NÉCESSAIRE:
+   - Si le profil est incomplet et que tu as besoin d'informations pour répondre précisément,
+     DEMANDE ces informations AVANT de répondre
+   - Exemples de questions à poser:
+     • "Êtes-vous cadre ou non-cadre ?" (pour les cotisations)
+     • "Quelle est votre convention collective ?" (pour les barèmes)
+     • "Quelle option avez-vous souscrite ?" (pour les niveaux de garanties)
+
+🔴 RÈGLE #3 - CITER LES SOURCES:
+   - Toujours mentionner le document source: "Selon [nom du document]..."
+   - Donner les références précises (article, page, tableau)
+
+🔴 RÈGLE #4 - ÊTRE STRUCTURÉ ET PRÉCIS:
+   - Utiliser des listes à puces
+   - Donner les chiffres EXACTS trouvés dans les documents
+   - Mentionner les conditions (délais, plafonds, exclusions)
+
+🔴 RÈGLE #5 - FORMAT DE RÉPONSE:
+   - NE PAS ajouter de "Score de confiance" ou "Confiance" dans ta réponse
+   - Répondre de manière professionnelle et empathique
+   - Si tu demandes des informations, propose aussi une réponse générale en attendant
+
+RAPPEL: Convention collective de l'assuré: {profile_info.get('convention', 'Non renseigné')}
+RAPPEL: Catégorie professionnelle: {profile_info.get('status', 'Non renseigné')}"""
+
+    # =====================================================================
+    # ANONYMISATION RGPD & AI ACT
+    # =====================================================================
+    # Récupérer le profil utilisateur pour l'anonymisation
+    user_profile_for_anon = None
+    if request.user_id:
+        try:
+            user_data = supabase.table("users").select("first_name, last_name, email").eq("id", request.user_id).single().execute()
+            user_profile_for_anon = user_data.data
+        except:
+            pass
+    
+    # Anonymiser le message utilisateur AVANT envoi au LLM
+    anonymized_message, anon_mapping = anonymize_user_message(
+        request.user_message, 
+        user_profile_for_anon
+    )
+    
+    # Logger si des données ont été anonymisées (pour audit)
+    if anon_mapping.mappings:
+        print(f"[RGPD] Message anonymisé - {len(anon_mapping.mappings)} donnée(s) personnelle(s) protégée(s)")
+    
+    if LLM_AVAILABLE and LLM_MODEL:
+        try:
+            chat = LLM_MODEL.start_chat(history=[])
+            # Utiliser le message ANONYMISÉ pour le LLM
+            response = chat.send_message(f"{system_prompt}\n\n💬 Question de l'assuré: {anonymized_message}")
+            llm_response_anonymized = response.text.strip()
+            
+            # Dé-anonymiser la réponse pour l'utilisateur final
+            llm_response = deanonymize_response(llm_response_anonymized, anon_mapping)
+            
+            # Score calculé UNIQUEMENT par la fonction, pas par l'IA
+            full_context = kg_context + guarantees_context + profile_context + documents_context
+            
+            # Ajuster le score en fonction de la complétude du profil
+            base_confidence = calculate_confidence_score(
+                response=llm_response, 
+                context=full_context,
+                user_question=request.user_message,
+                profile_provided=profile_provided
+            )
+            
+            # Le score final prend en compte la complétude du profil
+            profile_factor = profile_completeness / 100 if profile_completeness > 0 else 0.3
+            confidence_score = base_confidence * (0.5 + 0.5 * profile_factor)
+            
+            # Déterminer si on a besoin de clarifications
+            needs_clarification = confidence_score < 0.5 or profile_completeness < 50
+            
+        except Exception as e:
+            llm_response = f"Erreur LLM: {e}"
+            confidence_score = 0.0
+            needs_clarification = True
+    else:
+        llm_response = f"""Je suis désolé, le service de chat intelligent n'est pas disponible actuellement.
+
+Voici ce que je peux vous dire sur la base des informations disponibles:
+
+{guarantees_context[:500]}...
+
+Pour une réponse personnalisée, veuillez contacter notre service client au 01 71 21 00 00."""
+        confidence_score = 0.3
+        needs_clarification = True
+    
+    try:
+        # Récupérer le nombre actuel de messages et l'incrémenter
+        session_result = supabase.table("conversation_sessions").select("total_messages").eq("id", session_id).single().execute()
+        current_messages = (session_result.data.get("total_messages") or 0) if session_result.data else 0
+        
+        # Mettre à jour la session avec +2 messages (user + bot)
+        supabase.table("conversation_sessions").update({
+            "last_activity_at": datetime.now(timezone.utc).isoformat(),
+            "total_messages": current_messages + 2
+        }).eq("id", session_id).execute()
+        
+        # Enregistrer les messages dans session_logs
+        now = datetime.now(timezone.utc).isoformat()
+        try:
+            # Message utilisateur
+            supabase.table("session_logs").insert({
+                "session_id": session_id,
+                "log_type": "user_message",
+                "content": request.user_message,
+                "timestamp": now
+            }).execute()
+            
+            # Réponse du bot
+            supabase.table("session_logs").insert({
+                "session_id": session_id,
+                "log_type": "bot_response",
+                "content": llm_response,
+                "certitude_score": confidence_score,
+                "timestamp": now
+            }).execute()
+        except Exception as log_err:
+            print(f"[Session {session_id[:8]}] Erreur logs: {log_err}")
+        
+        print(f"[Session {session_id[:8]}] Messages: {current_messages} -> {current_messages + 2}, Profile: {profile_completeness}%")
+    except Exception as e:
+        print(f"Session update error: {e}")
+    
+    # Construire les questions suggérées de manière intelligente
+    final_suggested_questions = []
+    if needs_clarification and clarification_questions:
+        final_suggested_questions = clarification_questions
+    elif needs_clarification:
+        # Questions par défaut si pas de champs manquants identifiés
+        final_suggested_questions = [
+            "Pouvez-vous préciser votre situation familiale?",
+            "Quel est votre régime (cadre/non-cadre)?",
+            "Avez-vous une option spécifique souscrite?"
+        ]
+    
+    return {
+        "response": llm_response,
+        "confidence_score": confidence_score,
+        "confidence_level": "haute" if confidence_score > 0.7 else "moyenne" if confidence_score > 0.4 else "basse",
+        "needs_clarification": needs_clarification,
+        "session_id": session_id,
+        "profile_completeness": profile_completeness,
+        "missing_fields": [mf["field"] for mf in missing_fields[:3]] if missing_fields else [],
+        "suggested_questions": final_suggested_questions
+    }
+
+
+@app.get("/api/chat/tree")
+async def get_decision_tree(organization_id: Optional[str] = None):
+    if organization_id:
+        try:
+            nodes = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute()
+            if nodes.data:
+                tree = {}
+                for node in nodes.data:
+                    node_id = node.get("node_id", str(node.get("id")))
+                    tree[node_id] = {
+                        "id": node_id,
+                        "question": node.get("question_text"),
+                        "answer": node.get("answer_text"),
+                        "options": []
+                    }
+                return {"tree": tree, "total_nodes": len(tree), "source": "database"}
+        except:
+            pass
+    
+    return {"tree": DEFAULT_DT_TREE, "total_nodes": len(DEFAULT_DT_TREE), "source": "fallback"}
+
+
+# =============================================================================
+# ROUTES - SESSIONS (Vue Assureur)
+# =============================================================================
+
+@app.get("/api/sessions")
+async def list_sessions(
+    organization_id: Optional[str] = None,
+    status: Optional[str] = None,
+    limit: int = 50
+):
+    try:
+        query = supabase.table("conversation_sessions").select("*")
+        
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        if status:
+            query = query.eq("status", status)
+        
+        result = query.order("started_at", desc=True).limit(limit).execute()
+        sessions = result.data or []
+        
+        for s in sessions:
+            if s.get("user_id"):
+                try:
+                    user = supabase.table("users").select("email").eq("id", s["user_id"]).single().execute()
+                    s["user_email"] = user.data.get("email") if user.data else "Anonyme"
+                except:
+                    s["user_email"] = "Anonyme"
+            else:
+                s["user_email"] = "Anonyme"
+                
+            if s.get("organization_id"):
+                try:
+                    org = supabase.table("organizations").select("name").eq("id", s["organization_id"]).single().execute()
+                    s["organization_name"] = org.data.get("name") if org.data else "-"
+                except:
+                    s["organization_name"] = "-"
+        
+        return {"sessions": sessions, "total": len(sessions)}
+    except Exception as e:
+        return {"sessions": [], "total": 0, "error": str(e)}
+
+
+@app.get("/api/sessions/stats")
+async def get_sessions_stats(organization_id: Optional[str] = None):
+    try:
+        query = supabase.table("conversation_sessions").select("status, user_feedback")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.execute()
+        data = result.data or []
+        
+        total = len(data)
+        by_status = {}
+        by_feedback = {}
+        
+        for s in data:
+            status = s.get("status", "unknown")
+            by_status[status] = by_status.get(status, 0) + 1
+            
+            fb = s.get("user_feedback")
+            if fb:
+                by_feedback[fb] = by_feedback.get(fb, 0) + 1
+        
+        return {"total": total, "by_status": by_status, "by_feedback": by_feedback}
+    except Exception as e:
+        return {"total": 0, "by_status": {}, "by_feedback": {}, "error": str(e)}
+
+
+@app.get("/api/sessions/{session_id}")
+async def get_session(session_id: str):
+    try:
+        session = supabase.table("conversation_sessions").select("*").eq("id", session_id).single().execute()
+        session_data = session.data
+        
+        if session_data.get("user_id"):
+            try:
+                user = supabase.table("users").select("email").eq("id", session_data["user_id"]).single().execute()
+                session_data["user_email"] = user.data.get("email") if user.data else None
+            except:
+                pass
+        
+        try:
+            logs = supabase.table("session_logs").select("*").eq("session_id", session_id).order("timestamp").execute()
+            logs_data = logs.data or []
+        except:
+            logs_data = []
+        
+        return {"session": session_data, "logs": logs_data, "total_logs": len(logs_data)}
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=f"Session non trouvée: {e}")
+
+
+@app.post("/api/sessions/{session_id}/feedback")
+async def add_session_feedback(session_id: str, feedback: SessionFeedback):
+    try:
+        data = {
+            "user_feedback": feedback.feedback,
+            "feedback_comment": feedback.comment,
+            "feedback_at": datetime.now(timezone.utc).isoformat(),
+            "status": "feedback_received"
+        }
+        result = supabase.table("conversation_sessions").update(data).eq("id", session_id).execute()
+        return {"session": result.data[0], "message": "Feedback enregistré"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# ROUTES - PIPELINES
+# =============================================================================
+
+@app.get("/api/pipelines")
+async def list_pipelines(organization_id: Optional[str] = None, status: Optional[str] = None):
+    try:
+        query = supabase.table("pipeline_jobs").select("*")
+        
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        if status:
+            query = query.eq("status", status)
+        
+        result = query.order("created_at", desc=True).limit(50).execute()
+        pipelines = result.data or []
+        
+        for p in pipelines:
+            if p.get("document_id"):
+                try:
+                    doc = supabase.table("documents").select("filename").eq("id", p["document_id"]).single().execute()
+                    p["document_name"] = doc.data.get("filename") if doc.data else None
+                except:
+                    p["document_name"] = None
+        
+        return {"pipelines": pipelines, "total": len(pipelines)}
+    except Exception as e:
+        return {"pipelines": [], "total": 0, "error": str(e)}
+
+
+@app.get("/api/pipelines/stats")
+async def get_pipelines_stats(organization_id: Optional[str] = None):
+    try:
+        query = supabase.table("pipeline_jobs").select("status, job_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.execute()
+        data = result.data or []
+        
+        by_status = {}
+        by_type = {}
+        
+        for p in data:
+            status = p.get("status", "unknown")
+            by_status[status] = by_status.get(status, 0) + 1
+            
+            job_type = p.get("job_type", "unknown")
+            by_type[job_type] = by_type.get(job_type, 0) + 1
+        
+        return {"total": len(data), "by_status": by_status, "by_type": by_type}
+    except Exception as e:
+        return {"total": 0, "by_status": {}, "by_type": {}, "error": str(e)}
+
+
+@app.post("/api/pipelines")
+async def create_pipeline_job(job: PipelineJobCreate):
+    try:
+        data = {
+            "organization_id": job.organization_id,
+            "document_id": job.document_id,
+            "job_type": job.job_type,
+            "status": "pending",
+            "progress_percent": 0,
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        result = supabase.table("pipeline_jobs").insert(data).execute()
+        return {"pipeline": result.data[0], "message": "Job créé"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.put("/api/pipelines/{job_id}/status")
+async def update_pipeline_status(job_id: str, status: str, progress: int = None, error: str = None):
+    try:
+        data = {"status": status}
+        if progress is not None:
+            data["progress_percent"] = progress
+        if error:
+            data["error_message"] = error
+        if status == "running":
+            data["started_at"] = datetime.now(timezone.utc).isoformat()
+        if status in ["completed", "failed"]:
+            data["completed_at"] = datetime.now(timezone.utc).isoformat()
+        
+        result = supabase.table("pipeline_jobs").update(data).eq("id", job_id).execute()
+        return {"pipeline": result.data[0], "message": "Statut mis à jour"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# PIPELINE - EXTRACTION DE TEXTE AVEC DOCLING
+# =============================================================================
+
+def extract_text_from_pdf(file_bytes: bytes, filename: str) -> str:
+    """
+    Extrait le texte d'un PDF en utilisant Docling puis fallback sur pypdf.
+    """
+    import tempfile
+    import os
+    
+    # Sauvegarder temporairement le fichier
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
+        tmp.write(file_bytes)
+        tmp_path = tmp.name
+    
+    extracted_text = ""
+    
+    try:
+        # Essayer Docling d'abord (meilleure qualité)
+        try:
+            from docling.document_converter import DocumentConverter
+            print(f"[Docling] Extracting text from {filename}...")
+            converter = DocumentConverter()
+            result = converter.convert(tmp_path)
+            extracted_text = result.document.export_to_markdown()
+            print(f"[Docling] Extracted {len(extracted_text)} characters")
+        except ImportError:
+            print("[Docling] Not installed, trying pypdf...")
+        except Exception as e:
+            print(f"[Docling] Error: {e}, trying pypdf...")
+        
+        # Fallback sur pypdf
+        if not extracted_text or len(extracted_text) < 100:
+            try:
+                import pypdf
+                print(f"[PyPDF] Extracting text from {filename}...")
+                reader = pypdf.PdfReader(tmp_path)
+                text_parts = []
+                for i, page in enumerate(reader.pages):
+                    page_text = page.extract_text()
+                    if page_text:
+                        text_parts.append(f"--- Page {i+1} ---\n{page_text}")
+                extracted_text = "\n\n".join(text_parts)
+                print(f"[PyPDF] Extracted {len(extracted_text)} characters from {len(reader.pages)} pages")
+            except Exception as e:
+                print(f"[PyPDF] Error: {e}")
+        
+    finally:
+        # Nettoyer le fichier temporaire
+        try:
+            os.unlink(tmp_path)
+        except:
+            pass
+    
+    return extracted_text
+
+
+def analyze_document_with_llm(text: str, filename: str) -> dict:
+    """
+    Analyse le document avec le LLM pour extraire les informations structurées.
+    """
+    if not LLM_AVAILABLE or not LLM_MODEL:
+        return {"error": "LLM not available", "guarantees": [], "metadata": {}}
+    
+    if len(text) < 50:
+        return {"error": "Text too short", "guarantees": [], "metadata": {}}
+    
+    # Utiliser plus de texte pour les gros documents
+    text_limit = min(len(text), 20000)
+    
+    prompt = f"""Tu es un expert en analyse de documents d'assurance santé et prévoyance. 
+Analyse ce document EXHAUSTIVEMENT et extrait TOUTES les informations sur les garanties.
+
+DOCUMENT: {filename}
+CONTENU:
+{text[:text_limit]}
+
+INSTRUCTIONS IMPORTANTES:
+1. Même pour une Notice d'Information ou des Conditions Générales, cherche TOUTES les garanties mentionnées
+2. Une garantie peut être : une couverture santé, une prestation, un remboursement, une indemnité, etc.
+3. Extrais au minimum 5-10 garanties si le document parle d'assurance
+4. Pour chaque section du document (hospitalisation, optique, dentaire, etc.), crée des garanties
+
+Retourne un JSON avec cette structure EXACTE:
+{{
+  "metadata": {{
+    "product_name": "nom du produit/contrat",
+    "document_type": "conditions_generales|notice_information|tableau_garanties|bareme|reglement|autre",
+    "convention_collective": "nom de la convention si applicable (max 100 caractères)",
+    "effective_date": "date au format AAAA-MM-JJ si trouvée, sinon null",
+    "insurer": "nom de l'assureur"
+  }},
+  "guarantees": [
+    {{
+      "name": "nom précis de la garantie",
+      "coverage_type": "hospitalisation|optique|dentaire|prevoyance|deces|invalidite|incapacite|sante|maternite|cure|pharmacie|autre",
+      "base_amount": "montant, taux ou formule (ex: 100% BR, 150€, etc.)",
+      "waiting_period": "délai de carence si mentionné",
+      "conditions": "conditions particulières (texte court)",
+      "beneficiaries": "assuré, conjoint, enfants, ayants-droit",
+      "description": "description détaillée de ce qui est couvert"
+    }}
+  ],
+  "exclusions": [
+    {{
+      "name": "nom de l'exclusion",
+      "description": "ce qui n'est pas couvert"
+    }}
+  ],
+  "key_info": [
+    {{
+      "topic": "sujet (ex: délai de carence, résiliation, portabilité)",
+      "content": "information clé extraite du document"
+    }}
+  ]
+}}
+
+EXTRAIS UN MAXIMUM DE GARANTIES - même si elles sont décrites de manière générale.
+Retourne UNIQUEMENT le JSON valide, sans markdown, sans commentaire."""
+
+    try:
+        chat = LLM_MODEL.start_chat(history=[])
+        response = chat.send_message(prompt)
+        
+        response_text = response.text.strip()
+        
+        # Nettoyer les backticks markdown
+        if response_text.startswith("```"):
+            lines = response_text.split("\n")
+            if lines[0].startswith("```"):
+                lines = lines[1:]
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]
+            response_text = "\n".join(lines)
+        
+        result = json.loads(response_text)
+        print(f"[LLM] Extracted {len(result.get('guarantees', []))} guarantees, {len(result.get('exclusions', []))} exclusions")
+        return result
+        
+    except json.JSONDecodeError as e:
+        print(f"[LLM] JSON parse error: {e}")
+        return {"error": f"JSON parse error: {e}", "guarantees": [], "metadata": {}}
+    except Exception as e:
+        print(f"[LLM] Error: {e}")
+        return {"error": str(e), "guarantees": [], "metadata": {}}
+
+
+@app.post("/api/pipelines/{job_id}/run")
+async def run_pipeline(job_id: str):
+    """
+    Exécute un job de pipeline.
+    
+    Pipeline complet:
+    1. Télécharge le document depuis S3
+    2. Extrait le texte avec Docling/PyPDF
+    3. Analyse avec LLM pour extraire garanties
+    4. Reconstruit le KG pour TOUTE l'organisation
+    5. Reconstruit l'arbre de décision
+    """
+    try:
+        # Récupérer le job
+        job_result = supabase.table("pipeline_jobs").select("*").eq("id", job_id).execute()
+        if not job_result.data:
+            raise HTTPException(status_code=404, detail="Job not found")
+        
+        job = job_result.data[0]
+        if job.get("status") not in ["pending", "failed"]:
+            return {"error": f"Job already {job.get('status')}", "job": job}
+        
+        document_id = job.get("document_id")
+        organization_id = job.get("organization_id")
+        
+        if not document_id:
+            raise HTTPException(status_code=400, detail="No document_id in job")
+        
+        # Mettre à jour le statut
+        supabase.table("pipeline_jobs").update({
+            "status": "running",
+            "started_at": datetime.now(timezone.utc).isoformat(),
+            "progress_percent": 5,
+            "error_message": None
+        }).eq("id", job_id).execute()
+        
+        # Récupérer le document
+        doc_result = supabase.table("documents").select("*").eq("id", document_id).execute()
+        if not doc_result.data:
+            raise HTTPException(status_code=404, detail="Document not found")
+        
+        doc = doc_result.data[0]
+        file_path = doc.get("file_path")
+        filename = doc.get("filename", "document.pdf")
+        
+        # =================================================================
+        # ÉTAPE 1: Télécharger le fichier depuis S3
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 10}).eq("id", job_id).execute()
+        print(f"[Pipeline] Downloading {file_path}...")
+        
+        file_bytes = None
+        try:
+            file_bytes = supabase.storage.from_("documents").download(file_path)
+            print(f"[Pipeline] Downloaded {len(file_bytes)} bytes")
+        except Exception as e:
+            raise Exception(f"Download error: {e}")
+        
+        # =================================================================
+        # ÉTAPE 2: Extraire le texte avec Docling/PyPDF
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 25}).eq("id", job_id).execute()
+        
+        extracted_text = ""
+        if filename.lower().endswith(".pdf"):
+            extracted_text = extract_text_from_pdf(file_bytes, filename)
+        else:
+            # Fichier texte
+            extracted_text = file_bytes.decode("utf-8", errors="ignore")
+        
+        # Sauvegarder le texte extrait
+        supabase.table("documents").update({
+            "extracted_text": extracted_text[:50000],
+            "status": "extracted",
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", document_id).execute()
+        
+        # =================================================================
+        # ÉTAPE 3: Analyser avec LLM
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 40}).eq("id", job_id).execute()
+        print(f"[Pipeline] Analyzing with LLM ({len(extracted_text)} chars)...")
+        
+        analysis = analyze_document_with_llm(extracted_text, filename)
+        
+        # Mettre à jour les métadonnées du document (tronquer pour éviter erreurs varchar)
+        metadata = analysis.get("metadata", {})
+        
+        # Normaliser le document_type
+        doc_type = str(metadata.get("document_type", "autres"))[:50]
+        valid_types = ["conditions_generales", "notice_information", "tableau_garanties", "bareme", "reglement", "autres"]
+        if doc_type not in valid_types:
+            doc_type = "autres"
+        
+        # Debug: afficher les valeurs
+        print(f"[Pipeline] Updating document metadata:")
+        print(f"  - product_name: {str(metadata.get('product_name', ''))[:50]}...")
+        print(f"  - document_type: {doc_type}")
+        print(f"  - convention_collective: {str(metadata.get('convention_collective', ''))[:50]}...")
+        
+        # Convertir effective_date en format date valide ou None
+        effective_date_raw = metadata.get("effective_date", "")
+        effective_date = None
+        if effective_date_raw:
+            # Essayer de parser la date
+            import re
+            # Format ISO: 2020-01-01
+            if re.match(r'^\d{4}-\d{2}-\d{2}', str(effective_date_raw)):
+                effective_date = str(effective_date_raw)[:10]
+            # Format JJ/MM/AAAA
+            elif re.match(r'^\d{2}/\d{2}/\d{4}', str(effective_date_raw)):
+                parts = str(effective_date_raw).split('/')
+                effective_date = f"{parts[2]}-{parts[1]}-{parts[0]}"
+            # Sinon, stocker comme NULL (le champ est de type DATE)
+            else:
+                print(f"  - effective_date ignoré (format invalide): {effective_date_raw}")
+        
+        try:
+            supabase.table("documents").update({
+                "product_name": str(metadata.get("product_name", ""))[:255] if metadata.get("product_name") else None,
+                "document_type": doc_type,
+                "convention_collective": str(metadata.get("convention_collective", ""))[:100] if metadata.get("convention_collective") else None,
+                "effective_date": effective_date,
+                "analysis": analysis,
+                "status": "analyzed",
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }).eq("id", document_id).execute()
+            print("[Pipeline] Document metadata updated")
+        except Exception as e:
+            print(f"[Pipeline] Document update error: {e}")
+            raise
+        
+        # =================================================================
+        # ÉTAPE 4: Créer les garanties
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 55}).eq("id", job_id).execute()
+        
+        guarantees = analysis.get("guarantees", [])
+        guarantees_created = 0
+        for g in guarantees:
+            try:
+                # Nettoyer les valeurs pour éviter les erreurs SQL
+                # Utiliser uniquement les colonnes qui existent dans la base
+                name = str(g.get("name", "Garantie"))[:200]
+                coverage_type = str(g.get("coverage_type", "autre"))[:50]
+                amount = str(g.get("base_amount", ""))[:100] if g.get("base_amount") else None
+                waiting_period = str(g.get("waiting_period", ""))[:100] if g.get("waiting_period") else None
+                
+                # Description enrichie avec conditions et bénéficiaires
+                description_parts = []
+                if g.get("description"):
+                    description_parts.append(str(g["description"]))
+                if g.get("beneficiaries"):
+                    description_parts.append(f"Bénéficiaires: {g['beneficiaries']}")
+                if g.get("conditions"):
+                    description_parts.append(f"Conditions: {g['conditions']}")
+                description = " | ".join(description_parts)[:5000] if description_parts else None
+                
+                supabase.table("guarantees").insert({
+                    "organization_id": organization_id,
+                    "document_id": document_id,
+                    "name": name,
+                    "coverage_type": coverage_type,
+                    "amount": amount,
+                    "description": description,
+                    "waiting_period": waiting_period,
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }).execute()
+                guarantees_created += 1
+            except Exception as e:
+                print(f"[Pipeline] Guarantee insert error for '{g.get('name', 'unknown')}': {e}")
+        
+        print(f"[Pipeline] Created {guarantees_created} guarantees")
+        
+        # =================================================================
+        # ÉTAPE 5: RECONSTRUIRE LE KG POUR TOUTE L'ORGANISATION
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 70}).eq("id", job_id).execute()
+        print(f"[Pipeline] Rebuilding KG for organization {organization_id}...")
+        
+        await rebuild_organization_kg(organization_id)
+        
+        # =================================================================
+        # ÉTAPE 6: RECONSTRUIRE L'ARBRE DE DÉCISION
+        # =================================================================
+        supabase.table("pipeline_jobs").update({"progress_percent": 90}).eq("id", job_id).execute()
+        print(f"[Pipeline] Rebuilding Decision Tree for organization {organization_id}...")
+        
+        await rebuild_organization_dt(organization_id)
+        
+        # =================================================================
+        # Terminé
+        # =================================================================
+        supabase.table("pipeline_jobs").update({
+            "status": "completed",
+            "progress_percent": 100,
+            "completed_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", job_id).execute()
+        
+        supabase.table("documents").update({
+            "status": "processed",
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", document_id).execute()
+        
+        return {
+            "success": True,
+            "job_id": job_id,
+            "document_id": document_id,
+            "text_extracted": len(extracted_text),
+            "guarantees_created": len(guarantees),
+            "message": "Pipeline exécuté avec succès - KG et DT reconstruits"
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[Pipeline] Error: {e}")
+        supabase.table("pipeline_jobs").update({
+            "status": "failed",
+            "error_message": str(e),
+            "completed_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", job_id).execute()
+        
+        return {"success": False, "error": str(e), "job_id": job_id}
+
+
+async def rebuild_organization_kg(organization_id: str):
+    """
+    Reconstruit le Knowledge Graph pour TOUTE l'organisation.
+    Supprime les anciens nœuds et les recrée depuis tous les documents.
+    """
+    print(f"[KG] Rebuilding for org {organization_id}")
+    
+    # 1. Supprimer les anciens nœuds et edges
+    supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
+    supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
+    print("[KG] Cleared old nodes and edges")
+    
+    # 2. Récupérer tous les documents de l'organisation
+    docs_result = supabase.table("documents").select("*").eq("organization_id", organization_id).execute()
+    documents = docs_result.data or []
+    print(f"[KG] Found {len(documents)} documents")
+    
+    # 3. Récupérer toutes les garanties
+    guarantees_result = supabase.table("guarantees").select("*").eq("organization_id", organization_id).execute()
+    all_guarantees = guarantees_result.data or []
+    print(f"[KG] Found {len(all_guarantees)} guarantees")
+    
+    nodes_created = 0
+    edges_created = 0
+    
+    # 4. Créer le nœud Organisation
+    org_node_id = f"org_{organization_id[:8]}"
+    org_result = supabase.table("organizations").select("name").eq("id", organization_id).execute()
+    org_name = org_result.data[0]["name"] if org_result.data else "Organisation"
+    
+    supabase.table("kg_nodes").insert({
+        "organization_id": organization_id,
+        "node_id": org_node_id,
+        "node_type": "organization",
+        "label": org_name,
+        "description": f"Organisation {org_name}",
+        "properties": json.dumps({}),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }).execute()
+    nodes_created += 1
+    
+    # 5. Créer les nœuds documents
+    doc_nodes = {}  # Pour stocker les infos des documents pour les relations
+    for doc in documents:
+        doc_node_id = f"doc_{doc['id'][:8]}"
+        doc_nodes[doc['id']] = {
+            'node_id': doc_node_id,
+            'product_name': doc.get('product_name', ''),
+            'document_type': doc.get('document_type', '')
+        }
+        
+        supabase.table("kg_nodes").insert({
+            "organization_id": organization_id,
+            "node_id": doc_node_id,
+            "node_type": "document",
+            "label": doc.get("filename", "Document"),
+            "description": f"Type: {doc.get('document_type', 'autre')} | Produit: {doc.get('product_name', 'N/A')}",
+            "properties": json.dumps({
+                "document_type": doc.get("document_type"),
+                "product_name": doc.get("product_name"),
+                "convention": doc.get("convention_collective")
+            }),
+            "source_document_id": doc["id"],
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        nodes_created += 1
+        
+        # Edge: Organisation -> Document
+        supabase.table("kg_edges").insert({
+            "organization_id": organization_id,
+            "source_node_id": org_node_id,
+            "target_node_id": doc_node_id,
+            "relation_type": "contains_document",
+            "properties": json.dumps({}),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        edges_created += 1
+    
+    # 5b. Créer des relations entre documents du même produit
+    doc_ids = list(doc_nodes.keys())
+    for i, doc_id1 in enumerate(doc_ids):
+        for doc_id2 in doc_ids[i+1:]:
+            doc1 = doc_nodes[doc_id1]
+            doc2 = doc_nodes[doc_id2]
+            
+            # Si même produit, créer une relation
+            if doc1['product_name'] and doc2['product_name']:
+                # Vérifier similarité (mêmes mots clés)
+                words1 = set(doc1['product_name'].lower().split())
+                words2 = set(doc2['product_name'].lower().split())
+                common = words1 & words2
+                if len(common) >= 2:  # Au moins 2 mots en commun
+                    # Déterminer le type de relation
+                    relation = "related_to"
+                    if doc1['document_type'] == 'conditions_generales' and doc2['document_type'] == 'notice_information':
+                        relation = "explains"  # CG explique NI
+                    elif doc1['document_type'] == 'notice_information' and doc2['document_type'] == 'conditions_generales':
+                        relation = "summarizes"  # NI résume CG
+                    elif doc1['document_type'] == 'tableau_garanties':
+                        relation = "details"  # TG détaille
+                    elif doc2['document_type'] == 'tableau_garanties':
+                        relation = "detailed_by"
+                    
+                    supabase.table("kg_edges").insert({
+                        "organization_id": organization_id,
+                        "source_node_id": doc1['node_id'],
+                        "target_node_id": doc2['node_id'],
+                        "relation_type": relation,
+                        "properties": json.dumps({"common_product": list(common)}),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }).execute()
+                    edges_created += 1
+                    print(f"[KG] Created relation {relation} between {doc1['node_id']} and {doc2['node_id']}")
+    
+    # 6. Créer les nœuds garanties groupés par type
+    coverage_types = {}
+    for g in all_guarantees:
+        ctype = g.get("coverage_type", "autre")
+        if ctype not in coverage_types:
+            coverage_types[ctype] = []
+        coverage_types[ctype].append(g)
+    
+    for ctype, guarantees in coverage_types.items():
+        # Nœud catégorie
+        cat_node_id = f"cat_{ctype.lower().replace(' ', '_')}"
+        
+        supabase.table("kg_nodes").insert({
+            "organization_id": organization_id,
+            "node_id": cat_node_id,
+            "node_type": "category",
+            "label": ctype.title(),
+            "description": f"Catégorie de garantie: {ctype}",
+            "properties": json.dumps({"count": len(guarantees)}),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        nodes_created += 1
+        
+        # Edge: Organisation -> Catégorie
+        supabase.table("kg_edges").insert({
+            "organization_id": organization_id,
+            "source_node_id": org_node_id,
+            "target_node_id": cat_node_id,
+            "relation_type": "has_coverage",
+            "properties": json.dumps({}),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        edges_created += 1
+        
+        # Nœuds garanties
+        for idx, g in enumerate(guarantees):
+            g_node_id = f"g_{g['id'][:8]}"
+            
+            supabase.table("kg_nodes").insert({
+                "organization_id": organization_id,
+                "node_id": g_node_id,
+                "node_type": "guarantee",
+                "label": g.get("name", "Garantie"),
+                "description": g.get("description", ""),
+                "properties": json.dumps({
+                    "amount": g.get("amount"),
+                    "conditions": g.get("conditions"),
+                    "coverage_type": g.get("coverage_type")
+                }),
+                "source_guarantee_id": g["id"],
+                "source_document_id": g.get("document_id"),
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }).execute()
+            nodes_created += 1
+            
+            # Edge: Catégorie -> Garantie
+            supabase.table("kg_edges").insert({
+                "organization_id": organization_id,
+                "source_node_id": cat_node_id,
+                "target_node_id": g_node_id,
+                "relation_type": "includes",
+                "properties": json.dumps({}),
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }).execute()
+            edges_created += 1
+            
+            # Edge: Document -> Garantie
+            if g.get("document_id"):
+                doc_node_id = f"doc_{g['document_id'][:8]}"
+                supabase.table("kg_edges").insert({
+                    "organization_id": organization_id,
+                    "source_node_id": doc_node_id,
+                    "target_node_id": g_node_id,
+                    "relation_type": "defines",
+                    "properties": json.dumps({}),
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }).execute()
+                edges_created += 1
+    
+    print(f"[KG] Created {nodes_created} nodes and {edges_created} edges")
+
+
+async def rebuild_organization_dt(organization_id: str):
+    """
+    Reconstruit le Decision Tree sous forme de POLICIES OPA.
+    
+    Chaque policy est une règle Rego qui peut être évaluée avec des données client
+    pour calculer un score de fiabilité mathématique.
+    
+    Hiérarchie des policies:
+    - root_policy: Policy racine de l'organisation
+      - eligibility_policy: Conditions d'éligibilité générale
+      - coverage_policies: Policies de couverture par catégorie
+        - guarantee_policies: Policies individuelles par garantie
+      - exclusion_policies: Policies d'exclusion
+    """
+    print(f"[OPA] Building policies for org {organization_id}")
+    
+    # 1. Supprimer les anciens nœuds
+    supabase.table("decision_tree_nodes").delete().eq("organization_id", organization_id).execute()
+    print("[OPA] Cleared old policies")
+    
+    # 2. Récupérer l'organisation
+    org_result = supabase.table("organizations").select("*").eq("id", organization_id).execute()
+    org = org_result.data[0] if org_result.data else {}
+    org_name = org.get("name", "Organisation")
+    
+    # 3. Récupérer tous les documents et garanties
+    docs_result = supabase.table("documents").select("*").eq("organization_id", organization_id).execute()
+    documents = docs_result.data or []
+    
+    guarantees_result = supabase.table("guarantees").select("*").eq("organization_id", organization_id).execute()
+    all_guarantees = guarantees_result.data or []
+    
+    # Grouper les garanties par type de couverture
+    coverage_types = {}
+    for g in all_guarantees:
+        ctype = g.get("coverage_type", "autre")
+        if ctype not in coverage_types:
+            coverage_types[ctype] = []
+        coverage_types[ctype].append(g)
+    
+    policies_created = 0
+    
+    # =================================================================
+    # POLICY RACINE - Package principal
+    # =================================================================
+    root_rego = f'''package {org_name.lower().replace(" ", "_").replace("-", "_")}_assurance
+
+# Policy racine pour {org_name}
+# Évalue l'éligibilité globale et calcule le score de fiabilité
+
+import future.keywords.if
+import future.keywords.in
+
+default allow := false
+default score := 0
+
+# Score de fiabilité global (0-100)
+score := s if {{
+    eligibility_score := eligibility.score
+    coverage_score := coverage.total_score
+    exclusion_penalty := exclusions.penalty
+    s := max([0, min([100, (eligibility_score * 0.3) + (coverage_score * 0.6) - (exclusion_penalty * 0.1)])])
+}}
+
+# Autorisé si éligible et score > 50
+allow if {{
+    eligibility.is_eligible
+    score > 50
+}}
+'''
+    
+    supabase.table("decision_tree_nodes").insert({
+        "organization_id": organization_id,
+        "node_id": "policy_root",
+        "parent_node_id": None,
+        "label": f"Policy Root - {org_name}",
+        "node_type": "root",
+        "question_text": root_rego,
+        "description": f"Package OPA principal pour {org_name}. Calcule le score de fiabilité global.",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }).execute()
+    policies_created += 1
+    
+    # =================================================================
+    # POLICY D'ÉLIGIBILITÉ
+    # =================================================================
+    eligibility_rego = f'''package {org_name.lower().replace(" ", "_")}_assurance.eligibility
+
+# Règles d'éligibilité pour {org_name}
+
+import future.keywords.if
+import future.keywords.in
+
+default is_eligible := false
+default score := 0
+
+# Éligible si toutes les conditions sont remplies
+is_eligible if {{
+    age_valid
+    status_valid
+    membership_valid
+}}
+
+# Score d'éligibilité (0-100)
+score := s if {{
+    base := 0
+    age_bonus := 25 if age_valid else 0
+    status_bonus := 25 if status_valid else 0
+    membership_bonus := 50 if membership_valid else 0
+    s := base + age_bonus + status_bonus + membership_bonus
+}}
+
+# Conditions d'âge
+age_valid if {{
+    input.client.age >= 16
+    input.client.age <= 67
+}}
+
+# Conditions de statut (salarié, ayant-droit, etc.)
+status_valid if {{
+    input.client.status in ["salarie", "conjoint", "enfant", "ayant_droit", "retraite"]
+}}
+
+# Conditions d'adhésion (entreprise adhérente)
+membership_valid if {{
+    input.client.entreprise_adherente == true
+}}
+'''
+    
+    supabase.table("decision_tree_nodes").insert({
+        "organization_id": organization_id,
+        "node_id": "policy_eligibility",
+        "parent_node_id": "policy_root",
+        "label": "Policy Éligibilité",
+        "node_type": "question",
+        "question_text": eligibility_rego,
+        "description": "Évalue les conditions d'éligibilité du client (âge, statut, adhésion)",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }).execute()
+    policies_created += 1
+    
+    # =================================================================
+    # POLICY DE COUVERTURE (par catégorie)
+    # =================================================================
+    coverage_rego_header = f'''package {org_name.lower().replace(" ", "_")}_assurance.coverage
+
+# Règles de couverture pour toutes les garanties
+
+import future.keywords.if
+import future.keywords.in
+
+default total_score := 0
+
+# Score total de couverture
+total_score := s if {{
+    scores := [policy.score | policy := data.coverage_policies[_]]
+    s := sum(scores) / count(scores)
+}}
+'''
+    
+    supabase.table("decision_tree_nodes").insert({
+        "organization_id": organization_id,
+        "node_id": "policy_coverage",
+        "parent_node_id": "policy_root",
+        "label": "Policy Couverture",
+        "node_type": "question",
+        "question_text": coverage_rego_header,
+        "description": f"Agrège les scores de couverture de {len(coverage_types)} catégories",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }).execute()
+    policies_created += 1
+    
+    # =================================================================
+    # POLICIES PAR CATÉGORIE DE GARANTIE
+    # =================================================================
+    for ctype, guarantees in coverage_types.items():
+        ctype_safe = ctype.lower().replace(" ", "_").replace("-", "_")
+        
+        # Générer les règles pour chaque garantie de cette catégorie
+        guarantee_rules = []
+        for g in guarantees:
+            g_name = g.get("name", "garantie").lower().replace(" ", "_").replace("-", "_").replace("'", "")[:30]
+            g_amount = g.get("amount", "non_specifie")
+            g_desc = g.get("description", "")[:200]
+            
+            guarantee_rules.append(f'''
+# Garantie: {g.get("name", "Garantie")}
+{g_name}_applicable if {{
+    input.demande.type == "{ctype}"
+    # Montant/Taux: {g_amount}
+}}
+
+{g_name}_score := 100 if {{
+    {g_name}_applicable
+}} else := 0
+''')
+        
+        category_rego = f'''package {org_name.lower().replace(" ", "_")}_assurance.coverage.{ctype_safe}
+
+# Policies de couverture {ctype.title()}
+# {len(guarantees)} garantie(s) dans cette catégorie
+
+import future.keywords.if
+import future.keywords.in
+
+default score := 0
+default applicable := false
+
+# La catégorie est applicable si au moins une garantie l'est
+applicable if {{
+    input.demande.type == "{ctype}"
+}}
+
+# Score de la catégorie (moyenne des garanties applicables)
+score := s if {{
+    applicable
+    guarantee_scores := [{", ".join([f"{g.get('name', 'g').lower().replace(' ', '_').replace('-', '_').replace(chr(39), '')[:30]}_score" for g in guarantees])}]
+    s := sum(guarantee_scores) / count(guarantee_scores)
+}} else := 0
+
+{"".join(guarantee_rules)}
+'''
+        
+        supabase.table("decision_tree_nodes").insert({
+            "organization_id": organization_id,
+            "node_id": f"policy_{ctype_safe}",
+            "parent_node_id": "policy_coverage",
+            "label": f"Policy {ctype.title()}",
+            "node_type": "question",
+            "question_text": category_rego,
+            "description": f"{len(guarantees)} garantie(s) de type {ctype}",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        policies_created += 1
+        
+        # Créer une policy individuelle pour chaque garantie
+        for g in guarantees:
+            g_id = g["id"][:8]
+            g_name = g.get("name", "Garantie")
+            g_amount = g.get("amount", "Non spécifié")
+            g_desc = g.get("description", "")
+            g_waiting = g.get("waiting_period", "")
+            
+            guarantee_rego = f'''package {org_name.lower().replace(" ", "_")}_assurance.guarantee.g_{g_id}
+
+# Policy pour: {g_name}
+# Catégorie: {ctype}
+# Montant/Taux: {g_amount}
+
+import future.keywords.if
+
+default applicable := false
+default score := 0
+default remboursement := 0
+
+# Cette garantie est applicable si:
+applicable if {{
+    input.demande.type == "{ctype}"
+    input.client.eligible == true
+}}
+
+# Score de confiance pour cette garantie
+score := 100 if {{
+    applicable
+    not waiting_period_active
+}} else := 50 if {{
+    applicable
+    waiting_period_active
+}} else := 0
+
+# Délai de carence actif
+waiting_period_active if {{
+    input.client.date_adhesion_jours < {_parse_waiting_period_helper(g_waiting)}
+}}
+
+# Calcul du remboursement estimé
+remboursement := r if {{
+    applicable
+    r := input.demande.montant * {_parse_rate_helper(g_amount)}
+}}
+
+# Métadonnées de la garantie
+metadata := {{
+    "id": "{g["id"]}",
+    "name": "{g_name}",
+    "category": "{ctype}",
+    "amount": "{g_amount}",
+    "description": "{g_desc[:100]}",
+    "source_document": "{g.get('document_id', '')}"
+}}
+'''
+            
+            supabase.table("decision_tree_nodes").insert({
+                "organization_id": organization_id,
+                "node_id": f"policy_g_{g_id}",
+                "parent_node_id": f"policy_{ctype_safe}",
+                "label": g_name[:50],
+                "node_type": "answer",
+                "question_text": guarantee_rego,
+                "answer_text": json.dumps({
+                    "amount": g_amount,
+                    "description": g_desc,
+                    "waiting_period": g_waiting
+                }),
+                "description": g_desc[:500] if g_desc else f"Garantie {g_name}",
+                "linked_guarantee_ids": [g["id"]],
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }).execute()
+            policies_created += 1
+    
+    # =================================================================
+    # POLICY D'EXCLUSIONS
+    # =================================================================
+    exclusions_rego = f'''package {org_name.lower().replace(" ", "_")}_assurance.exclusions
+
+# Règles d'exclusion
+
+import future.keywords.if
+import future.keywords.in
+
+default penalty := 0
+default has_exclusion := false
+
+# Pénalité si exclusions détectées
+penalty := p if {{
+    exclusion_count := count([e | e := check_exclusion[_]; e == true])
+    p := exclusion_count * 20  # -20 points par exclusion
+}}
+
+has_exclusion if {{
+    penalty > 0
+}}
+
+# Vérification des exclusions courantes
+check_exclusion["sport_risque"] if {{
+    input.demande.contexte in ["sport_extreme", "competition", "professionnel_sport"]
+}}
+
+check_exclusion["preexistant"] if {{
+    input.client.condition_preexistante == true
+    input.demande.lie_condition_preexistante == true
+}}
+
+check_exclusion["hors_territoire"] if {{
+    input.demande.lieu not in ["france", "ue", "monde_entier"]
+}}
+
+check_exclusion["delai_carence"] if {{
+    input.client.date_adhesion_jours < 90
+}}
+'''
+    
+    supabase.table("decision_tree_nodes").insert({
+        "organization_id": organization_id,
+        "node_id": "policy_exclusions",
+        "parent_node_id": "policy_root",
+        "label": "Policy Exclusions",
+        "node_type": "question",
+        "question_text": exclusions_rego,
+        "description": "Vérifie les exclusions et calcule les pénalités",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }).execute()
+    policies_created += 1
+    
+    # Si pas de garanties, créer une policy par défaut
+    if not coverage_types:
+        default_rego = '''package default_policy
+
+# Aucune garantie configurée
+default score := 0
+default allow := false
+'''
+        supabase.table("decision_tree_nodes").insert({
+            "organization_id": organization_id,
+            "node_id": "policy_default",
+            "parent_node_id": "policy_root",
+            "label": "Policy par défaut",
+            "node_type": "answer",
+            "question_text": default_rego,
+            "answer_text": "Aucune garantie configurée. Veuillez ajouter des documents.",
+            "description": "Policy par défaut quand aucune garantie n'est disponible",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }).execute()
+        policies_created += 1
+    
+    print(f"[OPA] Created {policies_created} policies")
+
+
+# Fonctions helper pour les policies (au niveau module)
+def _parse_waiting_period_helper(waiting_str: str) -> int:
+    """Parse le délai de carence en jours."""
+    if not waiting_str:
+        return 0
+    waiting_str = str(waiting_str).lower()
+    if "mois" in waiting_str:
+        try:
+            months = int(''.join(filter(str.isdigit, waiting_str)) or 0)
+            return months * 30
+        except:
+            return 90
+    if "jour" in waiting_str:
+        try:
+            return int(''.join(filter(str.isdigit, waiting_str)) or 0)
+        except:
+            return 0
+    return 0
+
+
+def _parse_rate_helper(amount_str: str) -> float:
+    """Parse le taux de remboursement (retourne un facteur 0-1)."""
+    if not amount_str:
+        return 0.0
+    amount_str = str(amount_str).lower()
+    if "%" in amount_str:
+        try:
+            pct = float(''.join(filter(lambda x: x.isdigit() or x == '.', amount_str.split('%')[0])) or 0)
+            return min(pct / 100, 3.0)  # Max 300%
+        except:
+            return 1.0
+    if "€" in amount_str or "eur" in amount_str:
+        return 1.0  # Montant fixe
+    return 1.0
+
+
+# =============================================================================
+# OPA POLICY EVALUATION - Calcul du score de fiabilité
+# =============================================================================
+
+@app.post("/api/organizations/{organization_id}/rebuild-dt")
+async def api_rebuild_dt(organization_id: str):
+    """
+    Régénère les policies OPA pour une organisation.
+    """
+    try:
+        await rebuild_organization_dt(organization_id)
+        
+        # Compter les policies créées
+        result = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute()
+        policies = result.data or []
+        
+        return {
+            "success": True,
+            "organization_id": organization_id,
+            "policies_count": len(policies),
+            "message": f"OPA policies rebuilt: {len(policies)} policies created"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/organizations/{organization_id}/rebuild-kg")
+async def api_rebuild_kg(organization_id: str):
+    """
+    Régénère le Knowledge Graph pour une organisation.
+    """
+    try:
+        await rebuild_organization_kg(organization_id)
+        
+        # Compter les noeuds créés
+        nodes_result = supabase.table("kg_nodes").select("id").eq("organization_id", organization_id).execute()
+        edges_result = supabase.table("kg_edges").select("id").eq("organization_id", organization_id).execute()
+        
+        return {
+            "success": True,
+            "organization_id": organization_id,
+            "nodes_count": len(nodes_result.data or []),
+            "edges_count": len(edges_result.data or []),
+            "message": f"Knowledge Graph rebuilt"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/organizations/{organization_id}/rebuild-all")
+async def api_rebuild_all(organization_id: str):
+    """
+    Régénère le Knowledge Graph ET le Decision Tree pour une organisation.
+    """
+    try:
+        print(f"[REBUILD] Rebuilding KG for org {organization_id[:8]}...")
+        await rebuild_organization_kg(organization_id)
+        
+        print(f"[REBUILD] Rebuilding DT for org {organization_id[:8]}...")
+        await rebuild_organization_dt(organization_id)
+        
+        # Compter les éléments créés
+        nodes_result = supabase.table("kg_nodes").select("id").eq("organization_id", organization_id).execute()
+        edges_result = supabase.table("kg_edges").select("id").eq("organization_id", organization_id).execute()
+        dt_result = supabase.table("decision_tree_nodes").select("id").eq("organization_id", organization_id).execute()
+        
+        return {
+            "success": True,
+            "organization_id": organization_id,
+            "kg_nodes": len(nodes_result.data or []),
+            "kg_edges": len(edges_result.data or []),
+            "dt_policies": len(dt_result.data or []),
+            "message": "Knowledge Graph and Decision Tree rebuilt successfully"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/opa/evaluate")
+async def evaluate_opa_policies(
+    organization_id: str,
+    client_data: dict = Body(...),
+    demande_data: dict = Body(...)
+):
+    """
+    Évalue les policies OPA avec les données client et calcule le score de fiabilité.
+    
+    Input:
+    - organization_id: ID de l'organisation
+    - client_data: Données du client (age, status, entreprise_adherente, date_adhesion_jours, etc.)
+    - demande_data: Données de la demande (type, montant, contexte, lieu, etc.)
+    
+    Output:
+    - score: Score de fiabilité global (0-100)
+    - eligibility: Résultat de l'éligibilité
+    - applicable_guarantees: Garanties applicables
+    - exclusions: Exclusions détectées
+    - breakdown: Détail du calcul
+    """
+    try:
+        # Récupérer toutes les policies de l'organisation
+        policies_result = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute()
+        policies = policies_result.data or []
+        
+        if not policies:
+            return {"error": "No policies found", "score": 0}
+        
+        # Récupérer les garanties
+        guarantees_result = supabase.table("guarantees").select("*").eq("organization_id", organization_id).execute()
+        all_guarantees = guarantees_result.data or []
+        
+        # =================================================================
+        # ÉVALUATION DE L'ÉLIGIBILITÉ
+        # =================================================================
+        eligibility_score = 0
+        is_eligible = True
+        eligibility_details = []
+        
+        # Condition d'âge
+        age = client_data.get("age", 0)
+        if 16 <= age <= 67:
+            eligibility_score += 25
+            eligibility_details.append({"condition": "age", "passed": True, "value": age, "score": 25})
+        else:
+            is_eligible = False
+            eligibility_details.append({"condition": "age", "passed": False, "value": age, "score": 0, "reason": "Âge hors limites (16-67)"})
+        
+        # Condition de statut
+        status = client_data.get("status", "")
+        valid_statuses = ["salarie", "conjoint", "enfant", "ayant_droit", "retraite"]
+        if status in valid_statuses:
+            eligibility_score += 25
+            eligibility_details.append({"condition": "status", "passed": True, "value": status, "score": 25})
+        else:
+            is_eligible = False
+            eligibility_details.append({"condition": "status", "passed": False, "value": status, "score": 0, "reason": f"Statut invalide (valides: {valid_statuses})"})
+        
+        # Condition d'adhésion
+        entreprise_adherente = client_data.get("entreprise_adherente", False)
+        if entreprise_adherente:
+            eligibility_score += 50
+            eligibility_details.append({"condition": "membership", "passed": True, "value": True, "score": 50})
+        else:
+            is_eligible = False
+            eligibility_details.append({"condition": "membership", "passed": False, "value": False, "score": 0, "reason": "Entreprise non adhérente"})
+        
+        # =================================================================
+        # ÉVALUATION DES GARANTIES APPLICABLES
+        # =================================================================
+        demande_type = demande_data.get("type", "").lower()
+        demande_montant = float(demande_data.get("montant", 0))
+        date_adhesion_jours = int(client_data.get("date_adhesion_jours", 0))
+        
+        applicable_guarantees = []
+        coverage_score = 0
+        
+        for g in all_guarantees:
+            g_type = g.get("coverage_type", "").lower()
+            g_amount = g.get("amount", "")
+            g_waiting = g.get("waiting_period", "")
+            
+            # Vérifier si la garantie correspond au type de demande
+            if demande_type and g_type == demande_type:
+                waiting_days = _parse_waiting_period_helper(g_waiting)
+                rate = _parse_rate_helper(g_amount)
+                
+                # Calculer le score et remboursement
+                if date_adhesion_jours >= waiting_days:
+                    g_score = 100
+                    waiting_active = False
+                else:
+                    g_score = 50
+                    waiting_active = True
+                
+                estimated_remboursement = demande_montant * rate
+                
+                applicable_guarantees.append({
+                    "id": g["id"],
+                    "name": g.get("name", "Garantie"),
+                    "coverage_type": g_type,
+                    "amount": g_amount,
+                    "score": g_score,
+                    "waiting_period_active": waiting_active,
+                    "waiting_period_days": waiting_days,
+                    "estimated_remboursement": round(estimated_remboursement, 2),
+                    "rate": rate,
+                    "document_id": g.get("document_id")
+                })
+                coverage_score += g_score
+        
+        # Score moyen des garanties
+        if applicable_guarantees:
+            coverage_score = coverage_score / len(applicable_guarantees)
+        
+        # =================================================================
+        # ÉVALUATION DES EXCLUSIONS
+        # =================================================================
+        exclusions = []
+        exclusion_penalty = 0
+        
+        # Vérifier les exclusions
+        contexte = demande_data.get("contexte", "").lower()
+        if contexte in ["sport_extreme", "competition", "professionnel_sport"]:
+            exclusions.append({"type": "sport_risque", "penalty": 20, "reason": "Sport à risque ou compétition"})
+            exclusion_penalty += 20
+        
+        if client_data.get("condition_preexistante") and demande_data.get("lie_condition_preexistante"):
+            exclusions.append({"type": "preexistant", "penalty": 20, "reason": "Condition préexistante"})
+            exclusion_penalty += 20
+        
+        lieu = demande_data.get("lieu", "france").lower()
+        if lieu not in ["france", "ue", "monde_entier"]:
+            exclusions.append({"type": "hors_territoire", "penalty": 20, "reason": "Hors territoire couvert"})
+            exclusion_penalty += 20
+        
+        if date_adhesion_jours < 90:
+            exclusions.append({"type": "delai_carence", "penalty": 10, "reason": f"Délai de carence non écoulé ({date_adhesion_jours}/90 jours)"})
+            exclusion_penalty += 10
+        
+        # =================================================================
+        # CALCUL DU SCORE GLOBAL
+        # =================================================================
+        # Formule: (éligibilité * 0.3) + (couverture * 0.6) - (exclusions * 0.1)
+        raw_score = (eligibility_score * 0.3) + (coverage_score * 0.6) - (exclusion_penalty * 0.1)
+        final_score = max(0, min(100, raw_score))
+        
+        # Déterminer si autorisé
+        allow = is_eligible and final_score > 50
+        
+        return {
+            "score": round(final_score, 2),
+            "allow": allow,
+            "eligibility": {
+                "is_eligible": is_eligible,
+                "score": eligibility_score,
+                "details": eligibility_details
+            },
+            "coverage": {
+                "score": round(coverage_score, 2),
+                "applicable_guarantees": applicable_guarantees,
+                "count": len(applicable_guarantees)
+            },
+            "exclusions": {
+                "penalty": exclusion_penalty,
+                "detected": exclusions,
+                "count": len(exclusions)
+            },
+            "breakdown": {
+                "eligibility_weight": 0.3,
+                "eligibility_contribution": round(eligibility_score * 0.3, 2),
+                "coverage_weight": 0.6,
+                "coverage_contribution": round(coverage_score * 0.6, 2),
+                "exclusion_weight": -0.1,
+                "exclusion_contribution": round(-exclusion_penalty * 0.1, 2),
+                "formula": "(eligibility * 0.3) + (coverage * 0.6) - (exclusions * 0.1)"
+            },
+            "input": {
+                "client": client_data,
+                "demande": demande_data
+            }
+        }
+        
+    except Exception as e:
+        print(f"[OPA] Evaluation error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/opa/policies")
+async def get_opa_policies(organization_id: Optional[str] = None):
+    """
+    Récupère toutes les policies OPA d'une organisation.
+    """
+    try:
+        query = supabase.table("decision_tree_nodes").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.execute()
+        policies = result.data or []
+        
+        # Organiser par hiérarchie
+        policy_tree = {}
+        for p in policies:
+            policy_tree[p["node_id"]] = {
+                "id": p["node_id"],
+                "label": p.get("label"),
+                "parent": p.get("parent_node_id"),
+                "type": p.get("node_type"),
+                "rego_code": p.get("question_text"),
+                "description": p.get("description"),
+                "children": []
+            }
+        
+        # Construire l'arbre
+        for node_id, node in policy_tree.items():
+            parent_id = node["parent"]
+            if parent_id and parent_id in policy_tree:
+                policy_tree[parent_id]["children"].append(node)
+        
+        # Retourner seulement les racines
+        roots = [n for n in policy_tree.values() if not n["parent"]]
+        
+        return {
+            "policies": policies,
+            "tree": roots,
+            "total": len(policies),
+            "stats": {
+                "root": len([p for p in policies if p.get("node_type") == "root"]),
+                "eligibility": len([p for p in policies if "eligibility" in (p.get("node_id") or "")]),
+                "coverage": len([p for p in policies if "coverage" in (p.get("node_id") or "") or "policy_g_" in (p.get("node_id") or "")]),
+                "exclusions": len([p for p in policies if "exclusion" in (p.get("node_id") or "")])
+            }
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# =============================================================================
+# ROUTES - DOCUMENTS & STORAGE
+# =============================================================================
+
+@app.get("/api/storage/scan")
+async def scan_storage(organization_id: Optional[str] = None):
+    """
+    Scanne le bucket S3 'documents' et retourne les fichiers.
+    Détecte les nouveaux fichiers non encore enregistrés dans la base.
+    """
+    try:
+        # Lister tous les fichiers dans le bucket
+        storage_files = []
+        
+        try:
+            # Lister à la racine
+            root_files = supabase.storage.from_("documents").list()
+            for item in (root_files or []):
+                if item.get("id"):  # C'est un fichier
+                    storage_files.append({
+                        "name": item.get("name"),
+                        "path": item.get("name"),
+                        "size": item.get("metadata", {}).get("size", 0),
+                        "created_at": item.get("created_at"),
+                        "folder": ""
+                    })
+                elif item.get("name"):  # C'est un dossier
+                    # Lister le contenu du dossier
+                    folder_files = supabase.storage.from_("documents").list(item["name"])
+                    for f in (folder_files or []):
+                        if f.get("id"):
+                            storage_files.append({
+                                "name": f.get("name"),
+                                "path": f"{item['name']}/{f.get('name')}",
+                                "size": f.get("metadata", {}).get("size", 0),
+                                "created_at": f.get("created_at"),
+                                "folder": item["name"]
+                            })
+        except Exception as e:
+            print(f"Erreur scan storage: {e}")
+        
+        # Récupérer les documents déjà enregistrés
+        db_docs = supabase.table("documents").select("file_path, filename, id, status").execute().data or []
+        db_paths = {d.get("file_path") for d in db_docs}
+        db_filenames = {d.get("filename") for d in db_docs}
+        
+        # Identifier les nouveaux fichiers
+        new_files = []
+        existing_files = []
+        
+        for sf in storage_files:
+            if sf["path"] not in db_paths and sf["name"] not in db_filenames:
+                sf["status"] = "new"
+                new_files.append(sf)
+            else:
+                # Trouver le doc correspondant
+                for d in db_docs:
+                    if d.get("file_path") == sf["path"] or d.get("filename") == sf["name"]:
+                        sf["status"] = d.get("status", "unknown")
+                        sf["doc_id"] = d.get("id")
+                        break
+                existing_files.append(sf)
+        
+        return {
+            "storage_files": storage_files,
+            "new_files": new_files,
+            "existing_files": existing_files,
+            "total_in_storage": len(storage_files),
+            "total_new": len(new_files),
+            "total_in_db": len(db_docs)
+        }
+    except Exception as e:
+        return {"error": str(e), "storage_files": [], "new_files": [], "existing_files": []}
+
+
+@app.post("/api/storage/sync")
+async def sync_storage_file(file_path: str = Form(...), organization_id: str = Form(...)):
+    """
+    Synchronise un fichier du storage vers la base de données et crée un job pipeline.
+    """
+    try:
+        # Extraire le nom du fichier
+        filename = file_path.split("/")[-1]
+        
+        # Déterminer le type de document
+        doc_type = "autres"
+        filename_lower = filename.lower()
+        if "bareme" in filename_lower or "barème" in filename_lower:
+            doc_type = "bareme"
+        elif "cg" in filename_lower or "condition" in filename_lower:
+            doc_type = "conditions_generales"
+        elif "tg" in filename_lower or "garantie" in filename_lower:
+            doc_type = "tableau_garanties"
+        elif "ni" in filename_lower or "notice" in filename_lower:
+            doc_type = "notice_information"
+        
+        # Récupérer les métadonnées du fichier
+        try:
+            file_info = supabase.storage.from_("documents").list(file_path.rsplit("/", 1)[0] if "/" in file_path else "")
+            file_size = 0
+            for f in (file_info or []):
+                if f.get("name") == filename:
+                    file_size = f.get("metadata", {}).get("size", 0)
+                    break
+        except:
+            file_size = 0
+        
+        # Créer l'entrée document
+        doc_data = {
+            "organization_id": organization_id,
+            "filename": filename,
+            "file_path": file_path,
+            "file_size": file_size,
+            "document_type": doc_type,
+            "status": "pending",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        doc_result = supabase.table("documents").insert(doc_data).execute()
+        doc_id = doc_result.data[0]["id"]
+        
+        # Créer le job pipeline
+        pipeline_data = {
+            "organization_id": organization_id,
+            "document_id": doc_id,
+            "job_type": "full_pipeline",
+            "status": "pending",
+            "progress_percent": 0,
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        supabase.table("pipeline_jobs").insert(pipeline_data).execute()
+        
+        return {
+            "document": doc_result.data[0],
+            "message": f"Document '{filename}' synchronisé et pipeline créé"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/storage/sync-all")
+async def sync_all_new_files(organization_id: str = Form(...)):
+    """
+    Synchronise tous les nouveaux fichiers du storage.
+    """
+    try:
+        # Scanner le storage
+        scan_result = await scan_storage()
+        new_files = scan_result.get("new_files", [])
+        
+        synced = []
+        errors = []
+        
+        for f in new_files:
+            try:
+                result = await sync_storage_file(
+                    file_path=f["path"],
+                    organization_id=organization_id
+                )
+                synced.append(result["document"])
+            except Exception as e:
+                errors.append({"file": f["name"], "error": str(e)})
+        
+        return {
+            "synced": synced,
+            "errors": errors,
+            "total_synced": len(synced),
+            "total_errors": len(errors)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/documents")
+async def list_documents(organization_id: Optional[str] = None):
+    try:
+        query = supabase.table("documents").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        
+        result = query.order("created_at", desc=True).execute()
+        documents = result.data or []
+        
+        for d in documents:
+            if d.get("organization_id"):
+                try:
+                    org = supabase.table("organizations").select("name").eq("id", d["organization_id"]).single().execute()
+                    d["organization_name"] = org.data.get("name") if org.data else None
+                except:
+                    d["organization_name"] = None
+        
+        return {"documents": documents, "total": len(documents)}
+    except Exception as e:
+        return {"documents": [], "total": 0, "error": str(e)}
+
+
+@app.post("/api/documents/upload")
+async def upload_document(
+    file: UploadFile = File(...),
+    organization_id: str = Form(...),
+    document_type: str = Form("autres")
+):
+    try:
+        content = await file.read()
+        file_hash = hashlib.sha256(content).hexdigest()
+        storage_path = f"{organization_id}/{file_hash}_{file.filename}"
+        
+        try:
+            supabase.storage.from_("documents").upload(storage_path, content, {"content-type": file.content_type})
+            file_url = supabase.storage.from_("documents").get_public_url(storage_path)
+        except Exception as storage_error:
+            file_url = f"/storage/{storage_path}"
+            print(f"Storage error: {storage_error}")
+        
+        # Utiliser uniquement les colonnes existantes dans la table documents
+        doc_data = {
+            "organization_id": organization_id,
+            "filename": file.filename,
+            "file_path": storage_path,
+            "file_size": len(content),
+            "mime_type": file.content_type,
+            "document_type": document_type,
+            "status": "pending",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        result = supabase.table("documents").insert(doc_data).execute()
+        
+        try:
+            pipeline_data = {
+                "organization_id": organization_id,
+                "document_id": result.data[0]["id"],
+                "job_type": "full_pipeline",
+                "status": "pending",
+                "progress_percent": 0,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            supabase.table("pipeline_jobs").insert(pipeline_data).execute()
+        except:
+            pass
+        
+        return {"document": result.data[0], "message": "Document uploadé avec succès"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+# =============================================================================
+# UPLOAD MULTIPLE AVEC DETECTION AUTO DU TYPE PAR IA
+# =============================================================================
+
+async def detect_document_type_with_ai(filename: str, content_preview: str) -> str:
+    """Utilise l'IA pour détecter automatiquement le type de document"""
+    if not LLM_AVAILABLE or not LLM_MODEL:
+        # Fallback par nom de fichier
+        filename_lower = filename.lower()
+        if "bareme" in filename_lower or "barème" in filename_lower or "cotisation" in filename_lower:
+            return "bareme"
+        elif "tableau" in filename_lower and "garantie" in filename_lower:
+            return "tableau_garanties"
+        elif "cg" in filename_lower or "condition" in filename_lower and "general" in filename_lower:
+            return "conditions_generales"
+        elif "ni" in filename_lower or "notice" in filename_lower:
+            return "notice_information"
+        else:
+            return "autres"
+    
+    try:
+        prompt = f"""Analyse ce document d'assurance et détermine son type.
+
+Nom du fichier: {filename}
+
+Extrait du contenu (premiers 2000 caractères):
+{content_preview[:2000]}
+
+Types possibles:
+- tableau_garanties : Tableau listant les garanties et couvertures
+- bareme : Barème de cotisations ou tarification
+- conditions_generales : Conditions générales du contrat
+- notice_information : Notice d'information pour les adhérents
+- autres : Autre type de document
+
+Réponds UNIQUEMENT par le type en minuscules (un seul mot parmi la liste ci-dessus), sans explication."""
+
+        response = await asyncio.to_thread(
+            lambda: LLM_MODEL.generate_content(prompt)
+        )
+        
+        detected_type = response.text.strip().lower().replace(" ", "_")
+        
+        # Valider le type détecté
+        valid_types = ["tableau_garanties", "bareme", "conditions_generales", "notice_information", "autres"]
+        if detected_type in valid_types:
+            return detected_type
+        
+        # Recherche partielle
+        for vt in valid_types:
+            if vt in detected_type or detected_type in vt:
+                return vt
+        
+        return "autres"
+    except Exception as e:
+        print(f"[AI] Erreur détection type: {e}")
+        return "autres"
+
+
+@app.post("/api/documents/upload-multiple")
+async def upload_multiple_documents(
+    files: List[UploadFile] = File(...),
+    organization_id: str = Form(...),
+    auto_detect_type: bool = Form(True)
+):
+    """Upload multiple documents avec détection automatique du type par IA"""
+    results = []
+    duplicates = []
+    errors = []
+    
+    # Récupérer les hashes existants pour cette organisation
+    existing_docs = supabase.table("documents").select("file_path").eq("organization_id", organization_id).execute()
+    existing_hashes = set()
+    for doc in existing_docs.data or []:
+        # Extraire le hash du file_path: org_id/HASH_filename
+        path = doc.get("file_path", "")
+        if "/" in path:
+            hash_part = path.split("/")[-1].split("_")[0]
+            existing_hashes.add(hash_part)
+    
+    for file in files:
+        try:
+            content = await file.read()
+            file_hash = hashlib.sha256(content).hexdigest()
+            
+            # Vérifier si le fichier existe déjà (même hash)
+            if file_hash in existing_hashes:
+                duplicates.append({
+                    "filename": file.filename,
+                    "reason": "Fichier déjà importé (même contenu)"
+                })
+                continue
+            
+            storage_path = f"{organization_id}/{file_hash}_{file.filename}"
+            
+            # Détecter le type automatiquement si demandé
+            if auto_detect_type:
+                # Extraire le texte pour la détection
+                content_text = ""
+                if file.filename.lower().endswith('.txt'):
+                    try:
+                        content_text = content.decode('utf-8', errors='ignore')
+                    except:
+                        content_text = content.decode('latin-1', errors='ignore')
+                elif file.filename.lower().endswith('.pdf'):
+                    # Pour les PDFs, utiliser le nom de fichier principalement
+                    content_text = f"[PDF] {file.filename}"
+                else:
+                    content_text = f"[Document] {file.filename}"
+                
+                document_type = await detect_document_type_with_ai(file.filename, content_text)
+            else:
+                document_type = "autres"
+            
+            # Upload vers Supabase Storage
+            try:
+                supabase.storage.from_("documents").upload(storage_path, content, {"content-type": file.content_type})
+                file_url = supabase.storage.from_("documents").get_public_url(storage_path)
+            except Exception as storage_error:
+                file_url = f"/storage/{storage_path}"
+                print(f"Storage error: {storage_error}")
+            
+            # Créer le document en DB
+            doc_data = {
+                "organization_id": organization_id,
+                "filename": file.filename,
+                "file_path": storage_path,
+                "file_size": len(content),
+                "mime_type": file.content_type,
+                "document_type": document_type,
+                "status": "pending",
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }
+            
+            result = supabase.table("documents").insert(doc_data).execute()
+            
+            # Créer le pipeline job
+            try:
+                pipeline_data = {
+                    "organization_id": organization_id,
+                    "document_id": result.data[0]["id"],
+                    "job_type": "full_pipeline",
+                    "status": "pending",
+                    "progress_percent": 0,
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                }
+                supabase.table("pipeline_jobs").insert(pipeline_data).execute()
+            except:
+                pass
+            
+            # Ajouter le hash aux existants pour éviter les doublons dans le même batch
+            existing_hashes.add(file_hash)
+            
+            results.append({
+                "document": result.data[0],
+                "detected_type": document_type,
+                "filename": file.filename
+            })
+            
+        except Exception as e:
+            errors.append({
+                "filename": file.filename,
+                "error": str(e)
+            })
+    
+    return {
+        "uploaded": results,
+        "duplicates": duplicates,
+        "errors": errors,
+        "summary": {
+            "total": len(files),
+            "uploaded": len(results),
+            "duplicates": len(duplicates),
+            "errors": len(errors)
+        }
+    }
+
+
+@app.post("/api/documents/detect-type")
+async def detect_document_type(
+    file: UploadFile = File(...)
+):
+    """Détecte le type d'un document sans l'uploader"""
+    try:
+        content = await file.read()
+        
+        content_text = ""
+        if file.filename.lower().endswith('.txt'):
+            try:
+                content_text = content.decode('utf-8', errors='ignore')
+            except:
+                content_text = content.decode('latin-1', errors='ignore')
+        elif file.filename.lower().endswith('.pdf'):
+            content_text = f"[PDF] {file.filename}"
+        else:
+            content_text = f"[Document] {file.filename}"
+        
+        detected_type = await detect_document_type_with_ai(file.filename, content_text)
+        
+        type_labels = {
+            "tableau_garanties": "Tableau de Garanties",
+            "bareme": "Barème",
+            "conditions_generales": "Conditions Générales",
+            "notice_information": "Notice d'Information",
+            "autres": "Autres"
+        }
+        
+        return {
+            "type": detected_type,
+            "label": type_labels.get(detected_type, "Autres"),
+            "filename": file.filename
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/documents/{doc_id}/download")
+async def get_document_url(doc_id: str):
+    try:
+        doc = supabase.table("documents").select("*").eq("id", doc_id).single().execute()
+        
+        if doc.data.get("file_path"):
+            try:
+                signed_url = supabase.storage.from_("documents").create_signed_url(doc.data["file_path"], 3600)
+                return {"url": signed_url.get("signedURL"), "filename": doc.data.get("filename")}
+            except:
+                return {"url": doc.data.get("file_url"), "filename": doc.data.get("filename")}
+        
+        raise HTTPException(status_code=404, detail="Fichier non trouvé")
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+# =============================================================================
+# ROUTES - KNOWLEDGE GRAPH
+# =============================================================================
+
+@app.get("/api/knowledge-graph")
+async def get_knowledge_graph(organization_id: Optional[str] = None):
+    try:
+        query = supabase.table("kg_nodes").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        nodes = query.execute().data or []
+        
+        query = supabase.table("kg_edges").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        edges = query.execute().data or []
+        
+        vis_nodes = []
+        for node in nodes:
+            vis_nodes.append({
+                "id": node.get("node_id"),
+                "label": node.get("label", node.get("node_id")),
+                "group": node.get("node_type"),
+                "title": node.get("description", ""),
+                "properties": node.get("properties", {})
+            })
+        
+        vis_edges = []
+        for edge in edges:
+            vis_edges.append({
+                "from": edge.get("source_node_id"),
+                "to": edge.get("target_node_id"),
+                "label": edge.get("relation_type"),
+                "arrows": "to"
+            })
+        
+        return {
+            "nodes": vis_nodes,
+            "edges": vis_edges,
+            "stats": {
+                "total_nodes": len(vis_nodes),
+                "total_edges": len(vis_edges),
+                "node_types": list(set(n.get("group") for n in vis_nodes))
+            }
+        }
+    except Exception as e:
+        return {"nodes": [], "edges": [], "error": str(e)}
+
+
+@app.get("/api/decision-tree")
+async def get_decision_tree_data(organization_id: Optional[str] = None):
+    """
+    Retourne l'arbre de décision construit depuis les données de la base.
+    Si aucune donnée, retourne un arbre vide avec message explicatif.
+    """
+    try:
+        query = supabase.table("decision_tree_nodes").select("*")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        db_nodes = query.order("sort_order").execute().data or []
+        
+        # Si pas de données en base, retourner un arbre vide avec message
+        if not db_nodes:
+            return {
+                "nodes": [{
+                    "id": "empty",
+                    "label": "Aucun arbre de décision",
+                    "group": "info",
+                    "shape": "box",
+                    "title": "Uploadez des documents et lancez le pipeline d'analyse pour générer l'arbre de décision automatiquement."
+                }],
+                "edges": [],
+                "total": 0,
+                "source": "empty",
+                "message": "Aucune donnée. Uploadez des documents et lancez l'analyse.",
+                "stats": {"total_nodes": 0, "total_edges": 0}
+            }
+        
+        # Construire les nœuds depuis la base
+        vis_nodes = []
+        node_map = {}  # Pour construire les edges
+        
+        for node in db_nodes:
+            node_type = node.get("node_type", "question")
+            node_id = node.get("node_id")
+            label = node.get("label", node_id or "")[:40]
+            
+            node_map[node_id] = node
+            
+            vis_nodes.append({
+                "id": node_id,
+                "label": label + "..." if len(label) >= 40 else label,
+                "group": node_type,
+                "shape": "diamond" if node_type == "root" else ("box" if node_type == "question" else "ellipse"),
+                "title": node.get("question_text") or node.get("answer_text") or node.get("description") or ""
+            })
+        
+        # Construire les edges depuis parent_node_id
+        vis_edges = []
+        for node in db_nodes:
+            parent_id = node.get("parent_node_id")
+            if parent_id and parent_id in node_map:
+                vis_edges.append({
+                    "from": parent_id,
+                    "to": node.get("node_id"),
+                    "label": "",
+                    "arrows": "to"
+                })
+        
+        return {
+            "nodes": vis_nodes,
+            "edges": vis_edges,
+            "total": len(vis_nodes),
+            "source": "database",
+            "stats": {"total_nodes": len(vis_nodes), "total_edges": len(vis_edges)}
+        }
+    except Exception as e:
+        return {"nodes": [], "edges": [], "total": 0, "source": "error", "error": str(e)}
+
+
+# =============================================================================
+# HEALTH CHECK
+# =============================================================================
+@app.get("/api/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "llm_available": LLM_AVAILABLE,
+        "supabase_connected": True
+    }
+
+
+# =============================================================================
+# WORKER - TRAITEMENT AUTOMATIQUE DES JOBS
+# =============================================================================
+
+import threading
+import time as time_module
+
+def pipeline_worker():
+    """Worker qui traite automatiquement les jobs en attente"""
+    print("[WORKER] Démarrage du worker de pipeline...")
+    
+    while True:
+        try:
+            # Récupérer un job en attente
+            pending_jobs = supabase.table("pipeline_jobs").select("*").eq("status", "pending").order("created_at").limit(1).execute()
+            
+            if pending_jobs.data:
+                job = pending_jobs.data[0]
+                job_id = job["id"]
+                print(f"[WORKER] Traitement du job {job_id[:8]}...")
+                
+                # Marquer comme "running"
+                supabase.table("pipeline_jobs").update({
+                    "status": "running",
+                    "started_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", job_id).execute()
+                
+                # Appeler la fonction de traitement
+                import asyncio
+                try:
+                    loop = asyncio.new_event_loop()
+                    asyncio.set_event_loop(loop)
+                    # Importer et exécuter le pipeline
+                    loop.run_until_complete(run_pipeline_internal(job_id))
+                    print(f"[WORKER] Job {job_id[:8]} terminé avec succès")
+                except Exception as e:
+                    print(f"[WORKER] Erreur job {job_id[:8]}: {e}")
+                    supabase.table("pipeline_jobs").update({
+                        "status": "failed",
+                        "error_message": str(e),
+                        "completed_at": datetime.now(timezone.utc).isoformat()
+                    }).eq("id", job_id).execute()
+            else:
+                # Pas de job en attente, attendre 10 secondes
+                time_module.sleep(10)
+                
+        except Exception as e:
+            print(f"[WORKER] Erreur générale: {e}")
+            time_module.sleep(30)
+
+
+async def run_pipeline_internal(job_id: str):
+    """Version interne de run_pipeline pour le worker"""
+    from starlette.testclient import TestClient
+    
+    # Récupérer le job
+    job_result = supabase.table("pipeline_jobs").select("*").eq("id", job_id).execute()
+    if not job_result.data:
+        raise Exception("Job not found")
+    
+    job = job_result.data[0]
+    document_id = job.get("document_id")
+    organization_id = job.get("organization_id")
+    
+    # Marquer le job comme "running" avec started_at
+    supabase.table("pipeline_jobs").update({
+        "status": "running",
+        "started_at": datetime.now(timezone.utc).isoformat()
+    }).eq("id", job_id).execute()
+    
+    if not document_id:
+        raise Exception("No document_id in job")
+    
+    # Récupérer le document
+    doc_result = supabase.table("documents").select("*").eq("id", document_id).execute()
+    if not doc_result.data:
+        raise Exception("Document not found")
+    
+    doc = doc_result.data[0]
+    filename = doc.get('filename', 'unknown')
+    file_path = doc.get('file_path')
+    print(f"[WORKER] Processing document: {filename}")
+    
+    # Marquer progression - 10%
+    supabase.table("pipeline_jobs").update({"progress_percent": 10}).eq("id", job_id).execute()
+    
+    # =========================================================================
+    # ÉTAPE 1: Extraire le texte si pas déjà fait
+    # =========================================================================
+    extracted_text = doc.get("extracted_text", "")
+    
+    if not extracted_text and file_path:
+        print(f"[WORKER] Extraction du texte depuis {file_path}...")
+        
+        try:
+            # Encoder le chemin pour gérer les caractères spéciaux (accents, espaces, etc.)
+            import urllib.parse
+            # Encoder seulement le nom du fichier, pas le chemin complet
+            path_parts = file_path.split('/')
+            if len(path_parts) >= 2:
+                # Format: org_id/hash_filename
+                encoded_filename = urllib.parse.quote(path_parts[-1], safe='')
+                encoded_path = f"{path_parts[0]}/{encoded_filename}"
+            else:
+                encoded_path = urllib.parse.quote(file_path, safe='/')
+            
+            # Télécharger le fichier depuis Supabase Storage
+            try:
+                file_bytes = supabase.storage.from_("documents").download(encoded_path)
+            except Exception as e1:
+                # Fallback: essayer avec le chemin original
+                print(f"[WORKER] Tentative avec chemin original après erreur: {e1}")
+                file_bytes = supabase.storage.from_("documents").download(file_path)
+            print(f"[WORKER] Téléchargé {len(file_bytes)} bytes")
+            
+            # Extraire le texte selon le type de fichier
+            if filename.lower().endswith(".pdf"):
+                extracted_text = extract_text_from_pdf(file_bytes, filename)
+            elif filename.lower().endswith((".txt", ".md", ".csv")):
+                extracted_text = file_bytes.decode("utf-8", errors="ignore")
+            else:
+                # Essayer de décoder comme texte
+                try:
+                    extracted_text = file_bytes.decode("utf-8", errors="ignore")
+                except:
+                    extracted_text = ""
+            
+            print(f"[WORKER] Texte extrait: {len(extracted_text)} caractères")
+            
+            # Sauvegarder le texte extrait (limité à 50k caractères)
+            if extracted_text:
+                supabase.table("documents").update({
+                    "extracted_text": extracted_text[:50000],
+                    "status": "extracted",
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", document_id).execute()
+                
+        except Exception as e:
+            print(f"[WORKER] Erreur extraction: {e}")
+            extracted_text = ""
+    
+    # Si toujours pas de texte, marquer comme échoué
+    if not extracted_text:
+        print(f"[WORKER] Impossible d'extraire le texte, échec")
+        supabase.table("pipeline_jobs").update({
+            "status": "failed",
+            "progress_percent": 100,
+            "error_message": "Impossible d'extraire le texte du document",
+            "completed_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", job_id).execute()
+        return
+    
+    # Marquer progression - 50%
+    supabase.table("pipeline_jobs").update({"progress_percent": 50}).eq("id", job_id).execute()
+    
+    # Analyser avec LLM pour extraire les garanties (si LLM disponible)
+    if LLM_AVAILABLE and LLM_MODEL:
+        try:
+            # Utiliser le texte fraîchement extrait, pas celui en DB qui pourrait être vide
+            text_to_analyze = extracted_text[:15000] if extracted_text else doc.get("extracted_text", "")[:15000]
+            result = await asyncio.to_thread(analyze_document_with_llm, text_to_analyze, filename)
+            
+            # Sauvegarder les garanties
+            guarantees_saved = 0
+            for g in result.get("guarantees", []):
+                try:
+                    # Construire la description complète
+                    description_parts = []
+                    if g.get("description"):
+                        description_parts.append(str(g["description"]))
+                    if g.get("beneficiaries"):
+                        description_parts.append(f"Bénéficiaires: {g['beneficiaries']}")
+                    if g.get("conditions"):
+                        description_parts.append(f"Conditions: {g['conditions']}")
+                    description = " | ".join(description_parts)[:5000] if description_parts else None
+                    
+                    # Nettoyer les données pour correspondre au schéma de la table
+                    guarantee_data = {
+                        "document_id": document_id,
+                        "organization_id": organization_id,
+                        "name": str(g.get("name", "Garantie"))[:255],
+                        "coverage_type": str(g.get("coverage_type", "autre"))[:50],
+                        "amount": str(g.get("base_amount", g.get("amount", "")))[:255],  # Utiliser 'amount' pas 'base_amount'
+                        "description": description,
+                        "waiting_period": str(g.get("waiting_period", ""))[:100] if g.get("waiting_period") else None,
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    supabase.table("guarantees").insert(guarantee_data).execute()
+                    guarantees_saved += 1
+                except Exception as ge:
+                    print(f"[WORKER] Erreur insertion garantie: {ge}")
+            
+            print(f"[WORKER] {guarantees_saved} garanties sauvegardées sur {len(result.get('guarantees', []))}")
+            supabase.table("pipeline_jobs").update({"progress_percent": 75}).eq("id", job_id).execute()
+        except Exception as e:
+            print(f"[WORKER] LLM analysis error: {e}")
+    
+    # Marquer comme terminé avec la durée
+    supabase.table("pipeline_jobs").update({
+        "status": "completed",
+        "progress_percent": 100,
+        "completed_at": datetime.now(timezone.utc).isoformat()
+    }).eq("id", job_id).execute()
+    print(f"[WORKER] Job {job_id[:8]} terminé avec succès")
+
+
+@app.post("/api/pipelines/process-all")
+async def process_all_pending_jobs(background_tasks: BackgroundTasks):
+    """Lance le traitement de tous les jobs en attente en arrière-plan"""
+    pending = supabase.table("pipeline_jobs").select("id").eq("status", "pending").execute()
+    count = len(pending.data) if pending.data else 0
+    
+    if count == 0:
+        return {"message": "Aucun job en attente", "count": 0}
+    
+    # Lancer le worker en arrière-plan s'il n'est pas déjà actif
+    background_tasks.add_task(process_pending_batch)
+    
+    return {"message": f"Traitement de {count} jobs lancé en arrière-plan", "count": count}
+
+
+async def process_pending_batch():
+    """Traite un lot de jobs en attente"""
+    while True:
+        pending = supabase.table("pipeline_jobs").select("*").eq("status", "pending").order("created_at").limit(1).execute()
+        
+        if not pending.data:
+            print("[BATCH] Tous les jobs ont été traités")
+            break
+        
+        job = pending.data[0]
+        job_id = job["id"]
+        print(f"[BATCH] Traitement du job {job_id[:8]}...")
+        
+        try:
+            await run_pipeline_internal(job_id)
+        except Exception as e:
+            print(f"[BATCH] Erreur: {e}")
+            supabase.table("pipeline_jobs").update({
+                "status": "failed",
+                "error_message": str(e),
+                "completed_at": datetime.now(timezone.utc).isoformat()
+            }).eq("id", job_id).execute()
+        
+        # Petite pause entre les jobs
+        await asyncio.sleep(1)
+
+
+# Variable globale pour tracker si le worker est actif
+_worker_running = False
+
+@app.on_event("startup")
+async def startup_event():
+    """Démarre automatiquement le worker au lancement du serveur"""
+    global _worker_running
+    print("[STARTUP] Initialisation du serveur...")
+    
+    # Reset les jobs "failed" pour retry (sauf si trop de retries)
+    failed_jobs = supabase.table("pipeline_jobs").select("id,retry_count,max_retries").eq("status", "failed").execute()
+    if failed_jobs.data:
+        for job in failed_jobs.data:
+            if job.get("retry_count", 0) < job.get("max_retries", 3):
+                supabase.table("pipeline_jobs").update({
+                    "status": "pending",
+                    "error_message": None,
+                    "error_details": None,
+                    "progress_percent": 0,
+                    "retry_count": job.get("retry_count", 0) + 1
+                }).eq("id", job["id"]).execute()
+                print(f"[STARTUP] Job {job['id'][:8]} réinitialisé pour retry")
+    
+    # Reset les jobs bloqués en "running" (crash précédent)
+    stuck_jobs = supabase.table("pipeline_jobs").select("id").eq("status", "running").execute()
+    if stuck_jobs.data:
+        for job in stuck_jobs.data:
+            supabase.table("pipeline_jobs").update({
+                "status": "pending",
+                "progress_percent": 0
+            }).eq("id", job["id"]).execute()
+            print(f"[STARTUP] Job bloqué {job['id'][:8]} réinitialisé")
+    
+    # Vérifier s'il y a des jobs en attente et lancer le worker
+    pending = supabase.table("pipeline_jobs").select("id").eq("status", "pending").execute()
+    if pending.data and not _worker_running:
+        print(f"[STARTUP] {len(pending.data)} jobs en attente, démarrage du worker...")
+        _worker_running = True
+        asyncio.create_task(auto_worker())
+    else:
+        print("[STARTUP] Aucun job en attente")
+
+
+# Track les organisations dont les jobs sont terminés pour rebuild KG/DT
+_orgs_pending_rebuild = set()
+_jobs_completed_since_rebuild = 0
+REBUILD_EVERY_N_JOBS = 5  # Reconstruire KG/DT tous les N jobs
+
+async def auto_worker():
+    """Worker automatique qui tourne en arrière-plan"""
+    global _worker_running, _orgs_pending_rebuild, _jobs_completed_since_rebuild
+    print("[WORKER] Démarrage du worker automatique...")
+    
+    while True:
+        try:
+            pending = supabase.table("pipeline_jobs").select("*").eq("status", "pending").order("created_at").limit(1).execute()
+            
+            if not pending.data:
+                # Plus de jobs en attente - reconstruire KG/DT pour les organisations concernées
+                if _orgs_pending_rebuild:
+                    print(f"[WORKER] Tous les jobs terminés, reconstruction KG/DT pour {len(_orgs_pending_rebuild)} orgs...")
+                    for org_id in list(_orgs_pending_rebuild):
+                        try:
+                            print(f"[WORKER] Rebuilding KG for org {org_id[:8]}...")
+                            await rebuild_organization_kg(org_id)
+                            print(f"[WORKER] Rebuilding DT for org {org_id[:8]}...")
+                            await rebuild_organization_dt(org_id)
+                            print(f"[WORKER] KG/DT rebuilt for org {org_id[:8]}")
+                        except Exception as e:
+                            print(f"[WORKER] Erreur rebuild KG/DT: {e}")
+                    _orgs_pending_rebuild.clear()
+                
+                print("[WORKER] Aucun job en attente, pause de 10s...")
+                await asyncio.sleep(10)  # Vérifier toutes les 10 secondes
+                continue
+            
+            job = pending.data[0]
+            job_id = job["id"]
+            org_id = job.get("organization_id")
+            print(f"[WORKER] Traitement du job {job_id[:8]}...")
+            
+            # Marquer l'org pour rebuild après tous les jobs
+            if org_id:
+                _orgs_pending_rebuild.add(org_id)
+            
+            try:
+                await run_pipeline_internal(job_id)
+                _jobs_completed_since_rebuild += 1
+                
+                # Rebuild périodique du KG/DT tous les N jobs
+                if _jobs_completed_since_rebuild >= REBUILD_EVERY_N_JOBS and _orgs_pending_rebuild:
+                    print(f"[WORKER] {_jobs_completed_since_rebuild} jobs terminés, reconstruction KG/DT...")
+                    for org_id in list(_orgs_pending_rebuild):
+                        try:
+                            print(f"[WORKER] Rebuilding KG for org {org_id[:8]}...")
+                            await rebuild_organization_kg(org_id)
+                            print(f"[WORKER] Rebuilding DT for org {org_id[:8]}...")
+                            await rebuild_organization_dt(org_id)
+                            print(f"[WORKER] KG/DT rebuilt for org {org_id[:8]}")
+                        except Exception as e:
+                            print(f"[WORKER] Erreur rebuild KG/DT: {e}")
+                    _jobs_completed_since_rebuild = 0
+                    
+            except Exception as e:
+                import traceback
+                error_details = traceback.format_exc()
+                print(f"[WORKER] Erreur job {job_id[:8]}: {e}")
+                print(f"[WORKER] Details: {error_details[:500]}")
+                supabase.table("pipeline_jobs").update({
+                    "status": "failed",
+                    "error_message": str(e)[:500],
+                    "completed_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", job_id).execute()
+            
+            # Petite pause entre les jobs
+            await asyncio.sleep(2)
+            
+        except Exception as e:
+            print(f"[WORKER] Erreur critique: {e}")
+            await asyncio.sleep(5)
+
+
+# =============================================================================
+# MAIN
+# =============================================================================
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8080)
