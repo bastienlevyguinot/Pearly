@@ -1,0 +1,129 @@
+{
+  "doc_type": "CCN52_REF125_BAREME",
+  "source_txt": "Corpus_Offres-Produits_AGRICA/CCN52/202201_BAREME_CCN 52_PREV SANTE RETRAITE SUPPL_Ref125.txt",
+  "counts": {
+    "offers": 7,
+    "pricing_rules": 7,
+    "guarantees": 4
+  },
+  "offers": [
+    {
+      "offer_id": "ref125_santeplus_f1",
+      "product": "SantePlus",
+      "label": "Santé+ Formule 1",
+      "price_rank": 1
+    },
+    {
+      "offer_id": "ref125_santeplus_f2",
+      "product": "SantePlus",
+      "label": "Santé+ Formule 2",
+      "price_rank": 2
+    },
+    {
+      "offer_id": "ref125_santeplus_f3",
+      "product": "SantePlus",
+      "label": "Santé+ Formule 3",
+      "price_rank": 3
+    },
+    {
+      "offer_id": "ref125_santeplus_f4",
+      "product": "SantePlus",
+      "label": "Santé+ Formule 4",
+      "price_rank": 4
+    },
+    {
+      "offer_id": "ref125_santeplus_f5",
+      "product": "SantePlus",
+      "label": "Santé+ Formule 5",
+      "price_rank": 5
+    },
+    {
+      "offer_id": "ref125_base_sante_hors_alsace_moselle",
+      "product": "SanteBase",
+      "label": "Santé (base) - hors Alsace-Moselle",
+      "price_rank": 0
+    },
+    {
+      "offer_id": "ref125_base_sante_alsace_moselle",
+      "product": "SanteBase",
+      "label": "Santé (base) - Alsace-Moselle",
+      "price_rank": 0
+    }
+  ],
+  "guarantees": [
+    {
+      "guarantee_id": "Module_Soins",
+      "label": "Module Soins"
+    },
+    {
+      "guarantee_id": "Module_Hospitalisation_Transports",
+      "label": "Module Hospitalisation et Transports"
+    },
+    {
+      "guarantee_id": "Module_Optique",
+      "label": "Module Optique"
+    },
+    {
+      "guarantee_id": "Module_Dentaire",
+      "label": "Module Dentaire"
+    }
+  ],
+  "pricing_rules": [
+    {
+      "rule_id": "ref125_price_ref125_santeplus_f1",
+      "offer_id": "ref125_santeplus_f1",
+      "regime": null,
+      "structure": "Famille",
+      "price_eur_per_month": 10.0,
+      "source": "Ref125 (Santé+) - forfait €/mois/famille"
+    },
+    {
+      "rule_id": "ref125_price_ref125_santeplus_f2",
+      "offer_id": "ref125_santeplus_f2",
+      "regime": null,
+      "structure": "Famille",
+      "price_eur_per_month": 16.0,
+      "source": "Ref125 (Santé+) - forfait €/mois/famille"
+    },
+    {
+      "rule_id": "ref125_price_ref125_santeplus_f3",
+      "offer_id": "ref125_santeplus_f3",
+      "regime": null,
+      "structure": "Famille",
+      "price_eur_per_month": 16.0,
+      "source": "Ref125 (Santé+) - forfait €/mois/famille"
+    },
+    {
+      "rule_id": "ref125_price_ref125_santeplus_f4",
+      "offer_id": "ref125_santeplus_f4",
+      "regime": null,
+      "structure": "Famille",
+      "price_eur_per_month": 16.0,
+      "source": "Ref125 (Santé+) - forfait €/mois/famille"
+    },
+    {
+      "rule_id": "ref125_price_ref125_santeplus_f5",
+      "offer_id": "ref125_santeplus_f5",
+      "regime": null,
+      "structure": "Famille",
+      "price_eur_per_month": 25.0,
+      "source": "Ref125 (Santé+) - forfait €/mois/famille"
+    },
+    {
+      "rule_id": "ref125_price_ref125_base_sante_hors_alsace_moselle",
+      "offer_id": "ref125_base_sante_hors_alsace_moselle",
+      "regime": "Hors Alsace-Moselle",
+      "structure": null,
+      "price_eur_per_month": 10.0,
+      "source": "Ref125 (Frais de Santé) - Total forfait mensuel"
+    },
+    {
+      "rule_id": "ref125_price_ref125_base_sante_alsace_moselle",
+      "offer_id": "ref125_base_sante_alsace_moselle",
+      "regime": "Alsace-Moselle",
+      "structure": null,
+      "price_eur_per_month": 10.0,
+      "source": "Ref125 (Frais de Santé) - Total forfait mensuel"
+    }
+  ]
+}

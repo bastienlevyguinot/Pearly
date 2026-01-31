@@ -1,0 +1,3902 @@
+--- PAGE 1 ---
+ 
+CONVENTION COLLECTIVE
+NATIONALE DE 1952 (AVENANT 51)
+CPCEA
+CONDITIONS GÉNÉRALES
+
+--- PAGE 2 ---
+SOMMAIRE
+CONDITIONS GÉNÉRALES | CPCEA
+2
+1 PRÉAMBULE
+2 DISPOSITIONS GENERALES
+2.1 COMPOSITION DU CONTRAT
+2.2 OBJET DU CONTRAT
+2.3 ORGANISME ASSUREUR
+2.4 DELEGATION DE GESTION
+2.5 LA GARANTIE ASSISTANCE
+2.6 LE RESEAU DE SOINS
+2.7 PRESCRIPTION
+2.8 PROTECTION DES DONNEES A CARACTERE
+PERSONNEL
+2.9 RECLAMATIONS – MEDIATION
+2.10 FAUSSE DECLARATION
+2.11 LUTTE CONTRE LA CORRUPTION
+2.12 RECOURS CONTRE LE TIERS RESPONSABLE
+2.13 LUTTE CONTRE LE BLANCHIMENT DES CAPITAUX ET LE
+FINANCEMENT DU TERRORISME
+3 EXECUTION DU CONTRAT
+3.1 PRESENTATION DU CONTRAT
+3.2 ADHESION DES ENTREPRISES
+3.3 PRISE D’EFFET, DUREE ET RESILIATION DU CONTRAT
+3.4 COMMUNICATION DES FRAIS DE GESTION
+6
+7
+7
+7
+7
+8
+8
+8
+8
+8
+9
+9
+10
+10
+10
+11
+11
+11
+11
+12
+
+--- PAGE 3 ---
+CONDITIONS GÉNÉRALES | CPCEA
+3
+3.5 REVISION DES GARANTIES OU DES COTISATIONS
+3.6 GROUPE ASSURE
+3.7 AFFILIATION ET PRISE D’EFFET DES GARANTIES
+3.8 OBLIGATIONS DE L’INSTITUTION
+3.9 OBLIGATIONS DE L’ENTREPRISE ADHERENTE
+3.10 OBLIGATIONS DU PARTICIPANT
+4 COTISATIONS
+4.1 TAUX, MONTANT ET ASSIETTE DES COTISATIONS
+4.2 DISPOSITIONS SPÉCIFIQUES A LA COTISATION FRAIS DE
+SANTE 
+4.3 MODALITES DE PAIEMENT DES COTISATIONS
+4.4 DEFAUT DE PAIEMENT DES COTISATIONS
+5 GARANTIES DE PREVOYANCE
+5.1 INCAPACITE TEMPORAIRE DE TRAVAIL
+5.2 INCAPACITE PERMANENTE DE TRAVAIL
+5.3 REVALORISATION DES PRESTATIONS INCAPACITÉ DE
+TRAVAIL 
+5.4 CUMUL DES PRESTATIONS INCAPACITÉ DE TRAVAIL 
+5.5 CONTRÔLE DE L’INSTITUTION 
+5.6 CAPITAL DÉCÈS
+5.7 RENTE EDUCATION
+5.8 INDEMNITÉ FRAIS D’OBSÈQUES 
+5.9 CESSATION DE LA GARANTIE DÉCÈS
+5.10 PORTABILITÉ DES DROITS
+5.11 EXCLUSIONS DES GARANTIES DE PRÉVOYANCE 
+6 GARANTIE FRAIS DE SANTE
+6.1 BENEFICIAIRES DE LA GARANTIE
+12
+12
+13
+14
+15
+15
+16
+16
+16
+17
+17
+18
+18
+19
+19
+19
+20
+20
+21
+22
+22
+22
+22
+23
+23
+
+--- PAGE 4 ---
+CONDITIONS GÉNÉRALES | CPCEA
+4
+6.2 ENTREE EN VIGUEUR DE LA GARANTIE
+6.3 MONTANT DE LA GARANTIE
+6.4 LIMITES ET EXCLUSIONS DE LA GARANTIE
+6.5 ETENDUE TERRITORIALE DE LA GARANTIE
+6.6 REGLEMENT DES PRESTATIONS ET CONTRÔLE
+6.7 CESSATION DE LA GARANTIE
+6.8 MAINTIEN DE LA GARANTIE
+7 MAINTIEN DES GARANTIES PREVOYANCE ET FRAIS DE SANTE AU TITRE DE LA
+PORTABILITE
+7.1 PRÉSENTATION DU DISPOSITIF
+7.2 BENEFICIAIRES
+7.3 OUVERTURE ET DUREE DES DROITS A PORTABILITE
+7.4 OBLIGATIONS DE L’ENTREPRISE ADHERENTE
+7.5 OBLIGATIONS DE L’ANCIEN SALARIE
+7.6 PRESTATIONS
+7.7 CESSATION DE LA PORTABILITE
+8 DEFINITIONS DES AYANTS DROIT
+9 DEFINITIONS DES TERMES PROPRES AU CONTRAT
+10 TABLEAUX DE LA GARANTIE FRAIS DE SANTE
+10.1 Tableaux de la garantie frais de santé (Hors Alsace-
+Moselle et Alsace-Moselle)
+11 RÉSEAU DE SOINS
+12 GARANTIE ASSISTANCE
+12.1 Tableau des prestations
+23
+23
+24
+25
+25
+25
+25
+27
+27
+27
+27
+27
+28
+28
+28
+29
+30
+33
+33
+38
+39
+39
+
+--- PAGE 5 ---
+CONDITIONS GÉNÉRALES | CPCEA
+5
+13 GARANTIE ASSISTANCE
+13.1 Conditions Générales
+41
+41
+
+--- PAGE 6 ---
+PRÉAMBULE
+CONDITIONS GÉNÉRALES | CPCEA
+6
+Les garanties du régime de protection sociale complémentaire des
+ingénieurs et cadres des entreprises et exploitations de la production
+agricole, institué par la Convention Collective Nationale du 2 avril 1952 et
+ses différents avenants, sont régies par:
+les présentes Conditions générales pour ce qui révèle de la prévoyance
+et de la santé;
+les Conditions Générales du Plan d’Epargne Retraite CPCEA (assuré
+par CPCEA Retraite Supplémentaire depuis le 02/06/2021) s’agissant
+de la retraite supplémentaire.
+Ladite Convention a été modifiée par l’avenant n°51 conclu par les
+partenaires sociaux en date du 2 juin 2021. 
+Lorsqu’elles sont souscrites, les garanties permettent d’assurer aux salariés
+des prestations de prévoyance, de frais de santé et de retraite
+supplémentaire répondant aux obligations conventionnelles.
+Les présentes Conditions générales sont applicables à compter du 1er 
+janvier 2022.
+Les salariés sont nommés ci-après « participants ».
+CPCEA est dénommée ci-après « l’Institution ».
+L’entreprise qui adhère au présent contrat est dénommée ci-
+après « entreprise adhérente ».
+
+--- PAGE 7 ---
+CONDITIONS GÉNÉRALES | CPCEA
+7
+TITRE 2
+DISPOSITIONS
+GENERALES
+A
+R
+TI
+C
+L
+E
+2.1
+COMPOSITION DU CONTRAT
+Le présent contrat se compose :
+des présentes Conditions générales ;
+du bulletin d’adhésion valant engagement de l’entreprise
+de faire bénéficier l’ensemble des salariés appartenant au
+groupe assuré, des garanties définies par la CCN de 1952 et
+souscrites par l’entreprise ;
+d’un certificat d’adhésion valant conditions particulières
+signé par CPCEA et confirmant la prise en compte de
+l’adhésion de l’entreprise.
+A
+R
+TI
+C
+L
+E
+2.2
+OBJET DU CONTRAT
+Les présentes Conditions générales décrivent les garanties
+de prévoyance et frais de santé instituées par les partenaires
+sociaux de la Convention Collective Nationale du 2 avril
+1952 modifiée par ses avenants ultérieurs et étendue par le
+ministère de l’Agriculture et de l’Agroalimentaire. Ces
+garanties, lorsqu’elles sont souscrites, revêtent un caractère
+collectif et obligatoire pour l’ensemble des salariés
+appartenant au groupe assuré.
+Entrent dans le champ d’application de la CCN de 1952 toutes
+les entreprises et exploitations agricoles dont l’activité relève
+des fédérations signataires de ladite convention.
+Sont ainsi visées toutes les entreprises et exploitations
+agricoles de quelque nature qu’elles soient, dont l’activité est
+définie par le Code rural et de la pêche maritime aux articles
+L. 722-1, 1°, 2° (à l’exception des entreprises des parcs et jardins
+dont l’activité est définie au 2° de l’article L. 722-2 du même
+Code), 3°, 4° et 6° et L. 722-20, 2°, 3° et 7°.
+Entrent également dans le champ d’application les
+entreprises ou exploitations agricoles appartenant à une
+branche professionnelle ayant adhéré à la CCN de
+1952 antérieurement à l’avenant n° 45.
+Demeurent hors champ, en application de l’arrêté d’extension
+du 19 décembre 1975, les employeurs de salariés et anciens
+salariés qui, avant la généralisation de la retraite
+complémentaire, n’entraient pas dans le champ d’application
+de la présente convention et qui ont adhéré pour leur
+personnel d’encadrement avant cette date, soit de leur propre
+chef, soit en vertu d’un accord collectif, à une institution de
+retraite complémentaire de cadres mettant en oeuvre la
+Convention Collective Nationale de retraite et de prévoyance
+des cadres du 14 mars 1947, et qui continuent à adhérer à cette
+institution pour les catégories de personnel visées  par l’acte
+d’adhésion.
+A
+R
+TI
+C
+L
+E
+2.3
+ORGANISME ASSUREUR
+Les garanties du contrat  sont assurées par :
+CPCEA, Institution de prévoyance, régie par le Code de la
+Sécurité sociale, sise 21 rue de la Bienfaisance - 75382 Paris
+Cedex 08, dénommée ci-après « l’Institution »,
+La garantie assistance est assurée par :
+Mutuaide Assistance, 126 rue de la Piazza, 93160 Noisy-le-
+Grand.
+CPCEA et Mutuaide Assistance sont soumis au contrôle de
+l’Autorité de Contrôle Prudentiel et de Résolution (ACPR), dont
+le siège se situe 4, place de Budapest, CS 92459, 75436 PARIS
+cedex 09.
+CPCEA peut être désignée dans la documentation
+contractuelle et les documents de nature publicitaire ou
+commerciale sous le label AGRICA PREVOYANCE.
+
+--- PAGE 8 ---
+CONDITIONS GÉNÉRALES | CPCEA
+8
+A
+R
+TI
+C
+L
+E
+2.4
+DELEGATION DE GESTION
+Pour les entreprises de la métropole :
+La gestion administrative des prestations incapacité
+temporaire de travail et frais de santé est déléguée aux
+caisses de la Mutualité Sociale Agricole dont relèvent les
+entreprises adhérentes et les participants.
+Pour les entreprises des départements et régions d’outre-
+mer (DROM) :
+- Prévoyance
+La gestion des prestations incapacité temporaire de travail
+est assurée directement par l’Institution.
+- Santé
+L’Institution délègue le versement des prestations
+complémentaires frais de santé à la CCMO Mutuelle, 6, avenue
+du Beauvaisis, PAE du Haut-Villé, BP 50993, 60014 BEAUVAIS
+Cedex.
+A
+R
+TI
+C
+L
+E
+2.5
+LA GARANTIE ASSISTANCE
+Le présent contrat propose une garantie « Assistance », dont
+la mise en oeuvre et les modalités sont décrites au Titre 12 du
+présent contrat.
+A
+R
+TI
+C
+L
+E
+2.6
+LE RESEAU DE SOINS
+Les salariés couverts et, le cas échéant, leurs ayants droit
+bénéficient des services proposés par le réseau de soins. 
+Ces services sont mis en œuvre par la société Carte Blanche
+Partenaires, 26 rue Laffitte - 75009 Paris.
+A
+R
+TI
+C
+L
+E
+2.7
+PRESCRIPTION
+Conformément aux articles L. 932-13 du Code de la Sécurité
+sociale, toute action relative aux garanties du présent contrat
+est prescrite, à compter de l’événement qui y donne
+naissance :
+par 2 ans en ce qui concerne l’appel de cotisations ;
+par 2 ans en ce qui concerne la garantie frais de santé ;
+par 5 ans en ce qui concerne la garantie incapacité
+temporaire de travail ;
+par 2 ans en ce qui concerne la garantie incapacité
+permanente de travail ;
+par 10 ans en ce qui concerne la garantie décès, lorsque
+le bénéficiaire est une personne distincte de l’assuré et par
+2 ans lorsque le bénéficiaire est l’assuré.
+Toutefois ce délai ne court :
+en cas de réticence, omission, déclaration fausse ou
+inexacte sur le risque couru, que du jour où l’Institution en
+a eu connaissance ;
+en cas de réalisation du risque, que du jour où les intéressés
+en ont eu connaissance, s’ils prouvent qu’ils l’ont ignorée
+jusque-là.
+Quand l’action de l’entreprise adhérente, du participant, du
+bénéficiaire ou de l’ayant droit contre l’Institution a pour
+cause le recours d’un tiers, le délai de prescription ne court
+que du jour où ce tiers a exercé une action en justice contre
+l’entreprise adhérente, le participant, le bénéficiaire ou
+l’ayant droit ou a été indemnisé par celui-ci.
+En application de l’article L. 932-13-3 du Code de la Sécurité
+sociale, la prescription est interrompue par une des causes
+ordinaires d’interruption de celle-ci. Elles sont énumérées aux
+articles 2240 et suivants du Code civil. Il s’agit notamment de :
+la reconnaissance par le débiteur du droit de celui contre
+lequel on prescrit (article 2240 du Code civil) ;
+une demande en justice, même en référé, jusqu’à
+l’extinction de l’instance. Il en est de même lorsque la
+demande en justice est portée devant une juridiction
+incompétente ou lorsque l’acte de saisine de la juridiction
+est annulé par l’effet d’un vice de procédure (articles 2241
+et 2242 du Code civil). L’interruption est non avenue si le
+demandeur se désiste de sa demande ou laisse périmer
+l’instance, ou si sa demande est définitivement rejetée
+(article 2243 du Code civil) ;
+un acte d’exécution forcée ou une mesure conservatoire
+prise en application du Code des procédures civiles
+d’exécution (article 2244 du Code civil).
+La prescription est également interrompue par :
+la désignation d’experts à la suite d’une demande de
+prestation ;
+l’envoi d’une lettre recommandée ou d’un envoi
+recommandé électronique, avec accusé de réception,
+adressé par l’Institution à l’entreprise adhérente en ce qui
+concerne l’action en paiement de la cotisation et par le
+participant à l’Institution  en ce qui concerne le règlement
+de la prestation.
+A
+R
+TI
+C
+L
+E
+2.8
+PROTECTION DES DONNEES A CARACTERE
+PERSONNEL
+Un traitement des données à caractère personnel sera mis en
+oeuvre dans le cadre du présent contrat. L’Institution est la
+responsable de ce traitement.
+Les données que l’Institution traite sont indispensables à la
+mise en oeuvre du présent contrat. Le fondement légal
+justifiant le traitement des données est, soit l’intérêt légitime
+de l’Institution, soit le respect d’une obligation
+conventionnelle ou réglementaire.
+Sont traitées les catégories de données suivantes :
+les coordonnées professionnelles des représentants de
+l’Entreprise (nom, prénom, numéro de téléphone, e-mails
+professionnels) ;
+
+--- PAGE 9 ---
+CONDITIONS GÉNÉRALES | CPCEA
+9
+les données d’identification des participants et, s’il y a lieu,
+des ayants droit et des bénéficiaires (numéro de Sécurité
+sociale, civilité, nom, prénom, date et lieu de naissance,
+adresse postale, numéro de téléphone, e-mail) ;
+les données relatives à leur situation professionnelle ;
+les données relatives aux décomptes des frais médicaux
+et de soins ;
+dans le respect du secret médical, les données santé
+communiquées au Médecin conseil de l’Institution ;
+les données bancaires des participants ;
+le cas échéant, le numéro d’identification de l’espace privé
+du site internet.
+Ces données sont traitées pour les finalités suivantes :
+la gestion de la relation contractuelle et commerciale avec
+l’Entreprise ;
+la gestion administrative et financière du présent contrat ;
+l’appel des cotisations et le paiement des prestations ;
+la prospection commerciale en vue de la souscription de
+contrats individuels d’assurance de personnes, améliorant
+ou complétant les garanties du présent contrat ;
+l’élaboration de statistiques, d’indicateurs de gestion et de
+qualité ;
+la gestion des éventuelles procédures de médiation ou des
+éventuelles procédures précontentieuses et
+contentieuses ;
+la lutte contre la corruption, le blanchiment de capitaux
+et le financement du terrorisme ;
+la lutte contre la déshérence ;
+la gestion de l’espace privé du site internet.
+Afin de lutter contre la fraude à l’assurance, des données
+personnelles pourront être utilisées pour prévenir, détecter et
+gérer les fraudes quel qu’en soit l’auteur.   
+Dans le cadre du dispositif de lutte contre la fraude, ces
+données personnelles peuvent faire l’objet d’un traitement par
+l’Institution et conduire à l’inscription sur une liste de personnes
+présentant un risque de fraude.
+Les destinataires des données sont :
+l’Institution et les services de celle-ci ;
+les personnes qui en raison de leurs fonctions sont
+habilitées à traiter les données et notamment les éventuels
+mandataires, délégataires de gestion, intermédiaires,
+réassureurs, coassureurs, distributeurs, les organismes
+professionnels et organismes assureurs tiers intervenant au
+présent contrat.
+Les données ne font pas l’objet d’un transfert vers des pays
+tiers n’appartenant pas à l’Union Européenne. Si toutefois, elles
+devaient faire l’objet d’un tel transfert, l’Institution s’engage à
+l’effectuer en conformité avec la réglementation européenne
+et nationale relative à la protection des données à caractère
+personnel.
+Les données sont conservées pendant la durée du présent
+contrat, augmentée de la durée d’archivage et de la durée
+la plus longue des prescriptions légales.
+Dans le cadre du traitement, aucune prise de décision
+automatisée, y compris le profilage, n’est mise en oeuvre.
+Les personnes concernées disposent d’un droit d’accès, de
+rectification, d’effacement, de limitation du traitement,
+d’opposition, ainsi que du droit à la portabilité et à la
+communication post-mortem de leurs données.
+Elles ont le droit d’introduire une réclamation auprès de la
+Commission Nationale de l’Informatique et des Libertés.
+Elles peuvent exercer leurs droits en s’adressant au Délégué
+à la Protection des données par courrier électronique à
+l’adresse : dpo.blf@goupagrica.com ou par courrier postal à
+l’adresse : 
+Groupe AGRICA
+Direction déléguée Maîtrise des Risques
+21 rue de la Bienfaisance - 75382 PARIS cedex 08.
+A
+R
+TI
+C
+L
+E
+2.9
+RECLAMATIONS – MEDIATION
+En cas de désaccord persistant concernant le contrat et en
+dehors de toute demande de renseignement ou d’avis, le
+participant peut adresser une réclamation :
+soit par courrier à l’adresse suivante : CPCEA, Service
+Réclamations, 21 rue de la Bienfaisance 75382 Paris cedex
+08 ; 
+soit par courriel sur le site internet d'AGRICA,
+www.groupagrica.com, en cliquant sur la rubrique :
+ "Contactez-nous" puis en sélectionnant le motif « Réclama-
+tion » dans la partie « Sujet de votre demande ».
+Afin que la demande soit traitée dans les plus brefs délais, les
+informations suivantes doivent être communiquées : 
+le code client de l’entreprise ou du participant ;
+le domaine concerné  (prévoyance, santé).
+Dès lors, CPCEA lui adresse un accusé de réception dans les
+10 jours suivants, puis traite la réclamation dans un délai
+maximal de 2 mois.
+Par suite, un recours peut être présenté par l’entreprise ou le
+participant auprès du Médiateur de la protection sociale
+(CTIP), en adressant le dossier complet :
+soit par courrier au siège du CTIP (Centre Technique des
+Institutions de Prévoyance), 10 rue Cambacérès, 75008
+PARIS ;
+soit par voie électronique sur le site internet du CTIP,
+www.ctip.asso.fr, en cliquant sur la rubrique "Médiateur de
+la protection sociale" puis en complétant le formulaire de
+saisine en ligne.
+A
+R
+TI
+C
+L
+E
+2.10
+FAUSSE DECLARATION
+Les déclarations faites tant par l’employeur que par le
+participant servent de base aux garanties.
+L’Institution peut opérer une vérification des données ainsi
+communiquées.
+Toute déclaration intentionnellement fausse ou incomplète,
+réticence, omission ou inexactitude dans la déclaration du
+risque entraîne l’application des sanctions prévues par le
+Code de la Sécurité sociale, c’est-à-dire, suivant le cas, la
+nullité de l’assurance ou la réduction des prestations.
+Les cotisations payées demeurent acquises à l’Institution.
+
+--- PAGE 10 ---
+CONDITIONS GÉNÉRALES | CPCEA
+10
+A
+R
+TI
+C
+L
+E
+2.11
+LUTTE CONTRE LA CORRUPTION
+L’entreprise adhérente s’engage tant pour elle-même que
+pour l’ensemble des personnes sous sa responsabilité ou
+agissant en son nom et pour son compte, pendant toute la
+durée d’exécution du contrat, à respecter l’ensemble des lois,
+réglementations et normes afférentes à la lutte contre la
+corruption.
+L’entreprise adhérente garantit que ni elle ni aucune personne
+sous sa responsabilité ou agissant en son nom et/ou pour son
+compte, n’a accordé ni n’accordera d’offre, de rémunération
+ou de paiement ou avantage d’aucune sorte, constituant ou
+pouvant constituer un acte ou une  tentative  de  corruption,
+directement  ou indirectement, en  vue  ou  en  contrepartie  
+de  l’attribution/l’exécution  du  contrat.
+L’entreprise adhérente s’engage à informer immédiatement le
+Groupe AGRICA de toute mise en examen/ enquête/
+condamnation ou procédure judiciaire engagée par toute
+autorité publique et relative à une violation des lois et
+réglementations afférentes à la lutte contre la corruption.
+A
+R
+TI
+C
+L
+E
+2.12
+RECOURS CONTRE LE TIERS RESPONSABLE
+Pour le paiement des prestations à caractère indemnitaire,
+l’Institution est subrogée jusqu’à concurrence desdites
+prestations dans les droits et actions du participant, du
+bénéficiaire ou de leurs ayants droit contre les tiers
+responsables conformément à l’article L. 931-11 du Code de la
+Sécurité sociale. 
+En application de ce texte, lorsque le participant est victime
+d’un accident (accident de la circulation, accident
+domestique, agression, …), il doit, sous peine de perdre ses
+droits aux garanties, déclarer à l’assureur de l’auteur de
+l’accident le nom de l’Institution en tant que tiers payeur.
+A
+R
+TI
+C
+L
+E
+2.13
+LUTTE CONTRE LE BLANCHIMENT DES
+CAPITAUX ET LE FINANCEMENT DU
+TERRORISME
+Les opérations du présent contrat s’inscrivent dans le cadre
+de la lutte contre le blanchiment des capitaux et le
+financement du terrorisme conformément aux articles L.561-
+1 et suivants du Code monétaire et financier. 
+Dans ce cadre, l’Institution se réserve le droit de demander
+tout justificatif relatif à l’identification de l’entreprise ou à
+l’origine des fonds qui lui sont versés. 
+L’Institution procède à nouveau à l’identification de
+l’entreprise lorsqu’elle a de bonnes raisons de penser que
+l’identité et les éléments d’identification précédemment
+obtenus ne sont plus exacts ou pertinents, conformément à
+l’article R.561-11 du Code monétaire et financier. 
+L’entreprise adhérente doit informer l’Institution en cas
+d’évolution de sa structure juridique, en cas de changement
+de dirigeant ou en cas de survenance de tout autre
+événement de nature à faire évoluer son identification.
+
+--- PAGE 11 ---
+CONDITIONS GÉNÉRALES | CPCEA
+11
+TITRE 3
+EXECUTION DU
+CONTRAT
+A
+R
+TI
+C
+L
+E
+3.1
+PRESENTATION DU CONTRAT
+Le présent contrat assure :
+une couverture de prévoyance complémentaire
+obligatoire pour tous les salariés appartenant au groupe
+assuré défini au présent contrat ;
+une couverture complémentaire frais de santé obligatoire
+pour tous les salariés appartenant au groupe assuré défini
+au présent contrat. Cette couverture est définie au tableau
+des garanties figurant au Titre 10 des présentes Conditions
+générales.
+A
+R
+TI
+C
+L
+E
+3.2
+ADHESION DES ENTREPRISES
+Afin de satisfaire à leurs obligations conventionnelles résultant
+de la CCN de 1952, toutes les entreprises entrant dans le
+champ d’application territorial et professionnel de ladite CCN
+peuvent adhérer à la CPCEA.
+Toutes les entreprises relevant de la CCN de 1952 peuvent
+demander, dès l’embauche ou dès la promotion de leur
+premier salarié cadre, leur adhésion à l’Institution qui leur
+adresse, en retour, un dossier d’adhésion comprenant
+notamment les présentes Conditions générales et un bulletin
+d’adhésion.
+Le bulletin d’adhésion doit être signé et retourné par
+l’entreprise à l’Institution, dans le délai maximal de 30 jours 
+suivant la date d’envoi du dossier d’adhésion. Dès réception
+du bulletin d’adhésion, l’Institution procède à l’enregistrement
+de l’adhésion de l’entreprise et lui confirme la prise en compte
+de celle-ci par l’envoi d’un certificat d’adhésion récapitulant
+les garanties souscrites.
+L’entreprise qui adhère à au moins l’une des garanties décrite
+dans les présentes Conditions générales est dénomée ci-
+après "entreprise adhérente".
+A
+R
+TI
+C
+L
+E
+3.3
+PRISE D’EFFET, DUREE ET RESILIATION DU
+CONTRAT
+3.3.1Prise d’effet
+Le présent contrat prend effet :
+dès le 1er jour de l'embauche ou de la promotion d'un
+premier salarié appartenant au groupe assuré tel que
+défini à l'article "Groupe assuré";
+dans tous les autres cas, dès le 1er jour du mois civil qui suit
+la réception du bulletin d’adhésion par l’Institution.
+Le certificat d’adhésion de l’entreprise précise la prise d’effet
+du contrat.
+3.3.2Durée
+Le présent contrat expire le 31 décembre de l’année encours
+et se renouvelle ensuite par tacite reconduction le 1er jour de
+chaque année civile.
+L’entreprise, qui continue de relever de la CCN de 1952 mais
+qui n’a plus de salarié appartenant au groupe assuré,
+demeure entreprise adhérente au sens du présent contrat.
+
+--- PAGE 12 ---
+CONDITIONS GÉNÉRALES | CPCEA
+12
+3.3.3Résiliation
+Résiliation annuelle
+La résiliation de l’adhésion au contrat par l’entreprise
+adhérente ou par l’Institution s’effectue au moins deux mois
+avant la date d’échéance, soit au plus tard le 31 octobre de
+l’année en cours pour que l’adhésion au contrat cesse de
+produire ses effets au 31 décembre de cette même année. 
+Dans le cas d’une résiliation par l’entreprise adhérente, le
+cachet de la poste, la date d’expédition du recommandé
+électronique ou la date figurant sur le récépissé actant de la
+demande de résiliation font foi du respect du préavis de deux
+mois.
+La résiliation par l’Institution s’effectue par lettre
+recommandée avec accusé de réception, le cachet de la
+poste faisant foi du respect du délai de préavis.
+En tout état de cause, la résiliation des garanties emporte, le
+cas échéant, résiliation des options éventuellement souscrites
+par l’entreprise.
+En cas de résiliation des garanties, les engagements
+réciproques de l’entreprise adhérente et de l’Institution
+prennent fin à la date d’effet de la résiliation, sauf pour les
+risques pris en charge antérieurement à celle-ci qui
+continuent à ouvrir droit au versement des prestations.
+Dans ces situations, l’Institution maintiendra les prestations
+encours de service, et ce, au niveau atteint à la date d’effet
+de la résiliation.
+En cas de changement d’organisme assureur, l’entreprise, en
+application de l’article L. 912-3 du Code de la Sécurité sociale,
+organisera les modalités de la poursuite des revalorisations
+des prestations en cours de service.
+En cas de résiliation de la garantie frais de santé, l’entreprise
+organisera, auprès du nouvel organisme assureur, le transfert
+des personnes dont la garantie est maintenue au titre de
+l’article « Maintien sous forme de contrat individuel » au
+moment de la résiliation.
+Résiliation infra annuelle des garanties frais de santé
+Outre cette faculté de résiliation annuelle, l’entreprise
+adhérente peut, après expiration d’un délai d’un an à compter
+de la date de signature du bulletin d’adhésion, résilier à tout
+moment les garanties frais de santé selon les modalités
+prévues à l’article L 932-12-2 du Code de la Sécurité sociale
+telles que décrites ci-après. La résiliation des garanties frais
+de santé prend alors effet un mois calendaire après que
+l’Institution ait reçu la notification par l’entreprise adhérente.
+Modalités de résiliation annuelle ou infra-annuelle par
+l’entreprise adhérente
+La résiliation par l’entreprise adhérente peut être effectuée, à
+son choix :
+par tout support durable.  A cet effet, l’entreprise adhérente
+peut adresser une lettre « au service résiliation situé au
+21 rue de la Bienfaisance, 75382 Paris cedex 08 » ou
+compléter le formulaire dédié mis à disposition sur son
+espace client privé et sécurisé sur le site internet
+www.groupagrica.com ;
+ou par déclaration faite au siège social de l’Institution
+contre remise d’un récépissé ;
+ou par acte extrajudiciaire ;
+ou lorsque l’Institution propose la conclusion de contrat
+par un mode de communication à distance, par le même
+mode de communication.
+L’Institution confirme par écrit la réception de la demande de
+résiliation effectuée par l’entreprise adhérente.
+A
+R
+TI
+C
+L
+E
+3.4
+COMMUNICATION DES FRAIS DE GESTION
+Le ratio P/C et le ratio frais de gestion/cotisations du régime
+frais de santé sont fixés dans le document « Informations
+relatives aux complémentaires santé » faisant l’objet d’une
+annexe au présent contrat.
+Conformément à la réglementation en vigueur, les
+informations sont communiquées avant la souscription du
+contrat et sont actualisées chaque année.
+A
+R
+TI
+C
+L
+E
+3.5
+REVISION DES GARANTIES OU DES
+COTISATIONS
+Les dispositions du présent contrat sont établies en fonction
+de la législation et de la réglementation en vigueur,
+notamment de celle applicable au régime de base de
+Sécurité sociale.
+Les taux de cotisations et le niveau des garanties sont
+déterminés par les partenaires sociaux de la CCN de 1952. 
+En cas de changement de la législation ou de la
+réglementation, nécessitant une modification des
+dispositions du présent contrat susceptible d’impacter
+l’équilibre du régime, une concertation devra être engagée
+avec les partenaires sociaux et, le cas échéant, faire l’objet
+d’un avenant à la CCN de 1952.
+Toute modification décidée par les partenaires sociaux sera
+automatiquement répercutée sur les dispositions du présent
+contrat. Une information sera alors réalisée auprès de chaque
+entreprise par l’Institution.
+A
+R
+TI
+C
+L
+E
+3.6
+GROUPE ASSURE
+Le groupe assuré est constitué par l’ensemble des salariés  des
+entreprises adhérentes qui relèvent du régime de retraite
+complémentaire AGIRC en application des seuils d’affiliation
+retenus par l’AGIRC, déterminés en fonction des classifications
+des conventions collectives de travail.
+L’entrée dans le groupe assuré s’effectue sans condition
+d’ancienneté.
+Sont également visés les salariés qui sont détachés hors de
+France par une entreprise adhérente sous réserve qu’ils
+conservent le bénéfice du régime de retraite complémentaire
+AGIRC.
+Dès l’entrée dans le groupe assuré, le salarié est
+dénommé  « participant ».
+
+--- PAGE 13 ---
+CONDITIONS GÉNÉRALES | CPCEA
+13
+A
+R
+TI
+C
+L
+E
+3.7
+AFFILIATION ET PRISE D’EFFET DES
+GARANTIES
+3.7.1Principes
+Doit être affilié aux garanties souscrites par l’entreprise,
+l’ensemble des salariés présents et futurs constituant le
+groupe assuré.
+Pour les entreprises de la métropole :
+Le salarié est affilié au contrat via la DSN (Déclaration Sociale
+Nominative).
+L’affiliation du participant prend effet :
+- à la date de prise d’effet du présent contrat lorsqu’il est
+inscrit sur le registre du personnel et qu’il fait partie du groupe
+assuré ;
+- à compter de sa date d’entrée dans l’entreprise lorsqu’il est
+engagé ou promu postérieurement à la date de prise d’effet
+du contrat et qu’il entre dans le groupe assuré.
+Dans tous les cas, l’Institution confirme l’affiliation par l’envoi
+d’un certificat d’affiliation à l’entreprise adhérente et au
+participant. Les garanties prennent effet simultanément à
+l’affiliation du participant
+Pour les entreprises des départements et régions d’outre-
+mer (DROM) :
+L’entreprise adhérente doit formaliser l’affiliation du salarié par
+l’envoi à l’Institution d’un bulletin d’affiliation cosigné par
+l’entreprise et l’intéressé.
+Le défaut de signature du bulletin d’affiliation par le salarié
+ne remet pas en cause l’affiliation de ce dernier. Dans cette
+situation, l’entreprise adhérente doit néanmoins adresser ledit
+bulletin à l’Institution.
+En complément du bulletin d’affiliation, les pièces suivantes
+doivent être fournies :
+- une photocopie de l’attestation papier accompagnant la
+carte vitale de la personne assurée (celle du participant ainsi
+que celle de ses ayants droit s’ils ne sont pas mentionnés sur
+l’attestation du participant) ;
+- une photocopie du livret de famille ;
+- un certificat de scolarité, un certificat d’apprentissage, une
+attestation de chômeur non indemnisé, une photocopie de la
+carte d’invalidité ou une attestation de salaire de moins de
+55 % du SMIC pour les enfants à charge, tels que définis au
+Titre 8 des présentes Conditions générales ;
+- un relevé d’identité bancaire (pour le règlement des
+prestations).
+L’affiliation du participant prend effet :
+- à la date de réception du bulletin d’affiliation par l’Institution,
+lorsque l’affiliation du salarié est concomitante à l’adhésion
+de l’entreprise au présent contrat ;
+- à compter de la date d’embauche ou de promotion du
+salarié, lorsque celui-ci est engagé ou promu postérieurement
+à la date de prise d’effet de l’adhésion de l’entreprise au
+présent contrat.
+Les garanties du présent contrat prennent effet
+simultanément à l’affiliation du participant.
+3.7.2Règles spécifiques pour la garantie
+frais de santé
+Sans préjudice des cas de dispenses d’ordre public prévus
+par les textes législatifs et réglementaires en vigueur, pourront
+demander à être dispensés d’affiliation de la garantie frais
+de santé, lorsqu’elle a été souscrite auprès de l’Institution, les
+salariés se trouvant dans l’une des situations visées ci-après:
+les salariés en CDD ou apprentis qui bénéficient d’un
+contrat d’une durée au moins égale à 12 mois, dès lors qu’ils
+justifient d’une couverture individuelle souscrite par ailleurs
+pour le même type de garanties ;
+les salariés en CDD ou apprentis qui bénéficient d’un
+contrat d’une durée inférieure à 12 mois, même s’ils ne
+justifient pas d’une couverture individuelle souscrite par
+ailleurs ;
+les salariés à temps partiels ou apprentis dès lors que leur
+cotisation est égale ou supérieure à 10 % de leur
+rémunération brute ;
+les salariés bénéficiaires de la CMU-C (CSS) ou de l’ACS,
+jusqu’à la date à laquelle cette couverture cesse ;
+les salariés bénéficiaires d’une assurance individuelle frais
+de santé au moment de leur embauche, jusqu’à la date
+d’échéance du contrat;
+les salariés déjà couverts par ailleurs par une couverture
+collective obligatoire, sous réserve de justifier de la
+couverture chaque année, soit en qualité d’ayant droit, soit
+du fait qu’ils exercent une activité chez un autre employeur
+ne relevant pas de la CCN de 1952.
+Pour être prises en compte, les demandes de dispense
+d’affiliation doivent être faites par écrit à l’employeur et lui
+parvenir au plus tard :
+dans le mois qui suit l’embauche, pour les nouveaux
+embauchés ;
+le 8 du mois pour une mise en oeuvre de la dispense
+d’affiliation le mois suivant, pour les salariés déjà présents
+dans l’entreprise.
+Ces demandes doivent être accompagnées, lorsqu’il est
+rendu nécessaire, de tout document justifiant de la situation
+de dispense.
+L’entreprise adhérente doit informer l’Institution de la
+demande de dispense d’affiliation d’un participant dans les
+meilleurs délais.
+Par ailleurs, le salarié doit fournir les justificatifs au moment de
+la demande, puis chaque année.
+Préalablement à la demande de dispense, l’employeur doit
+informer son salarié des conséquences de son choix d’être
+dispensé. Dès lors, l’employeur doit indiquer au salarié qu’il
+n’est pas redevable de la cotisation santé et qu’il ne
+bénéficiera pas des prestations ni du droit à portabilité. Le
+salarié doit indiquer dans sa demande de dispense qu’il
+reconnaît avoir été informé en bonne et due forme.
+Le salarié qui ne remplit plus les conditions requises à la
+dispense d’affiliation doit en informer son employeur. Il doit
+obligatoirement être affilié à la garantie frais de santé à
+compter du 1er jour du mois civil suivant.
+Si la part de cotisation du salarié à temps partiel ou de
+l’apprenti vient à représenter moins de 10 % de sa
+rémunération brute de façon pérenne, l’intéressé devra alors
+obligatoirement être affilié.
+
+--- PAGE 14 ---
+CONDITIONS GÉNÉRALES | CPCEA
+14
+3.7.3Cessation de l’affiliation et des
+garanties
+Cessation de l’affiliation
+L’affiliation du participant aux garanties souscrites par
+l’entreprise cesse :
+à la date à laquelle il cesse d’appartenir au groupe assuré ;
+à la date de la rupture de son contrat de travail, quelqu’en
+soit le motif, étant précisé qu’en ce qui concerne le
+participant bénéficiant des dispositions légales
+applicables en matière de cumul emploi-retraite, ils’agit
+de la date de rupture de son contrat de travail au titre de
+l’activité cumulée avec sa retraite ;
+à la date de résiliation des garanties par l’entreprise.
+Cessation des garanties
+Sous réserve du maintien des prestations en cours de service
+et des dispositions relatives à la portabilité prévus au Titre 7,
+pour chaque participant, les garanties souscrites prennent fin
+à la date de cessation de son affiliation dans les conditions
+du paragraphe ci-dessus.
+En tout état de cause, elles cessent, excepté pour les
+participants bénéficiant des dispositions légales applicables
+en matière de cumul emploi-retraite, à la date de liquidation
+de la pension vieillesse de la Mutualité Sociale Agricole ou de
+tout autre régime de base de Sécurité sociale, y compris pour
+inaptitude au travail.
+3.7.4Dispositions applicables en cas de
+suspension du contrat de travail
+Suspension du contrat de travail indemnisée
+Les garanties de prévoyance et de frais de santé, lorsqu’elles
+ont été souscrites par l’entreprise, sont maintenues, pendant
+la période de suspension du contrat de travail, lorsque :
+le participant est indemnisé au titre de l’incapacité
+temporaire et permanente de travail pour cause de
+maladie, accident de la vie privée, maternité, accident du
+travail ou maladie professionnelle pris en charge par le
+régime de base des assurances sociales. Dans cette
+situation, l’entreprise adhérente et le participant sont
+exonérés du versement des cotisations prévoyance et frais
+de santé pour tout mois civil entier d’arrêt de travail et aussi
+longtemps que l’intéressé ne reprend pas une activité.
+le participant bénéficie d’un revenu de remplacement
+versé par l’entreprise adhérente, notamment : en cas
+d’activité partielle, d’activité partielle longue durée ou en
+cas de congé de reclassement ou de congé de mobilité.
+Dans cette situation, le versement des cotisations
+prévoyance et frais de santé doit être effectué par
+l’entreprise adhérente et le participant pendant toute la
+période suspension du contrat de travail indemnisée, dans
+les conditions définies au présent contrat.
+Suspension du contrat de travail pour une autre
+cause
+Peut demander, le cas échéant, le maintien de la garantie
+frais de santé moyennant le versement complet de la
+cotisation correspondante (parts patronale et salariale) :
+le participant concerné par un cas de suspension du
+contrat de travail prévu par le Code du travail ou par
+convention collective (congé sans solde, congé parental,
+congé pour création d’entreprise, etc.). Dès réception de
+la lettre recommandée du participant annonçant à
+l’entreprise sa volonté d’exercer son droit à congé, celle-
+ci doit en informer l’Institution en communiquant les nom,
+prénom, n° de Sécurité sociale, la date et le motif de la
+suspension du contrat de travail de l’intéressé ;
+le participant en incapacité permanente de travail n’ayant
+pas repris son activité. En cas de reconnaissance par le
+régime de base de l’incapacité permanente du
+participant, portée à la connaissance de l’entreprise
+adhérente, celle-ci doit informer l’Institution de la reprise
+ou non de son activité. Elle doit également communiquer
+les nom, prénom et n°de Sécurité sociale de ce dernier.
+Dès réception de ces informations, l’Institution informe le
+participant de la possibilité de maintenir sa couverture frais
+de santé. 
+En l’absence de demande de maintien de la garantie frais de
+santé par le participant, celle-ci cesse le dernier jour du mois
+pour lequel la cotisation a été versée.
+À défaut d’information de l’Institution par l’entreprise
+adhérente concernant le participant en situation de
+suspension de contrat de travail, le versement de prestations
+complémentaires santé par l’Institution durant cette période
+impliquera le paiement intégral des cotisations
+correspondantes par l’entreprise adhérente.
+A
+R
+TI
+C
+L
+E
+3.8
+OBLIGATIONS DE L’INSTITUTION
+En application de la Directive sur la distribution d’assurances
+et de son ordonnance de transposition du 16 mai 2018,
+préalablement à l’adhésion de l’entreprise, l’Institution lui
+transmet :
+- l’IPID (document d’information précontractuelle sur le
+produit d’assurance) : document d’information présentant les
+caractéristiques essentielles du contrat, notamment le(s)
+risque(s) couvert(s), les exclusions de garanties, les obligations
+de l’entreprise adhérente, les modalités de résiliation, la
+territorialité des garanties (…) ;
+- les informations d’ordre général concernant l’Institution de
+prévoyance afin d’assurer une meilleure transparence vis à vis
+de l’entreprise adhérente. Ces informations portent
+notamment sur l’identité de l’Institution, l’adresse du siège
+social, la qualité d’institution de prévoyance, les procédures
+de réclamation-médiation, la nature de la rémunération
+perçue par le personnel distributeur au titre de la distribution
+du contrat. L’Institution informe l’entreprise adhérente en cas
+d’évolution des informations relatives à la rémunération ainsi
+qu’en cas de paiements postérieurs autres que les cotisations
+en cours et les versements prévus.
+
+--- PAGE 15 ---
+CONDITIONS GÉNÉRALES | CPCEA
+15
+- la fiche conseil exprimant le besoin de l’entreprise adhérente,
+et les arguments justifiant l’adéquation entre les besoins et
+les garanties proposées.
+L’Institution s’engage à établir une Notice d’information qui
+définit les modalités du contrat et les modalités d’entrée en
+vigueur des garanties ainsi que les formalités à accomplir en
+cas de réalisation du risque.
+L’Institution communique, à l’issue de chaque exercice
+comptable, un rapport de gestion sur les comptes du contrat
+à l’entreprise adhérente.
+A
+R
+TI
+C
+L
+E
+3.9
+OBLIGATIONS DE L’ENTREPRISE ADHERENTE
+3.9.1A l’égard du participant
+L’entreprise adhérente doit, conformément aux dispositions
+de l’article L. 932-6 du Code de la Sécurité sociale : 
+remettre à chaque participant la Notice d’information
+établie par l’Institution et prévue à l’article précédent ; 
+avertir par écrit les participants des modifications
+apportées à leurs droits et obligations suite à une révision
+du contrat ; 
+informer les participants lorsqu’ils sortent du groupe assuré
+des conditions dans lesquelles ils peuvent bénéficier de la
+portabilité des droits. 
+La preuve de la remise au participant de la Notice
+d’information et de toutes modifications contractuelles
+incombe à l’entreprise adhérente. 
+Il appartient également à l’entreprise adhérente d’informer
+les participants des garanties qu’elle a décidé  de souscrire
+auprès de la CPCEA.
+3.9.2A l’égard de l’Institution
+L’entreprise adhérente s’oblige: 
+à affilier l’ensemble des participants appartenant au
+groupe assuré ; 
+à fournir les informations nécessaires à la détermination
+des cotisations ainsi que la liste des entrées et des sorties
+des participants ; 
+à verser les cotisations selon les modalités prévues au
+présent contrat ; 
+à répondre aux questions de l’Institution ou de la MSA
+relatives aux participants. 
+Le défaut de production des déclarations demandées par
+l’Institution est régi par les dispositions légales et
+réglementaires en vigueur. 
+L’entreprise adhérente doit respecter le dispositif légal relatif
+à la Déclaration Sociale Nominative (DSN). Pour la gestion du
+présent contrat, l’entreprise adhérente s’engage, notamment,
+à compléter la dite déclaration des données de paramétrage
+transmises par l’Institution.
+A
+R
+TI
+C
+L
+E
+3.10
+OBLIGATIONS DU PARTICIPANT
+Chaque participant s’oblige : 
+à accepter le précompte des cotisations sur son salaire ; 
+à fournir par l’intermédiaire de l’entreprise adhérente les
+renseignements nécessaires à l’établissement de ses droits
+et obligations ; 
+à retourner tous justificatifs demandés par l’Institution afin
+de vérifier la persistance des droits.
+
+--- PAGE 16 ---
+CONDITIONS GÉNÉRALES | CPCEA
+16
+TITRE 4
+COTISATIONS
+A
+R
+TI
+C
+L
+E
+4.1
+TAUX, MONTANT ET ASSIETTE DES
+COTISATIONS
+4.1.1Taux et montant des cotisations
+Les taux et montant des cotisations finançant les garanties
+prévues par le présent contrat, ainsi que leur répartition entre
+l’entreprise adhérente et le participant, sont déterminés par
+les partenaires sociaux de la CCN de1952.
+Ils sont communiqués, chaque année, par l’Institution à
+l’entreprise adhérente.
+Les cotisations de prévoyance sont calculées en pourcentage
+de salaire. 
+La cotisation frais de santé est une cotisation forfaitaire
+mensuelle, identique quelle que soit la rémunération du
+participant.
+4.1.2Assiette de cotisations
+Les cotisations appelées en pourcentage de salaire sont
+calculées sur la base des rémunérations brutes entrant dans
+l’assiette des cotisations de Sécurité sociale, telle que définie
+à l’article L. 741-10 du Code rural et de la pêche maritime ainsi
+que, le cas échéant, sur le revenu de remplacement versé et
+déclaré par l’entreprise adhérente, notamment dans le cadre
+de l’activité partielle, de l’activité partielle de longue durée,
+du congé de reclassement ou du congé de mobilité.
+A
+R
+TI
+C
+L
+E
+4.2
+DISPOSITIONS SPÉCIFIQUES A LA
+COTISATION FRAIS DE SANTE 
+La cotisation frais de santé est due dans son intégralité pour
+tout mois commencé, notamment en cas d’entrée du
+participant dans le groupe assuré, de suspension du contrat
+de travail ou de rupture de contrat de travail en cours de mois.
+ÉVOLUTION
+Sans préjuger des ajustements nécessaires à l’équilibre
+technique du régime, la cotisation frais de santé (hors taxes)
+est indexée annuellement à hauteur de 50 % de la moyenne
+des taux d’accroissement des trois dernières années de
+l’indice national de la consommation médicale totale, sauf
+décision ponctuelle des partenaires sociaux de la CCN de
+1952.
+EMPLOYEURS MULTIPLES
+Lorsque le participant exerce une activité au sein de plusieurs
+entreprises adhérentes ayant souscrit la garantie santé
+prévue par le présent contrat, la cotisation frais de santé est
+due uniquement par l’entreprise au titre de laquelle il a acquis
+le plus d’ancienneté, sauf accord écrit entre les entreprises et
+l’intéressé. L’entreprise adhérente qui n’est pas redevable de
+la cotisation frais de santé doit en informer l’Institution par
+écrit au moment de l’affiliation du participant.
+COUPLES TRAVAILLANT DANS LA MÊME ENTREPRISE 
+Les couples relevant de la présente convention et travaillant
+dans la même entreprise, ne sont soumis qu’à une seule
+cotisation. 
+L’un des deux conjoints, au sens du Titre 8 « Définition des
+ayants droit » des présentes Conditions générales, est affilié
+en tant que salarié et l’autre en tant qu’ayant droit.
+
+--- PAGE 17 ---
+CONDITIONS GÉNÉRALES | CPCEA
+17
+L’un des conjoints au sens du Titre 8 « Définition des ayants
+droit » des présentes Conditions générales doit en faire la
+demande par écrit à son employeur au plus tard le 8 du mois
+pour que la situation soit prise en compte le mois suivant. 
+L’entreprise doit alors en informer l’Institution dans les plus
+brefs délais.
+La cotisation est appelée sur le salaire du membre du couple
+ayant la rémunération brute la plus élevée.
+A
+R
+TI
+C
+L
+E
+4.3
+MODALITES DE PAIEMENT DES COTISATIONS
+Chaque mois, l’entreprise adhérente doit procéder à la
+Déclaration Sociale Nominative (DSN) qui donnera lieu, le cas
+échéant après traitement par l’Institution, à une régularisation
+annuelle des cotisations au cours du 1er trimestre de l’année
+N+1.
+Les cotisations sont exigibles dès la date maximale de dépôt
+de la DSN, en fonction du choix de l’entreprise, à savoir soit le
+1er jour du mois suivant le mois civil auquel elles se rapportent,
+soit le 1er jour du trimestre suivant le trimestre civil auquel elles
+se rapportent.
+Le versement des cotisations à l’Institution est de la seule
+responsabilité des entreprises adhérentes, et doit être
+effectué au plus tard dans les 15 jours qui suivent le mois ou
+le trimestre auxquels elles se rapportent, dès lors que
+l’entreprise adhérente est entrée dans le dispositif DSN
+complet.
+A
+R
+TI
+C
+L
+E
+4.4
+DEFAUT DE PAIEMENT DES COTISATIONS
+Sous réserve du cas de maintien des garanties à titre
+individuel prévu à l’article « Dispositions applicables en cas
+de suspension du contrat de travail », le versement des
+cotisations prévues par le présent contrat est de la seule
+responsabilité de l’entreprise adhérente, même si une fraction
+de celles-ci est à la charge effective des participants.
+En cas de non-paiement des cotisations dans le délai imparti,
+il sera fait application de majorations de retard sur les sommes
+restant dues. Le taux de ces majorations est fixé à 0,90 % par
+mois de retard.
+En tout état de cause, l’Institution peut poursuivre le
+recouvrement des cotisations par toutes voies de droit, les
+frais engagés étant à la charge de l’entreprise adhérente.
+
+--- PAGE 18 ---
+CONDITIONS GÉNÉRALES | CPCEA
+18
+TITRE 5
+GARANTIES DE
+PREVOYANCE
+A
+R
+TI
+C
+L
+E
+5.1
+INCAPACITE TEMPORAIRE DE TRAVAIL
+5.1.1 Les prestations
+En cas d’incapacité temporaire de travail, les prestations
+susceptibles d’être versées par l’Institution sont des
+indemnités journalières complémentaires à celles dues par la
+MSA au titre de l’assurance maladie, maternité, accidents du
+travail ou maladie professionnelle.
+5.1.2 Conditions de l’indemnisation
+En cas d’arrêt de travail, les indemnités journalières
+complémentaires sont versées au participant à condition qu’il
+perçoive des indemnités journalières par la MSA.
+5.1.3Modalités de l’indemnisation
+Le versement de l’indemnité journalière complémentaire
+intervient pour chaque arrêt de travail :
+à compter du 1 er jour d’arrêt de travail, si celui-ci est
+consécutif à un accident du travail, de trajet, à une
+maladie professionnelle ou à une maternité ;
+à compter du 4ème  jour d’arrêt de travail, s’il est consécutif
+à une maladie ou à un accident de la vie privée.
+5.1.4Montant de l’indemnisation
+Le montant de l’indemnité journalière complémentaire à celle
+versée par la MSA est fixé à :
+25 % de la fraction du salaire journalier brut inférieure ou
+égale au plafond journalier de la Sécurité sociale en
+vigueur ;
+70 % de la fraction du salaire journalier brut supérieure à
+ce plafond.
+25 % de la fraction du salaire journalier brut inférieure ou
+égale au plafond journalier de la Sécurité sociale en
+vigueur ;
+70 % de la fraction du salaire journalier brut supérieure à
+ce plafond.
+Le salaire journalier servant de base au calcul de l’indemnité
+journalière complémentaire est déterminé selon les mêmes
+modalités que celles utilisées pour le calcul des indemnités
+journalières du régime de base, à partir du salaire brut habituel
+perçu au cours des 3 mois précédant l’arrêt de travail,
+augmenté des rémunérations autres que le salaire mensuel
+(telles que, le cas échéant, le revenu de remplacement versé
+par l’entreprise adhérente, notamment en cas d’activité
+partielle, d’activité partielle de longue durée, de congé de
+reclassement ou de congé de mobilité) ayant donné lieu à
+cotisations et retenues au prorata temporis.
+En cas de réduction ou de suspension des prestations en
+espèces de la MSA, les indemnités journalières
+complémentaires versées par l’Institution sont également
+réduites ou suspendues dans les mêmes conditions et
+proportions que celles du régime de base.
+5.1.5 Règlement des indemnités
+journalières complémentaires
+Pour les participants de la métropole, l’indemnité journalière
+complémentaire est réglée par la MSA conjointement et selon
+la même périodicité que l’indemnités journalière de base. 
+Pour les participants des DROM , l’indemnité journalière
+complémentaire est réglée directement par l’Institution, dès
+réception des justificatifs du régime de base. Elle est versée
+directement au participant ou à l’entreprise adhérente
+lorsque celle-ci est subrogée dans les droits de l’intéressé.
+
+--- PAGE 19 ---
+CONDITIONS GÉNÉRALES | CPCEA
+19
+5.1.6Durée de l’indemnisation
+Le service de l’indemnité journalière complémentaire est
+maintenu tant que l’indemnité journalière du régime de base
+est servie au participant.
+En cas de rupture du contrat de travail intervenant avant la
+fin de la période d’indemnisation du régime de base, les
+indemnités journalières complémentaires continuent à être
+versées jusqu’à la fin de l’indemnisation par le régime de base.
+Toutefois, pour les participants bénéficiaires du dispositif
+cumul emploi-retraite, le service de l’indemnité journalière,
+attribuée au titre de leur reprise d’activité, cesse à la rupture
+du contrat de travail.
+A
+R
+TI
+C
+L
+E
+5.2
+INCAPACITE PERMANENTE DE TRAVAIL
+5.2.1 Les prestations
+La prestation susceptible d’être versée pour incapacité
+permanente de travail est une pension complémentaire en
+cas d’attribution par la MSA d’une pension dans le cadre de
+l’assurance invalidité ou d’une rente dans le cadre de
+l’assurance des accidents du travail ou maladies
+professionnelles.
+5.2.2 Conditions de l’indemnisation
+L’attribution de la pension complémentaire est conditionnée
+au versement par la MSA d’une pension d’invalidité catégorie
+2 ou 3 ou d’une rente pour incapacité professionnelle
+correspondant à un taux égal ou supérieur à 66,66 %.
+5.2.3Montant de l’indemnisation
+Le montant de la pension complémentaire annuelle est égal
+à :
+40 % de la fraction du salaire annuel brut inférieure ou
+égale au plafond annuel de la Sécurité sociale en vigueur,
+90 % de la fraction du salaire annuel brut supérieure à ce
+plafond.
+Le salaire annuel brut retenu pour calculer le montant de la
+pension complémentaire est égal à la somme des
+rémunérations et, le cas échéant, du revenu de remplacement
+versé par l’entreprise adhérente, notamment en cas d’activité
+partielle, d’activité partielle de longue durée, de congé de
+reclassement ou de congé de mobilité, ayant donné lieu à
+cotisation au titre des 4 derniers trimestres civils ayant
+précédé l’arrêt de travail pour maladie ou accident.
+Lorsque le participant a moins de 4 trimestres civils d’activité
+dans l’entreprise adhérente, le salaire retenu pour le calcul de
+la prestation est déterminé dans les conditions définies à
+l’article « Capital Décès » paragraphe « Montant du capital
+décès ». Ce salaire est revalorisé en appliquant le coefficient
+de revalorisation des prestations sur les exercices concernés.
+5.2.4Règlement de la pension
+La pension complémentaire est payée au participant par
+l’Institution trimestriellement à terme échu, sous réserve de
+présentation des justificatifs nécessaires, notamment de la
+notification du régime de base, pendant toute la durée de
+l’incapacité permanente de travail, jusqu’aux termes prévus
+à l’article ci-dessous.
+5.2.5 Durée de l’indemnisation
+Le versement de la pension complémentaire est maintenu
+tant que la pension d’invalidité catégorie 2 ou 3 ou la rente
+accident du travail pour une incapacité au moins égale à
+66,66 % du régime de base est servie au participant.
+En tout état de cause, le versement de la pension
+complémentaire attribuée au titre de l’invalidité ou de
+l’incapacité professionnelle cesse :
+au décès du participant s’il intervient avant la liquidation
+de la pension de vieillesse ;
+à la date d’attribution de la pension de vieillesse par un
+régime de Sécurité sociale et, au plus tard, à la date de la
+liquidation de la pension de vieillesse à taux plein.
+A
+R
+TI
+C
+L
+E
+5.3
+REVALORISATION DES PRESTATIONS
+INCAPACITÉ DE TRAVAIL 
+A la fin de chaque année civile, la revalorisation des
+prestations incapacité de travail temporaire et permanente
+est examinée par le Conseil d’administration de l’Institution,
+après approbation préalable de la Commission nationale
+paritaire.
+A
+R
+TI
+C
+L
+E
+5.4
+CUMUL DES PRESTATIONS INCAPACITÉ DE
+TRAVAIL 
+Le cumul des prestations nettes versées par la MSA et par
+l’Institution ainsi que les fractions de salaires nets
+éventuellement payées ne peuvent excéder le montant du
+salaire net perçu dans l’entreprise adhérente, avant
+l’incapacité de travail et, le cas échéant, revalorisé dans les
+conditions définies à l’article « Revalorisation des prestations
+incapacité de travail ».
+La majoration pour tierce personne versée par la MSA au
+participant bénéficiaire d’une pension d’invalidité catégorie
+3 ou d’une rente accident du travail ou maladie
+professionnelle n’est pas prise en compte pour l’application
+de la règle de cumul visée ci-dessus.
+
+--- PAGE 20 ---
+CONDITIONS GÉNÉRALES | CPCEA
+20
+A
+R
+TI
+C
+L
+E
+5.5
+CONTRÔLE DE L’INSTITUTION 
+5.5.1 Contrôle médical
+Les prestations susceptibles d’être servies par l’Institution au
+titre de la garantie incapacité de travail peuvent être
+suspendues ou supprimées suite à un contrôle médical exercé
+par le médecin conseil mandaté par l’Institution.
+Le médecin conseil mandaté par l’Institution pourra diligenter
+un contrôle médical auprès du participant ayant fait une
+demande d’indemnisation au titre de l’incapacité temporaire
+ou permanente, et ce, afin qu’il puisse constater son état
+d’incapacité de travail.
+Dans le cadre de ce contrôle médical, le médecin conseil
+mandaté par l’Institution demandera au participant de faire
+établir par son médecin traitant un certificat médical, lequel
+sera envoyé sous pli confidentiel à l’adresse du médecin
+dûment mandaté par l’Institution. Au vu de ce certificat
+médical, le médecin conseil mandaté par l’Institution pourra
+demander des pièces ou des examens médicaux
+complémentaires auprès du participant.
+En cas de contestation par le participant, une procédure
+d’expertise médicale amiable peut être initiée entre le
+médecin choisi par ce dernier et le médecin désigné par
+l’Institution.
+En cas de désaccord entre le médecin du participant et celui
+de l’Institution, ceux-ci désignent, d’un commun accord, un
+troisième médecin expert.
+Les frais relatifs à l’arbitrage opéré par le troisième médecin
+expert sont supportés par moitié par chacune des parties.
+L’avis du médecin expert s’impose de plein droit à l’Institution
+comme au participant.
+Les conclusions du contrôle médical peuvent conduire
+l’Institution à cesser le versement des prestations sans que le
+participant puisse se prévaloir de la poursuite de
+l’indemnisation par le régime de base.
+De plus, le refus de satisfaire aux contrôles médicaux,
+l’utilisation de documents inexacts ainsi que les fausses
+déclarations ayant pour objet d’induire l’Institution en erreur
+sur les effets et les suites de la maladie ou de l’accident
+entraînent la perte de tout droit aux prestations de l’Institution.
+5.5.2 Contrôle de la persistance des droits
+L’Institution peut demander au participant les justificatifs
+nécessaires afin de vérifier que le montant de l’indemnisation
+ne dépasse pas les limites prévues à l’article « Cumul des
+prestations incapacité de travail ».
+A
+R
+TI
+C
+L
+E
+5.6
+CAPITAL DÉCÈS
+5.6.1MONTANT DU CAPITAL DÉCÈS
+Capital de base
+En cas de décès d’un participant, l’Institution verse, à la
+demande du (des) bénéficiaire(s) ou de l’entreprise adhérente,
+un capital décès de base d’un montant égal à 150 % de son
+salaire brut annuel.
+Le salaire annuel brut servant de base au calcul du capital
+décès est égal à la somme des rémunérations et, le cas
+échéant, du revenu de remplacement versé par l’entreprise
+adhérente, notamment en cas d’activité partielle, d’activité
+partielle de longue durée, de congé de reclassement ou de
+congé de mobilité, ayant donné lieu à cotisations au titre des
+4 derniers trimestres civils ayant précédé le décès ou l’arrêt
+de travail pour maladie ou accident.
+Lorsque le participant a moins de 4 trimestres civils d’activité
+dans l’entreprise adhérente, ses rémunérations sont
+reconstituées sur 4 trimestres civils complets. Toutefois, lorsque
+l’activité du participant correspond à moins de 3 mois, ses
+rémunérations sont reconstituées dans la limite de 3 mois
+maximum.
+En cas de décès précédé d’une indemnisation au titre de
+l’incapacité temporaire ou permanente de travail, le salaire
+annuel brut est revalorisé en appliquant le coefficient de
+revalorisation des prestations concernées.
+Majorations familiales
+Le capital décès de base est majoré en fonction de la situation
+familiale du participant au moment du décès de :
+50 % du salaire brut annuel, lorsque le participant laisse
+un conjoint non séparé de corps, à défaut un
+cocontractant d’un PACS ou, à défaut, un concubin ;
+25 % du salaire brut annuel par enfant à charge du
+participant décédé.
+Double effet
+Lorsque le conjoint, le cocontractant d’un PACS ou le concubin
+décède simultanément (dans les 24 heures qui précèdent ou
+suivent le décès du participant) ou postérieurement au décès
+du participant (dans un délai maximum de 12 mois), il est versé
+et réparti entre les enfants encore à charge du dernier
+décédé, sous réserve qu’ils aient été à la charge du
+participant au moment de son décès, un capital décès et des
+majorations familiales correspondant au capital décès de
+base et aux majorations « enfant » visés ci-dessus.
+5.6.2BÉNÉFICIAIRES
+Capital décès de base
+ Le capital décès de base est attribué au(x) bénéficiaire(s),
+personne(s) physique(s), désigné(s) par le participant.
+
+--- PAGE 21 ---
+CONDITIONS GÉNÉRALES | CPCEA
+21
+Cette désignation peut :
+se faire en remplissant le bulletin de désignation ou via le
+module de désignation prévu à cet effet disponible sur le
+compte client du salarié www.groupagrica.com ;
+ou faire l’objet d’un acte sous seing privé ou d’un acte
+authentique.
+Le participant peut à tout moment modifier son choix en
+réalisant une nouvelle désignation. Toute nouvelle
+désignation annule et remplace la précédente.
+Toute désignation ou tout changement de désignation non
+porté à la connaissance de l’Institution lui est inopposable.
+À défaut de désignation ou en cas de décès du ou de
+l’ensemble de(s) bénéficiaire(s) désigné(s) par le participant,
+le capital décès est attribué dans son intégralité selon l’ordre
+de priorité suivant :
+à son conjoint, à son cocontractant d’un PACS ou à son
+concubin ;
+à défaut, à ses descendants ;
+à défaut, à ses autres héritiers selon l’ordre successoral
+défini aux articles 734 à 755 du Code civil.
+Majorations familiales
+Les majorations familiales sont versées dans tous les cas aux
+seules personnes qui les ont générées. En tout état de cause,
+la somme des majorations générées par les enfants à charge
+est répartie par parts égales entre eux ou leur représentant
+légal, étant précisé que les enfants à charge doivent être
+reconnus comme tels au jour du décès du participant.
+5.6.3RÈGLEMENT DU CAPITAL DÉCÈS
+L’Institution doit transmettre, dans un délai de quinze jours
+après réception de l’avis de décès et de sa prise de
+connaissance des coordonnées du (des) bénéficiaire(s), un
+dossier de demande de règlement de prestations pour
+demander au(x) bénéficiaire(s) de lui fournir l’ensemble des
+pièces justificatives suivantes :
+un bulletin de décès ;
+un extrait d’acte de naissance de l’assuré décédé avec
+mentions marginales (datant de moins de 3 mois) ;
+un certificat médical, à l’attention du Médecin Conseil de
+la Caisse indiquant la cause du décès ;
+un certificat d’hérédité ;
+un relevé d’identité bancaire au nom des bénéficiaires ;
+une photocopie lisible du livret de famille tenu à jour ;
+une attestation de concubinage délivrée par la Mairie et
+précisant le début de vie commune jusqu’au jour du décès
+ou une photocopie du PACS ;
+une photocopie de la carte d’identité ou du passeport au
+nom des bénéficiaires.
+Pour l’assuré divorcé ou séparé de corps :
+une photocopie du jugement de divorce ou de séparation.
+Pour l’assuré licencié :
+une photocopie de la notification de décision et un avis
+de paiement de Pôle Emploi jusqu’au décès.
+Pour les enfants mineurs :
+la désignation du tuteur légal des enfants ou la
+délibération du conseil de famille ou l’autorisation du
+jugement des Tutelles.
+Les prestations sont versées dans le délai d’un mois civil
+suivant la réception des pièces nécessaires au paiement. À
+défaut, les sommes produisent de plein droit intérêt au double
+du taux légal pendant deux mois puis à l’expiration de ce
+délai de deux mois, au triple du taux légal.
+Lorsqu’un bénéficiaire n’a pu être identifié à l’issue d’un délai
+de dix ans à compter de la date de prise de connaissance
+par l’Institution du décès du participant, les sommes dues au
+titre des prestations décès sont déposées à la Caisse des
+dépôts et consignations. Ce dépôt libère l’Institution de ses
+obligations envers le bénéficiaire.
+Par suite, le bénéficiaire a la possibilité de demander le
+versement de sa prestation auprès de la Caisse des dépôts
+et consignations. 
+À défaut de demande de versement, ces sommes sont
+acquises à l’État dans un délai de trente ans suivant le décès
+du participant. 
+Revalorisation post mortem : entre le jour du décès et la
+réception des pièces justificatives permettant le versement
+des sommes par l’Institution, s’applique une revalorisation
+annuelle du capital, calculée en application du TME fixé au
+1er novembre de l’année précédente. Cette revalorisation est
+calculée prorata temporis en fonction du délai écoulé.
+5.6.4INVALIDITÉ ABSOLUE ET INFINITIVE 
+Est assimilée au décès l’invalidité absolue et définitive
+interdisant au participant toute activité rémunérée et lui
+permettant de bénéficier de l’assistance d’une tierce
+personne au sens de l’assurance invalidité ou de l’assurance
+accidents du travail et maladies professionnelles du régime
+de base.
+L’invalidité absolue et définitive ouvre droit à la demande du
+participant ou de son représentant légal, après constatation
+médicale, au paiement par anticipation du capital décès de
+base tel que défini ci-dessus.
+Le versement anticipé du capital décès met fin définitivement
+à l’attribution du capital. Toutefois, les majorations familiales
+seront le cas échéant versées en présence d’enfant à charge,
+d’un conjoint survivant non séparé de corps, d’un
+cocontractant d’un pacs ou d’un concubin, au jour du décès
+du participant.
+A
+R
+TI
+C
+L
+E
+5.7
+RENTE EDUCATION
+En cas de décès d’un participant, en activité ou en cours
+d’indemnisation au titre de l’incapacité temporaire ou
+permanente de travail, l’Institution verse à chaque enfant à
+charge, tel que défini au Titre 8 « Définition des ayants
+droit » des présentes Conditions générales, une rente annuelle
+d’éducation.
+
+--- PAGE 22 ---
+CONDITIONS GÉNÉRALES | CPCEA
+22
+Le montant annuel de cette rente est calculé forfaitairement
+sur 5 000 points. La valeur du point est fixée, chaque année,
+par le Conseil d’administration après approbation préalable
+de la Commission Nationale Paritaire.
+Le règlement de cette rente s’effectue à compter du 1er juillet
+suivant l’année du décès, sous réserve de la réception par
+l’Institution du dossier de demande de versement, dûment
+complété et accompagné de l’intégralité des pièces
+justificatives.
+A
+R
+TI
+C
+L
+E
+5.8
+INDEMNITÉ FRAIS D’OBSÈQUES 
+En cas de décès du participant, de son conjoint,
+cocontractant d’un PACS ou concubin ou d’un enfant à
+charge du participant tels que définis au Titre 8 « Définition
+des ayants droit » des présentes Conditions générales,
+l’Institution verse au participant ou à la personne qui a
+personnellement supporté les frais une indemnité frais
+d’obsèques.
+Cette indemnité est égale au montant des frais réellement
+engagés et limitée à 100 % du plafond mensuel de la Sécurité
+sociale en vigueur au jour du décès.
+Le règlement de cette indemnité s’effectue dans les 15 jours
+suivant la date de réception par l’Institution du dossier de
+demande de versement, dûment complété et accompagné
+de l’intégralité des pièces justificatives.
+A
+R
+TI
+C
+L
+E
+5.9
+CESSATION DE LA GARANTIE DÉCÈS
+Conformément aux dispositions de l’article « cessation de
+l’affiliation et des garanties », la garantie décès cesse à la
+date de cessation de l’affiliation du participant. 
+Par exception aux dispositions de l’alinéa précédent, la
+garantie couvrant le risque décès (capital décès, rente
+d’éducation et indemnité frais d’obsèques) est maintenue
+pour les participants indemnisés au titre :
+de la garantie incapacité temporaire de travail ;
+de la garantie incapacité permanente de travail.
+A
+R
+TI
+C
+L
+E
+5.10
+PORTABILITÉ DES DROITS
+Les dispositions prévues au Titre 7 « Maintien des garanties
+prévoyance et frais de santé au titre de la portabilité » relatives
+à la portabilité s’appliquent aux garanties de Prévoyance.
+A
+R
+TI
+C
+L
+E
+5.11
+EXCLUSIONS DES GARANTIES DE
+PRÉVOYANCE 
+Les garanties de prévoyance ne sont pas accordées dans les
+cas suivants :
+en cas de guerre, 
+en cas de participation du participant ou du bénéficiaire
+à un crime, délit intentionnel ou rixes sauf légitime défense, 
+en cas de participation à une émeute ou à un acte de
+terrorisme, 
+en cas de maladies ou d’accidents qui sont le fait
+volontaire du participant, autres que le suicide, 
+en cas d’usage de stupéfiants ou de tranquillisants en
+quantité non prescrite médicalement, 
+en cas de pratique de tout sport à titre professionnel.
+
+--- PAGE 23 ---
+CONDITIONS GÉNÉRALES | CPCEA
+23
+TITRE 6
+GARANTIE FRAIS DE
+SANTE
+A
+R
+TI
+C
+L
+E
+6.1
+BENEFICIAIRES DE LA GARANTIE
+La garantie est accordée au participant, en activité ou en
+incapacité temporaire de travail pour maladie, accident de
+la vie privée, maternité, accident du travail ou maladie
+professionnelle, et à ses ayants droit, tels que définis au Titre
+8 « Définition des ayants droit » des présentes Conditions
+générales, dans la mesure où le participant bénéficie de droits
+ouverts au titre des prestations en nature du régime de base.
+Le participant doit déclarer à la MSA ses ayants droit.
+A
+R
+TI
+C
+L
+E
+6.2
+ENTREE EN VIGUEUR DE LA GARANTIE
+1. PARTICIPANT
+La garantie entre en vigueur immédiatement, dès la prise
+d’effet de l’affiliation du participant, conformément aux
+dispositions de l’article « Affiliation et prise d’effet des
+garanties ».
+2. AYANTS DROIT 
+La garantie entre en vigueur à l’égard des ayants droit,
+immédiatement, soit : 
+à la date de prise d’effet de l’affiliation du participant ;
+à la date de survenance de l’événement (mariage,
+concubinage, PACS, naissance ou adoption d’un enfant)
+ou en cas de changement dans la situation familiale du
+participant, dûment déclaré à la MSA ou à la CCMO
+Mutuelle (pour les DROM).
+A
+R
+TI
+C
+L
+E
+6.3
+MONTANT DE LA GARANTIE
+Le présent contrat s’inscrit dans le cadre du dispositif relatif
+aux contrats dits « responsables », institué par la loi n°
+2004-810 du 13 août 2004 et défini en l’état actuel de la
+réglementation et de ses évolutions futures. En cas de
+modifications législatives et/ou réglementaires, les garanties
+seront automatiquement révisées dans les conditions et
+délais fixés par les textes.
+A ce titre, il répond à l’ensemble des conditions de prise en
+charge mentionnées aux articles L.871-1, R.871-1 et R.871-2 du
+Code de la Sécurité sociale.
+Il respecte en outre les critères de la couverture minimale
+prévus aux articles L.911-7 et D.911-1 de ce même code.
+Les remboursements garantis par le présent contrat
+s’effectuent, poste par poste, acte par acte ou par acte global
+au sens de la classification commune des actes médicaux,
+dans la limite des frais réellement engagés et dans les
+conditions prévues au tableau de garanties figurant au Titre
+9 des présentes Conditions générales.
+Les prestations sont exprimées en pourcentage de la base
+de remboursement (BR) de la Sécurité sociale et/ou en euros.
+Les forfaits exprimés en euros et par an s’entendent par
+bénéficiaire et par année civile, c’est-à-dire du 1er janvier au
+31 décembre, sauf exceptions prévues par la réglementation
+pour les équipements en optique et en audiologie et cas
+particuliers prévus au tableau de garanties.
+
+--- PAGE 24 ---
+CONDITIONS GÉNÉRALES | CPCEA
+24
+Au titre du dispositif du contrat responsable, le présent contrat
+prend en charge :
+L’intégralité du ticket modérateur pour l’ensemble des
+dépenses de santé remboursées par le régime de base.
+Cette prise en charge n’est pas obligatoire pour les frais
+de cure thermale, les médicaments dont le service médical
+rendu a été classé comme faible ou modéré et
+l’homéopathie. Néanmoins, elle peut être prévue au
+tableau de garanties ; 
+L’intégralité du forfait patient urgences (FPU) ;
+La participation forfaitaire pour les actes mentionnés au I
+de l’article L.160-16 du Code de la Sécurité sociale
+(forfait « actes lourds ») ;
+L’intégralité du forfait journalier hospitalier mentionné à
+l’article L.174-4 du Code de la Sécurité sociale, sans
+limitation de durée, facturé uniquement par les
+établissements de santé et non par les établissements
+médico-sociaux (tels que les maisons d’accueil
+spécialisées, les établissements d’hébergement pour
+personnes dépendantes …) ;
+L’intégralité des frais exposés en sus des tarifs de
+responsabilité pour les équipements du panier de soins
+100% santé :
+En optique, à hauteur des prix limites de vente (PLV) des
+montures et des verres de classe A fixés par la liste des
+produits et prestations (LPP) ainsi que la prestation
+d’appairage et le supplément pour les verres avec filtre
+afférents à hauteur du PLV.
+En audiologie, à hauteur des PLV des aides auditives de
+classe I fixés par la LPP ;
+Pour les soins prothétiques dentaires à prise en charge
+renforcée définis par arrêté à hauteur des Honoraires
+Limites de Facturation (HLF) fixés par la convention
+nationale dentaire du 21 juin 2018.
+Lorsque le contrat prévoit la prise en charge des
+dépassements d’honoraires des médecins n’ayant pas
+adhéré à un dispositif de pratique tarifaire maîtrisée (OPTAM/
+OPTAM-CO), celle-ci s’effectue dans la double limite de 100%
+de la base de remboursement et du montant pris en charge
+pour les dépassements des médecins ayant adhéré à un des
+dispositifs susvisés, minoré d’un montant au moins égal à 20%
+de la base de remboursement. 
+Lorsque le contrat prévoit la prise en charge d’équipements
+d’optique médicale (verres et monture) autres que ceux du
+panier de soins 100% santé, elle doit respecter les périodes
+définies pour le renouvellement ainsi que les planchers et
+plafonds énoncés à l’article R.871-2 du Code de la Sécurité
+sociale, incluant le ticket modérateur et les remboursements
+effectués par le régime de base.
+La prise en charge des équipements d’optique médicale du
+panier de soins 100% santé et autres que 100% santé est limitée
+à un équipement (2 verres et une monture) :
+Par période de deux ans pour les participants et ayants
+droit âgés de 16 ans et plus ;
+Par période d’un an pour les enfants de moins de 16 ans ;
+Par période de six mois pour les enfants jusqu’à 6 ans en
+cas de mauvaise adaptation de la monture à la
+morphologie du visage entraînant une perte d’efficacité
+du verre correcteur
+En cas d’acquisition d’un équipement complet, ces périodes
+de renouvellement s’apprécient à partir de la dernière
+facturation d’un équipement complet ou du dernier élément
+de l’équipement pris en charge par le régime de base. 
+En cas d’acquisition séparée des éléments de l’équipement
+(monture ou verres), le délai de renouvellement s’apprécie
+distinctement pour chaque élément.
+Par dérogation, en cas d’évolution de la vue dans les
+conditions fixées par l’arrêté du 3 décembre 2018 portant
+modification des modalités de prise en charge des dispositifs
+d’optique médicale :
+Le délai de deux ans applicable aux participants et ayants
+droit âgés de 16 ans et plus est réduit à un an pour
+l’acquisition d’un équipement complet, sur présentation
+d’une nouvelle prescription médicale ou sur adaptation de
+la prescription médicale par l’opticien-lunetier lors d’un
+renouvellement de délivrance ;
+Le délai d’un an applicable aux enfants de moins de 16 ans
+est supprimé pour l’acquisition de verres sur présentation
+d’une nouvelle prescription médicale.
+Dans tous les cas, aucun délai de renouvellement des verres
+n’est requis en cas d’évolution de la réfraction liée à l’une des
+situations médicales particulières listées par l’arrêté du
+3 décembre 2018.
+Lorsque le contrat prévoit la prise en charge de dispositifs
+médicaux d’aides auditives autres que ceux du panier de
+soins 100% santé, elle doit respecter la période définie pour le
+renouvellement ainsi que le plafond énoncés à l’article
+R.871-2 du Code de la Sécurité sociale, incluant le ticket
+modérateur et les remboursements effectués par le régime
+de base.
+La prise en charge des aides auditives du panier de soins 100%
+santé et autres que 100% santé est limitée à un équipement
+tous les quatre ans décomptés à compter de la dernière
+facturation d’un appareil pris en charge par le régime de base.
+Ce délai de renouvellement s’entend pour chaque oreille
+indépendamment.
+A
+R
+TI
+C
+L
+E
+6.4
+LIMITES ET EXCLUSIONS DE LA GARANTIE
+De manière générale, ne sont pas pris en charge :
+les frais engagés au titre d’actes exécutés avant la date
+d’entrée en vigueur des garanties ou après la cessation
+des garanties ;
+les frais résultants d’actes qui, bien qu’inscrits à la
+nomenclature des actes professionnels, ne sont pas pris
+en charge par le régime de base, sauf cas prévus au
+tableau de garanties figurant au Titre 10 des présentes
+Conditions générales ;
+les pénalités appliquées en cas de non-respect du
+parcours de soins, de même que la participation forfaitaire
+et les franchises médicales mentionnées à l’article L.
+160-13 du Code de la Sécurité sociale, 
+le forfait journalier hospitalier des établissements médico-
+sociaux.
+
+--- PAGE 25 ---
+CONDITIONS GÉNÉRALES | CPCEA
+25
+A
+R
+TI
+C
+L
+E
+6.5
+ETENDUE TERRITORIALE DE LA GARANTIE
+La garantie frais de santé s’exerce en France et à l’étranger 
+quel que soit le pays dans lequel les dépenses de santé ont
+été engagées, dans la mesure où elles font l’objet d’un
+remboursement de la part du régime de base de Sécurité
+sociale français.
+Par exception, les prestations prévues au tableau de
+garanties, ne faisant pas l’objet d’un remboursement du
+régime social de base français, ne sont prises en charge au
+titre du présent contrat qu’à condition d’avoir été effectuées
+en France.
+A
+R
+TI
+C
+L
+E
+6.6
+REGLEMENT DES PRESTATIONS ET CONTRÔLE
+Les prestations prévues au présent contrat sont réglées
+directement par la caisse de Mutualité Sociale Agricole des
+participants demeurant en métropole ou par la CCMO
+Mutuelle pour les participants des DROM.
+Le présent contrat met à disposition du participant et de ses
+ayants droit un service de tiers payant (dispense d’avance
+des frais) sur l’ensemble des garanties prévues par ledit
+contrat, à hauteur de la base de remboursement de la
+Sécurité sociale et à hauteur des frais exposés en sus des
+tarifs de responsabilité pour les équipements du panier de
+soins 100% santé conformément aux dispositions de l’article
+L.871-1 du Code de la Sécurité sociale. L’utilisation du tiers
+payant auprès d’un professionnel de santé est conditionnée
+à l’acceptation de ce dernier.
+En cas de suspicion de fraude aux prestations, la caisse de
+MSA ou l’Institution se réserve la possibilité d’effectuer des
+contrôles, voire des expertises médicales et/ou de demander
+toutes autres justifications qui lui paraîtraient nécessaires,
+notamment les prescriptions médicales et les factures
+détaillées.
+Le participant qui, intentionnellement, fournit de faux
+renseignements ou use de documents faux ou dénaturés à
+l’occasion d’une demande de règlement perd tout droit aux
+garanties pour la demande de règlement en cause.
+En cas de récupération de la part du régime de base, à la
+suite d’un contrôle de praticien effectué après un
+remboursement, l’Institution se réserve le droit de récupérer
+toutes prestations indûment réglées au participant.
+A
+R
+TI
+C
+L
+E
+6.7
+CESSATION DE LA GARANTIE
+La garantie frais de santé prend fin tant à l’égard du
+participant que de ses ayants droit à la date de la cessation
+de l’affiliation telle qu’elle est prévue à l’article « Cessation de
+l’affiliation et des garanties ». 
+À l’égard des ayants droit du participant, les garanties cessent
+dès qu’ils perdent la qualité d’ayant droit telle que définie au
+Titre 8 « Définitions des ayants droit » des présentes Conditions
+générales.
+A
+R
+TI
+C
+L
+E
+6.8
+MAINTIEN DE LA GARANTIE
+6.8.1Portabilité
+Les dispositions prévues au Titre 7 «  Maintien des garanties
+prévoyance et santé au titre de la portabilité »  s’appliquent
+à la garantie Frais de santé.
+6.8.2Maintien gratuit de la garantie frais
+de santé aux ayants droit d’un
+participant décédé
+Les ayants droits d’un participant décédé peuvent bénéficier
+du maintien de la garantie frais de santé à titre gratuit jusqu’à
+la fin des 12 mois civils suivant le décès.
+Au terme de cette période, les ayants droit pourront bénéficier
+du maintien de la garantie dans les conditions prévues à
+l’article ci-dessous « Maintien sous forme de  contrat
+individuel ».
+6.8.3Maintien sous forme de contrat
+individuel (art 4 de la loi Evin)
+En application de la loi 89-1009 du 31 décembre 1989 dite « loi
+Évin », l’Institution proposera aux participants, dans les 2 mois
+qui suivent la date de cessation de leur contrat de travail ou
+la date de fin de la période de maintien des garanties au titre
+de la portabilité des droits, le maintien de la garantie frais de
+santé dans le cadre d’une adhésion à un contrat individuel,
+sans questionnaire ou examen médical ni période probatoire,
+sous réserve qu’ils répondent à l’une des conditions suivantes :
+être bénéficiaire d’une pension de retraite ;
+être privé d’emploi et bénéficier d’un revenu de
+remplacement ;
+avoir un contrat de travail rompu et être bénéficiaire d’une
+rente d’incapacité ou d’une pension d’invalidité et
+percevoir à ce titre des prestations en espèces de la CMSA.
+Les ayants droit d’un participant décédé peuvent également
+adhérer à ce contrat individuel.
+Les ayants droit concernés devront toutefois justifier qu’ils ont
+droit aux prestations en nature du régime social de base. Pour
+être recevable, la demande d’adhésion doit parvenir à
+l’Institution au plus tard 6 mois après le décès du participant.
+L’adhésion à titre individuel s’effectue sans questionnaire ou
+examen médical ni période probatoire.
+La proposition d’adhésion au contrat individuel est adressée
+au participant ou aux ayants droit concernés, au plus tard,
+dans un délai de 2 mois à compter de la rupture du contrat
+de travail du participant ou, le cas échéant, de la fin de la
+période de la portabilité.
+
+--- PAGE 26 ---
+CONDITIONS GÉNÉRALES | CPCEA
+26
+Pour être recevable, la demande d’adhésion doit parvenir à
+l’Institution, au plus tard, 6 mois après la date de cessation de
+la garantie frais de santé collective ou, pour les ayants droit
+d’un participant décédé, au plus tard 6 mois après le décès
+du participant.
+En application du décret n° 90-769 du 30 août 1990, les tarifs
+applicables aux anciens salariés ou aux ayants droit d’un
+participant décédé pourront être supérieurs aux tarifs
+globaux en vigueur pour les participants actifs dans les limites
+fixées par la réglementation.
+
+--- PAGE 27 ---
+CONDITIONS GÉNÉRALES | CPCEA
+27
+TITRE 7
+MAINTIEN DES GARANTIES
+PREVOYANCE ET FRAIS DE
+SANTE AU TITRE DE LA
+PORTABILITE
+A
+R
+TI
+C
+L
+E
+7.1
+PRÉSENTATION DU DISPOSITIF
+En cas de cessation de son contrat de travail, non consécutive
+à une faute lourde, le participant peut bénéficier du maintien
+des garanties prévu par le contrat de l’entreprise en
+application de l’article L.911-8 du code de la Sécurité sociale
+et ce, pour toute notification de rupture intervenue à compter
+de la date d’effet dudit contrat.
+Si l’entreprise disposait de garanties prévoyance et frais de
+santé préalablement à l’entrée en vigueur du présent contrat,
+elle doit, dans un délai de trente jours suivant la souscription
+du contrat, informer l’Institution des anciens salariés
+susceptibles d’ouvrir droit à la portabilité au titre de l’article
+L.911-8 du Code de la Sécurité sociale.
+Le bénéfice du maintien des garanties est acquis au
+participant sans versement de cotisation durant la période
+de portabilité, le financement de ce maintien étant inclus dans
+la cotisation des actifs.
+A
+R
+TI
+C
+L
+E
+7.2
+BENEFICIAIRES
+Continue à bénéficier des garanties qui le couvraient en tant
+qu’actif, l’ancien salarié de l’entreprise adhérente, dont le
+contrat de travail a été rompu et remplissant les conditions
+suivantes : 
+ouvrir droit à indemnisation par le régime de l’assurance
+chômage ;
+avoir été affilié et ouvrir droit aux garanties avant la rupture
+de son contrat de travail.
+Le bénéfice de la couverture frais de santé est étendu aux
+ayants droit de l’ancien salarié s’ils étaient déjà couverts
+avant la rupture du contrat de travail de ce dernier.
+A
+R
+TI
+C
+L
+E
+7.3
+OUVERTURE ET DUREE DES DROITS A
+PORTABILITE
+L’ancien salarié a acquis la possibilité de se voir ouvrir, sous
+conditions, des droits à prestations au titre de la portabilité à
+compter de la date de rupture effective de son contrat de
+travail.
+La durée du maintien des garanties est égale à la durée de
+son dernier contrat de travail ou, le cas échéant, de ses
+derniers contrats de travail lorsqu’ils sont consécutifs dans
+l’entreprise adhérente.
+Cette durée est appréciée en mois, le cas échéant arrondie
+au nombre supérieur, dans la limite maximale de 12 mois.
+A
+R
+TI
+C
+L
+E
+7.4
+OBLIGATIONS DE L’ENTREPRISE ADHERENTE
+L’entreprise adhérente doit informer l’Institution de la
+cessation du contrat de travail du salarié susceptible d’ouvrir
+droit à la portabilité.
+
+--- PAGE 28 ---
+CONDITIONS GÉNÉRALES | CPCEA
+28
+A
+R
+TI
+C
+L
+E
+7.5
+OBLIGATIONS DE L’ANCIEN SALARIE
+L’ancien salarié doit justifier auprès de l’Institution, à l’ouverture
+ainsi qu’au cours de la période de portabilité, qu’il remplit les
+conditions requises. À ce titre, l’ancien salarié doit fournir une
+copie de son certificat de travail et de l’attestation de prise
+en charge par l’assurance chômage. En cas de décès de
+l’ancien salarié, l’ensemble des pièces justificatives doivent
+être produites par le(s) bénéficiaire(s) au moment de la
+demande d’attribution des prestations décès.
+Chaque mois, l’ancien salarié doit adresser une copie des
+attestations de paiement de Pôle emploi ainsi qu’une copie
+de l’ensemble des attestations de paiement de Pôle emploi
+précédant l’arrêt de travail. L’ancien salarié doit informer
+l’Institution de la cessation du versement des allocations
+chômage lorsque celle-ci intervient au cours de la période
+de portabilité.
+A
+R
+TI
+C
+L
+E
+7.6
+PRESTATIONS
+Les prestations pour les bénéficiaires de la portabilité sont
+identiques à celles définies par le présent contrat pour les
+salariés en activité.
+Toutefois, pour les prestations incapacité temporaire et
+permanente de travail, le maintien des garanties ne peut
+conduire l’ancien salarié à percevoir une indemnisation
+globale (y compris indemnisation du régime de base)
+supérieure à celle des allocations chômage qu’il aurait
+perçues au titre de la même période.
+Toute modification des prestations du présent contrat
+intervenant au cours de la période de portabilité est
+applicable aux bénéficiaires du maintien des garanties.
+A
+R
+TI
+C
+L
+E
+7.7
+CESSATION DE LA PORTABILITE
+Le maintien des garanties cesse au plus tard 12 mois après la
+date de rupture du contrat de travail de l’ancien salarié et,
+en tout état de cause :
+à la fin de la durée de maintien à laquelle l’ancien salarié
+ouvre droit si elle est inférieure à 12 mois ;
+à la date à laquelle l’ancien salarié reprend une activité
+professionnelle ;
+à la date de cessation du versement des allocations
+chômage ;
+à la date de la liquidation de la pension d’assurance
+vieillesse du régime de base, y compris pour inaptitude au
+travail ;
+en cas de décès de l’ancien salarié ;
+en cas de résiliation du présent contrat.
+En cas de changement d’organisme assureur, le nouvel
+assureur doit prendre en charge les bénéficiaires de la
+portabilité à compter de la date d’effet du nouveau contrat
+collectif.
+
+--- PAGE 29 ---
+CONDITIONS GÉNÉRALES | CPCEA
+29
+TITRE 8
+DEFINITIONS DES
+AYANTS DROIT
+Pour le bénéfice des garanties de prévoyance et de santé, les
+ayants droit sont définis comme suit :
+CONJOINT
+Par conjoint, il faut entendre la personne mariée avec le
+participant et non séparée de droit. Pour les garanties
+prévoyance et santé, sont assimilés au conjoint, le
+cocontractant d’un PACS et le concubin tels que définis ci-
+après.
+COCONTRACTANT D’UN PACS 
+Par cocontractant d’un PACS, il faut entendre la personne
+ayant conclu un PACS (pacte civil de solidarité) avec le
+participant.
+CONCUBIN
+Par concubin, il faut entendre la personne vivant en
+concubinage selon les dispositions de l’article 515-8 du Code
+civil, avec le participant depuis au moins 2 ans, sous réserve
+que le participant soit libre au regard de l’état civil de tout
+lien de mariage ou de PACS. Toutefois, la condition de durée
+est considérée comme remplie lorsqu’au moins un enfant est
+né de l’union ou a été adopté.
+ENFANTS À CHARGE
+Par enfants à charge, il faut entendre :
+les enfants du salarié, nés ou à naître, dont la filiation
+est légalement établie, y compris adoptive ;
+les enfants qu’il a recueillis et pour lesquels la qualité
+de tuteur lui est reconnue ;
+les enfants du conjoint, du cocontractant d’un PACS ou
+du concubin du salarié, dont la filiation est légalement
+établie, sous réserve d’être à la charge effective du
+salarié, c’est-à-dire si celui-ci subvient à leurs besoins
+et assure leur éducation et, pour les garanties de
+prévoyance, à condition également qu’ils ne donnent
+pas lieu au versement d’une pension alimentaire par
+leur autre parent.
+Dès lors que ces enfants remplissent l’une des conditions
+suivantes :
+être âgés de moins de 20 ans, et s’ils travaillent que leur
+rémunération n’excède pas 55 % du SMIC ;
+ être âgés de moins de 28 ans, sous réserve qu’ils
+poursuivent leurs études ou qu’ils soient apprentis ou
+demandeurs d’emploi inscrits à Pôle emploi et non
+indemnisés ;
+quel que soit leur âge, lorsqu’ils sont atteints d’un
+handicap tel qu’ils ne peuvent exercer aucune activité
+professionnelle rémunérée, à condition qu’ils soient
+titulaires d’une carte d’invalidité et que leur état
+d’invalidité ait été constaté avant leur 21e anniversaire.
+
+--- PAGE 30 ---
+CONDITIONS GÉNÉRALES | CPCEA
+30
+TITRE 9
+DEFINITIONS DES
+TERMES PROPRES AU
+CONTRAT
+100% SANTE
+Dispositif par lequel les assurés couverts par un contrat de
+complémentaire santé responsable sont remboursés
+intégralement (remboursement du régime de base obligatoire
+et de la complémentaire santé) sur des prestations d’optique,
+dentaire et d’audiologie.
+Les contrats de complémentaire santé responsables
+remboursent obligatoirement la différence entre le prix facturé
+par l’opticien, l’audioprothésiste ou le chirurgien-dentiste, et
+le montant remboursé par le régime de base obligatoire, dans
+la limite des tarifs plafonnés prédéfinis pour les actes des
+paniers « 100% santé ».
+Les opticiens, les audioprothésistes, les chirurgiens-dentistes
+sont tenus de proposer un équipement du panier « 100%
+santé » et d’établir un devis faisant systématiquement
+apparaître un équipement de l’offre « 100% santé ».
+AIDES AUDITIVES
+Appareils améliorant l’audition de la personne qui souffre de
+déficit auditif. Il existe différents types d’aides auditives :
+contours d’oreille classiques, contours à écouteur déporté,
+prothèse intra-auriculaires, lunettes auditives et appareils
+boîtiers.
+Ces aides auditives ne peuvent être délivrées que par des
+audioprothésistes sur prescription médicale.
+Les conditions de remboursement sont révisées dans le cadre
+de la Réforme 100% Santé et des contrats responsables avec
+la mise en place de prix limite de vente et une prise en charge
+intégrale de la part de la Sécurité sociale et des organismes
+complémentaires santé.
+Pour les autres types d’aides auditives, non prises en charge
+dans le panier « 100% santé », le niveau de remboursement
+dépend du niveau de garantie choisi.
+Avant la vente, les audioprothésistes doivent remettre au
+patient un devis normalisé faisant systématiquement
+apparaître a minima un équipement de l’offre « 100% santé ».
+Synonymes : audioprothèses, prothèses auditives, appareils
+auditifs
+BASE DE REMBOURSEMENT
+Tarif servant de référence au régime de base pour déterminer
+le montant de son remboursement. Le prix facturé au patient
+peut dans certaines situations être supérieur à la base de
+remboursement, par exemple lors d’une consultation auprès
+d’un médecin de secteur 2.
+On distingue :
+Le Tarif de convention (TC) : tarif fixé par une convention
+signée entre l’assurance maladie obligatoire et les
+représentants des professionnels de santé conventionnés.
+Le Tarif d’Autorité (TA) : tarif forfaitaire qui sert de base de
+remboursement lorsque le professionnel de santé n’est pas
+conventionné. Il est très inférieur au tarif de convention.
+Le Tarif de responsabilité (TR) pour les médicaments,
+appareillages et autres biens médicaux.
+Autres synonymes : Tarif de référence, base de remboursement
+de la Sécurité sociale (BRSS), base de remboursement de
+l’assurance maladie obligatoire.
+CONTRAT RESPONSABLE
+Contrat santé répondant à l’ensemble des conditions de prise
+en charge mentionnées aux articles L.871-1, R.871-1 et
+R.871-2 du Code de la Sécurité sociale et respectant les
+critères de la couverture minimale prévus aux articles L.911-7 et
+D.911-1 de ce même code.
+Il encourage le respect du parcours de soins coordonnés
+reposant sur le choix d’un médecin traitant déclaré auprès de
+la Sécurité sociale par l’assuré.
+Par contre, les dépassements et majorations liés au non-
+respect du parcours de soins, la participation forfaitaire
+applicable aux consultations et à certains examens médicaux
+et les franchises applicables sur les médicaments, les actes
+paramédicaux et les frais de transport ne sont pas
+remboursés.
+
+--- PAGE 31 ---
+CONDITIONS GÉNÉRALES | CPCEA
+31
+CONTRAT SOLIDAIRE
+Contrat qualifié de « solidaire » par la loi, lorsque l’organisme
+complémentaire d’assurance maladie ne détermine pas les
+cotisations de son contrat en fonction de l’état de santé de
+l’individu couvert, et pour les adhésions ou souscriptions
+individuelles, ne recueille aucune information médicale.
+CONVENTIONNE/NON CONVENTIONNE
+Les professionnels de santé sont dits « conventionnés » lors-
+qu’ils ont adhéré à la convention nationale conclue entre
+l’assurance maladie obligatoire et les représentants de leur
+profession. Ces conventions nationales fixent notamment les
+tarifs applicables par ces professionnels qui s’engagent à les
+respecter. 
+Les frais pris en charge par le régime de base obligatoire et,
+dans certains cas par le régime complémentaire, varient selon
+que le professionnel ou l’établissement de santé a passé ou
+non une convention avec le régime de base obligatoire et se
+conforme aux conditions et tarifs de facturation prévus par
+celle-ci.
+DEPASSEMENT D’HONORAIRES
+Part des honoraires qui se situe au-delà de la base de
+remboursement du régime de base et qui n’est jamais
+remboursée par ce dernier.
+Le remboursement diffère selon que le médecin est adhérent
+ou non à l’un des Dispositifs de Pratique Tarifaire Maîtrisée
+(DPTM) prévu à l’article L.871-1 du Code de la Sécurité sociale
+(OPTAM/OPTAM-CO).
+FORFAIT ACTES LOURDS
+Participation forfaitaire non remboursée par le régime de base
+(sauf régime Alsace-Moselle), qui s’applique sur les actes
+pratiqués en ville ou en établissement de santé, dont le tarif
+est égal ou supérieur à un montant fixé par l’Etat, ou dont le
+coefficient est égal ou supérieur à 60.
+FORFAIT JOURNALIER HOSPITALIER
+Somme due pour tout séjour hospitalier d’une durée
+supérieure à 24 heures dans un établissement de santé. Il s’agit
+d’une participation forfaitaire du patient aux frais
+d’hébergement et d’entretien entraînés par son
+hospitalisation.
+FRAIS DE SEJOUR
+Frais facturés par un établissement de santé pour couvrir les
+coûts du séjour, c’est-à-dire l’ensemble des services mis à la
+disposition du patient : plateau technique, personnel
+soignant, médicaments, examens de laboratoire, produits
+sanguins, prothèses…
+En fonction du statut de l’établissement, ces frais de séjour
+peuvent ne pas inclure les honoraires médicaux et
+paramédicaux, qui seront alors facturés à part.
+FRAIS REELS
+Terme qui désigne :
+Soit le montant des dépenses effectivement engagées par
+le bénéficiaire des soins pour ses prestations de santé,
+dans ce cas, ce terme est alors synonyme de « dépenses
+réelles » ;
+Soit les conditions de remboursement de certains frais ou
+actes par l’Institution au titre du présent contrat ; lorsque
+pour certaines garanties, le présent contrat prévoit une
+prise en charge aux frais réels, l’Institution tiendra
+également compte de l’application éventuelle de
+franchises, participation forfaitaire d’un euro ainsi qu’en
+cas de non-respect du parcours de soins coordonnés, de
+l’application éventuelle de dépassements d’honoraires
+pratiqués à ce titre par certains professionnels de santé
+et/ou majorations de ticket modérateur appliquées à titre
+de sanction par le régime de base obligatoire et que la
+législation sur les complémentaires santé « responsables 
+» lui interdit de prendre en charge.
+Certaines garanties de complémentaire santé prévoient une
+prise en charge aux frais réels. Dans ce cas, la totalité des
+dépenses engagées par l’assuré est remboursée, notamment
+dans le cadre de la réforme 100% Santé. Ces dépenses sont
+limitées par le prix limite de vente des équipements optiques,
+des aides auditives et des honoraires limites de vente en
+dentaire qui doivent être respectés par les professionnels de
+santé.
+HONORAIRE LIMITE DE FACTURATION
+Montant maximum pouvant être facturé par un chirurgien-
+dentiste conventionné avec le régime de base obligatoire
+pour un acte donné. On parle également de « tarifs
+plafonnés ». Progressivement, des honoraires limites de
+facturation seront appliqués à certaines prothèses dentaires,
+dont celles contenues dans le panier « 100% santé ».
+HONORAIRES PARAMEDICAUX
+Professionnels paramédicaux (infirmières, masseurs-
+kinésithérapeutes, orthophonistes, orthoptistes, pédicures-
+podologues…) dont les actes sont remboursés, sous certaines
+conditions, par le régime de base obligatoire.
+HOSPITALISATION
+Séjour dans un établissement de santé (public ou privé) en
+vue du traitement médical ou chirurgical d’une maladie, d’un
+accident ou d’une maternité.
+MATERIEL MEDICAL
+Biens médicaux figurant sur la liste des produits et prestations
+(LPP) remboursables par le régime de base obligatoire.
+Il s’agit de matériels d’aide à la vie ou nécessaires à certains
+traitements : pansements, orthèses, attelles, prothèses
+externes, fauteuils roulants, lits médicaux, béquilles…
+MATERNITE
+Grossesse non pathologique, l’accouchement et ses suites. La
+maternité n’est considérée ni comme une maladie, ni comme
+un accident.
+OPTAM/OPTAM-CO (OPTIONS PRATIQUES TARIFAIRES
+MAÎTRISÉES)
+Options négociées au niveau national entre l’Assurance
+maladie et les syndicats de médecins signataires de la
+Convention médicale de 2016, visant à modérer les
+dépassements d’honoraires.
+L’OPTAM est une option pour les médecins toutes spécialités
+et l’OPTAM-CO est une option spécifique pour les chirurgiens
+et les gynécologues obstétriciens.
+
+--- PAGE 32 ---
+CONDITIONS GÉNÉRALES | CPCEA
+32
+OPTIQUE
+Dispositifs médicaux permettant de corriger des troubles de
+la vue tels que l’hypermétropie, l’astigmatisme, la myopie ou
+encore la presbytie. Il s’agit soit de lunettes (deux verres et une
+monture), soit de lentilles.
+Les conditions de remboursement sont révisées dans le cadre
+de la Réforme 100% Santé et des contrats responsables avec
+la mise en place de prix limite de vente et une prise en charge
+intégrale de la part de la Sécurité sociale et des organismes
+complémentaires santé.
+L’offre  « 100% Santé » n’est pas exclusive : il est possible d’opter
+pour un équipement « mixte » composé de verres de
+l’offre « 100% Santé » et d’une monture d’une autre offre, ou
+inversement.
+Pour les autres types d’équipement, non pris en charge dans
+le panier « 100% santé », le niveau de remboursement dépend
+du niveau de garantie choisi.
+Les opticiens doivent établir un devis faisant systématiquem-
+ent apparaitre un équipement de l’offre « 100% Santé ».
+Au-delà des lunettes, la chirurgie réfractive permet également
+de corriger certains troubles visuels.
+PLAFOND MENSUEL DE LA SECURITE SOCIALE (PMSS)
+Plafond mensuel de la sécurité sociale qui est basé sur un
+salaire plafonné servant au calcul des cotisations sociales de
+base. Il peut également être utilisé comme base pour une
+expression de garanties ou un taux de cotisation. Ce montant
+est revu annuellement.
+PRIX LIMITE DE VENTE
+Prix maximum de vente d’un dispositif médical proposé à
+l’assuré, autrement appelé PLV. On parle également de « tarifs
+plafonnés ».
+La base de remboursement de la majorité des dispositifs
+médicaux inscrits à la liste des produits et prestations (LPP) et
+pris en charge par l’assurance maladie obligatoire est assortie
+d’un prix limite de vente.
+PROTHESES DENTAIRES
+Prothèses dentaires remplaçant ou consolidant une ou
+plusieurs dents abîmées. Il en existe différents types : les
+prothèses fixes, comme les couronnes et les bridges, les
+prothèses fixes remboursées (couronne métallique, céramo-
+métallique, zircone et céramo-céramique) et les prothèses
+amovibles (« dentiers »).
+Les conditions de remboursement sont révisées dans le cadre
+de la Réforme 100% Santé et des contrats responsables avec
+la mise en place d’honoraires limites de facturation et une
+prise en charge intégrale de la part de la sécurité sociale et
+des organismes complémentaires santé.
+Les prothèses dentaires qui n’entrent pas dans le panier de
+soins « 100% Santé », pouvant également être soumises à des
+honoraires limites de facturation, sont prises en charge par
+l’Assurance maladie obligatoire dans les mêmes conditions.
+Le chirurgien-dentiste doit établir un devis faisant
+systématiquement apparaitre un équipement de l’offre « 100%
+Santé ».
+TELECONSULTATION
+Acte de télémédecine qui a pour objet de permettre à un
+professionnel médical de pratiquer une consultation à
+distance pour un patient. Un professionnel de santé peut être
+présent auprès du patient et, le cas échéant, assister le
+professionnel médical au cours de la téléconsultation.
+Pour être remboursée par le régime obligatoire de base, la
+téléconsultation doit être réalisée dans certaines conditions,
+notamment pratiquée par un médecin libéral conventionné
+dans le respect du parcours de soins coordonnés.
+TICKET MODERATEUR
+Différence entre la base de remboursement et le montant
+remboursé par le régime de base obligatoire (avant
+application sur celui-ci de la participation forfaitaire ou d’une
+franchise).
+TIERS PAYANT
+Système de paiement qui évite à l’assuré de faire l’avance des
+frais auprès des prestataires de soins. Ces derniers sont payés
+directement par le régime de base obligatoire et/ou les
+assureurs complémentaires santé pour les soins ou produits
+qu’ils ont délivrés au patient.
+Synonyme : dispense d’avance des frais
+
+--- PAGE 33 ---
+CONDITIONS GÉNÉRALES | CPCEA
+33
+TITRE 10
+TABLEAUX DE LA
+GARANTIE FRAIS DE
+SANTE
+A
+R
+TI
+C
+L
+E
+10.1
+Tableaux de la garantie frais de santé (Hors
+Alsace-Moselle et Alsace-Moselle)
+Les tableaux de garantie frais de santé vous sont présentés
+aux pages suivantes.
+Les prestations du présent contrat respectent l’ensemble des
+obligations liées aux contrats « solidaires et responsables ».
+Aussi, il ne prend pas en charge les pénalités appliquées en
+cas de non-respect du parcours de soins (majoration du ticket
+modérateur et dépassements d’honoraires autorisés), de
+même que la participation forfaitaire et les franchises
+médicales mentionnées à l’article L.160-13 du Code de la
+Sécurité sociale.
+Il répond également aux exigences de prise en charge
+mentionnées aux articles L.871-1, R.871-1 et R.871-2 du Code
+de la Sécurité sociale : prise en charge du ticket modérateur
+(sauf cures thermales, médicaments à service médical rendu
+faible ou modéré et médicaments homéopathiques), du
+forfait patient urgences, du forfait « actes lourds », du forfait
+journalier hospitalier et des paniers de soins 100% santé en
+optique, dentaire et audiologie et respect des règles sur les
+dépassements d’honoraires des médecins non adhérents à
+l’un des dispositifs de pratique tarifaire maîtrisée (OPTAM/
+OPTAM-CO) ainsi que, en dehors des paniers de soins 100 %
+santé, des planchers et plafonds pour les frais d’optiques et
+du plafond pour les aides auditives.
+Le montant total des remboursements ne peut excéder les
+frais réellement.
+
+--- PAGE 34 ---
+CONDITIONS GÉNÉRALES | CPCEA
+34
+Nature des risques
+(RO)  
+Remboursement 
+du régime de base 
+hors alsace Moselle
+Remboursement 
+complémentaire Socle
+Remboursement total 
+Régime de base inclus
+SOINS COURANTS
+• Honoraires médicaux (y compris téléconsultation), actes techniques et 
+sages-femmes :
+- Honoraires des médecins généralistes adhérents au DPTM(1) 70 % BR 330 % BR 400 % BR 
+- Honoraires des médecins généralistes non adhérents au DPTM(1) 70 % BR 130 % BR 200 % BR 
+- Honoraires des médecins spécialistes adhérents au DPTM(1) 70 % BR 330 % BR 400 % BR 
+- Honoraires des médecins spécialistes non adhérents au DPTM(1) 70 % BR 130 % BR 200 % BR 
+• Honoraires paramédicaux 60 % BR 100 % FR - RO 100 % FR 
+• Analyses, et examens de laboratoire(2) 60 % ou 100 % BR 40 % ou 0 % BR 100 % BR 
+• Radiologie, électroradiographie, imagerie médicale et 
+ostéodensitométrie(2) 70 % BR 30 % BR 100 % BR 
+• Actes de prévention(3) de 35 % à 70 % BR 100 % FR - RO 100 % FR 
+• Honoraires de médecines douces : ostéopathie, chiropractie, 
+acupuncture, diététique, ergothérapie, psychologie, psychomotricité, 
+psychothérapie, étiopathie, homéopathie
+- 50 €/séance limité à 4 
+séances/an/bénéﬁciaire 
+50 €/séance limité à 4 
+séances/an/bénéﬁciaire 
+• Médicaments 
+- Médicaments à service médical rendu "majeur ou important" 65 % BR 35 % BR 100 % BR 
+- Médicaments à service médical rendu "modéré" 30 % BR 70 % BR 100 % BR 
+- Médicaments à service médical rendu "faible" 15 % BR 85 % BR 100 % BR 
+- Pharmacie prescrite non remboursée par le régime de base y compris 
+contraceptifs et sevrages tabagiques (hors et sur prescription médicale) - 50 €/an/bénéﬁciaire 50 €/an/bénéﬁciaire 
+- Vaccins prescrits non remboursés par le régime de base - 50 €/an/bénéﬁciaire 50 €/an/bénéﬁciaire 
+• Matériel médical 
+- Fournitures médicales, pansements 60 % BR 100 % FR - RO 100 % FR 
+- Gros et petits appareillages, orthopédie, prothèses (sauf prothèses 
+auditives et dentaires) 60 % BR ou 100 % BR 240 % ou 200 % BR 300 % BR 
+HOSPITALISATION
+• Frais de séjour 80 % ou 100 % BR 120 % ou 100 % BR 200 % BR 
+• Honoraires : 
+- Honoraires des médecins adhérents au DPTM(1) 80 % ou 100 % BR 320 % BR ou 300 % BR 400 % BR 
+- Honoraires des médecins non adhérents au DPTM(1) 80 % ou 100 % BR 120 % BR ou 100 % BR 200 % BR 
+- Forfait actes lourds(4) - 100 % FR 100 % FR 
+• Forfait journalier hospitalier(5) - 100 % FR 100 % FR 
+• Forfait patient urgences(6) - 100 % FR 100 % FR 
+• Chambre particulière y compris en ambulatoire : - 
+- Hospitalisation conventionnée (hors maternité et psychiatrie) - 100 % FR/jour limité à 180 
+jours/an/bénéﬁciaire 
+100 % FR/jour limité à 180 
+jours/an/bénéﬁciaire 
+- Hospitalisation non conventionnée (hors maternité et psychiatrie) - 90 % FR/jour limité à 180 jours/
+an/bénéﬁciaire 
+90 % FR/jour limité à 180 jours/
+an/bénéﬁciaire 
+- Psychiatrie - 60 €/jour limité à 60 jours/an/
+bénéﬁciaire 
+60 €/jour limité à 60 jours/an/
+bénéﬁciaire 
+• Frais d'accompagnement pour enfant de moins de 16 ans - 40 €/jour limité à 60 jours/an/
+bénéﬁciaire 
+40 €/jour limité à 60 jours/an/
+bénéﬁciaire 
+MATERNITÉ
+• Maternité (dans la limite des frais réellement engagés) - 1/3 du PMSS 1/3 du PMSS
+• Prime de maternité ou d'adoption - 210 € pour les 2 premiers 
+enfants et 310 € à partir du 3ème 
+210 € pour les 2 premiers 
+enfants et 310 € à partir du 3ème 
+OPTIQUE
+• 1 équipement par bénéﬁciaire et pour 2 ans(7)   
+Plafond de 30 € pour la monture de classe A et de 100 € pour la monture de classe B
+• Équipements 100 % Santé (Classe A)(8) 
+- Monture + 2 Verres 60 % BR 100 % FR - RO 100 % FR 
+- Suppléments optiques et prestations associés aux équipements 100 % Santé 60 % BR 100 % FR - RO 100 % FR 
+• Autres équipements 
+- Monture Classe B + 2 verres Classe A(8) 60 % BR Monture : 100 € - RO 
+Verres : 100 % FR - RO
+Monture : 100 €  
+Verres : 100 % FR
+Les prestations du présent contrat respectent l’ensemble des obligations liées aux contrats « solidaires et responsables ».
+Aussi, il ne prend pas en charge les pénalités appliquées en cas de non-respect du parcours de soins (majoration du ticket modérateur 
+et dépassements d’honoraires autorisés), de même que la participation forfaitaire et les franchises médicales mentionnées à l’article 
+L.160-13 du Code de la Sécurité sociale.
+Il répond également aux exigences de prise en charge mentionnées aux articles L.871-1, R.871-1 et R.871-2 du Code de la Sécurité 
+sociale : prise en charge du forfait patient urgences, du ticket modérateur (sauf cures thermales, médicaments à service médical rendu 
+faible ou modéré et médicaments homéopathiques), du forfait « actes lourds », du forfait journalier hospitalier et des paniers de soins 
+100 % santé en optique, dentaire et audiologie et respect des règles sur les dépassements d’honoraires des médecins non adhérents à 
+l’un des dispositifs de pratique tarifaire maîtrisée (OPTAM/OPTAM-CO) ainsi que, en dehors des paniers de soins 100 % santé, des plan-
+chers et plafonds pour les frais d’optiques et du plafond pour les aides auditives.
+Le montant total des remboursements ne peut excéder les frais réellement engagés.
+TABLEAUX DES GARANTIES SANTÉ, EN VIGUEUR À COMPTER DU 1er JANVIER 2022 – HORS ALSACE-MOSELLE
+
+--- PAGE 35 ---
+CONDITIONS GÉNÉRALES | CPCEA
+35
+RO : Régime Obligatoire (MSA ou autres) - BR : Base de remboursement de la Sécurité sociale 
+FR : Frais réels - PMSS : Plafond Mensuel de la Sécurité sociale - SS : Sécurité sociale
+(1) Le remboursement diffère selon que le médecin est adhérent ou non à l'un des Dispositifs 
+de Pratique Tarifaire Maîtrisée (DPTM) prévu à l'article L.871-1 du Code de la Sécurité sociale 
+(OPTAM/OPTAM Co). Pour les médecins non conventionnés, remboursement sur la base du 
+tarif d'autorité. Les actes techniques réalisés par des médecins sont remboursés comme des 
+honoraires de médecins spécialistes, sauf si le tableau des garanties prévoit un 
+remboursement différent.
+(2) Les actes réalisés par des médecins sont remboursés comme des honoraires de médecins 
+spécialistes. Se référer au poste soins courants "honoraires médicaux - Honoraires des 
+médecins spécialistes".
+(3) Tous les actes de prévention sont pris en charge au titre du contrat (cf. liste annexée ci-
+dessous à la date du 18.11.2014) : détartrage annuel effectué en 2 séances maximum ; 
+ostéodensitométrie pour les femmes de plus de 50 ans ; scellement des sillons avant 14 ans ; 
+dépistage Hépatite B ; bilan du langage avant 14 ans ; dépistage des troubles de l'audition 
+après 50 ans ; vaccinations (diphtérie, tétanos, poliomyélite, coqueluche, hépatite B, BCG, 
+rubéole, pneumocoque, selon âge).
+(4) Forfait actes lourds : il s'agit d'un ticket modérateur d'ordre public et forfaitaire. Il est dû par 
+le patient au praticien pour tout acte technique dont le montant est supérieur ou égal à 
+120 € (ou dont le coefficient est supérieur ou égal à 60).
+(5) Forfait journalier hospitalier : sont exclus les établissements médico-sociaux.
+(6) Forfait patient urgences : participation forfaitaire de l’assuré en cas de passage aux 
+urgences hospitalières non-suivi d’une hospitalisation dans un service de médecine, de 
+chirurgie, d’obstétrique ou d’odontologie. Le montant du forfait est défini par arrêté. Son 
+montant peut être réduit ou supprimé dans les cas prévus à l’article L. 160-13- I du Code de 
+la Sécurité sociale.
+(7) Le renouvellement de la prise en charge d'un équipement (respectivement une monture 
+et deux verres) est possible au terme d'une période minimale de 2 ans après la dernière 
+facturation d'un équipement (respectivement une monture et deux verres). La période de 
+prise en charge de 2 ans est réduite à un an pour les enfants de moins de 16 ans et les 
+personnes dont la vue évolue dans les conditions prévues par l'arrêté du 3 décembre 2018 
+portant modification des modalités de prise en charge des dispositifs d'optique médicale et 
+hors cas de renouvellement anticipé prévus par cet arrêté.
+(8) Tels que définis par les textes réglementaires en vigueur. Les remboursements cumulés du 
+régime obligatoire et du régime complémentaire ne peuvent pas être supérieurs aux prix 
+limites de vente fixés par la réglementation et aux honoraires limites de facturation prévus 
+par la convention dentaire en vigueur.
+(9) verres simples Classe B
+-  Verres unifocaux sphériques avec sphère comprise entre -6 et + 6 dioptries
+-  Verres unifocaux sphéro-cylindriques avec sphère comprise entre -6 et 0 dioptries et dont 
+le cylindre ≤ +4 dioptries
+-  Verres unifocaux sphéro-cylindriques avec sphère positive et S (sphère + cylindre) ≤ 6 dioptries
+- Verres neutres
+Verres complexes Classe B
+- Verres unifocaux sphériques avec sphère hors zone de -6 à + 6 dioptries
+-  Verres unifocaux sphéro-cylindriques avec sphère comprise entre -6 et 0 dioptries et 
+cylindre > +4 dioptries
+-  Verres unifocaux sphéro-cylindriques avec sphère < -6 dioptries et cylindre ≥ 0,25 dioptrie
+-  Verres unifocaux sphéro-cylindriques avec sphère positive et S (sphère + cylindre) > 6 dioptries
+-  Verres multifocaux ou progressifs sphériques avec sphère comprise entre -4 et +4 dioptries
+-  Verres multifocaux ou progressifs sphéro-cylindriques avec sphère comprise entre -8 et 0 
+dioptries et cylindre ≤ +4 dioptries
+-  Verres multifocaux ou progressifs sphéro-cylindriques avec sphère positive et S (sphère + 
+cylindre) ≤ 8 dioptries
+Verres très complexes Classe B
+-  Verres multifocaux ou progressifs sphériques avec sphère hors zone de -4 à +4 dioptries
+-  Verres multifocaux ou progressifs sphéro-cylindriques avec sphère comprise entre -8 et 0 
+dioptries et cylindre > +4 dioptries
+-  Verres multifocaux ou progressifs sphéro-cylindriques avec sphère < -8 dioptries et cylindre 
+≥ 0,25 dioptrie
+-  Verres multifocaux ou progressifs sphéro-cylindriques avec sphère positive et S > 8 dioptries
+(10) Les honoraires des dentistes seront progressivement plafonnés pour les soins et les 
+prothèses à honoraires maîtrisés entre 2020 et 2022. Dans ce cas, les remboursements 
+cumulés du régime obligatoire et du régime complémentaire ne peuvent être supérieurs aux 
+honoraires limites de facturation prévus par la convention dentaire dès lors qu'ils ont pris effet.
+(11) Prise en charge d'une aide auditive par oreille tous les 4 ans suivant la date de facturation 
+de l'aide auditive précédente. Pour les équipements de Classe II, remboursement dans la 
+limite de 1 700 €/appareil (remboursement du régime obligatoire inclus). Le remboursement 
+comprend la prestation d'adaptation et de suivi.
+En cas d'exonération du ticket modérateur (ALD et autres cas), la prise en charge du régime 
+obligatoire augmente et la part correspondant au ticket modérateur est déduite du 
+remboursement complémentaire. Le total des remboursements (régime de base et régime 
+complémentaire) est inchangé.
+Nature des risques
+(RO)  
+Remboursement 
+du régime de base 
+hors alsace Moselle
+Remboursement 
+complémentaire Socle
+Remboursement total 
+Régime de base inclus
+- Monture + 2 verres simples Classe B(9) 60 % BR 420 € - RO 420 € 
+- Monture + 1 verre simple et 1 verre complexe ou 1 verre très complexe Classe B(9) 60 % BR 560 € - RO 560 € 
+- Monture + 2 verres complexes ou 2 verres très complexes ou 1 verre 
+complexe et 1 verre très complexe Classe B(9) 60 % BR 700 € - RO 700 € 
+• Prestation d'adaptation de la prescription pour des verres de Classe B(8) 60 % BR 100 % FR - RO 100 % FR 
+• Supplément pour verre avec ﬁltre(8) 60 % BR 100 % FR - RO 100 % FR 
+• Lentilles remboursées par le régime de base 60 % BR 40 % BR +470 €/an/bénéﬁciaire 100 % BR +470 €/an/bénéﬁciaire
+• Lentilles non remboursées par le régime de base - 470 €/an/bénéﬁciaire 470 €/an/bénéﬁciaire 
+• Chirurgie réfractive cornéenne de l'œil (par œil) - 1 000 €/an/bénéﬁciaire 1  000 €/an/bénéﬁciaire 
+DENTAIRE
+• Soins et prothèses 100 % Santé(8) 70 % BR 100 % FR - RO 100 % FR 
+• Soins (hors 100 % Santé) 70 % BR 100 % FR - RO 100 % FR 
+• Inlay Onlay (hors 100 % Santé)(10) 70 % BR 100 % FR - RO 100 % FR 
+• Prothèses (hors 100 % Santé) : 
+- Prothèses à honoraires maîtrisés(10) 70 % BR 410 % BR 480 % BR 
+- Prothèses à honoraires libres 70 % BR 410 % BR 480 % BR 
+- Prothèses dentaires non remboursées par le régime de base - Crédit de 215 €/an/bénéﬁciaire Crédit de 215 €/an/bénéﬁciaire
+• Orthodontie remboursée par le régime de base 70 % ou 100 % BR 330 % BR ou 300 % BR 400 % BR 
+• Orthodontie non remboursée par le régime de base - Crédit de 400 €/an/bénéﬁciaire Crédit de 400 €/an/bénéﬁciaire 
+• Implantologie (hors couronne implanto-portée) - Crédit de 1  000 €/an/bénéﬁciaire Crédit de 1  000 €/an/bénéﬁciaire 
+• Parodontologie non remboursée par le régime de base - Crédit de 200 €/an/bénéﬁciaire Crédit de 200 €/an/bénéﬁciaire
+AIDES AUDITIVES(11)
+• Équipements 100 % Santé (Classe I)(8) 60 % BR 100 % FR - RO 100 % FR 
+• Aides auditives Classe II prises en charge par le régime de base 
+jusqu'à 20 ans inclus ou sans condition d'âge pour les personnes 
+atteintes de cécité
+60 % BR 1  700 € - RO/Oreille 1  700 €/Oreille 
+• Aides auditives Classe II prises en charge par le régime de base à 
+partir de 21 ans 60 % BR 1  700 € - RO/Oreille 1  700 €/Oreille 
+• Prothèses auditives non remboursées par le régime de base - Crédit de 385 €/an/bénéﬁciaire Crédit de 385 €/an/bénéﬁciaire 
+CURES THERMALES 
+• Honoraires de surveillance médicale 70 % BR 100 % FR - RO 100 % FR 
+• Honoraires médicaux(2) 70 % BR 30 % BR 100 % BR 
+• Frais de soins et de séjour 65 % ou 70 % BR 35 % BR ou 30 % BR + Crédit de 
+195 €/an/bénéﬁciaire
+100 % BR + Crédit de 195 €/an/
+bénéﬁciaire 
+DIVERS
+• Transports remboursés par le régime de base 65 % ou 100 % BR 135 % BR ou 100 % BR 200 % BR 
+• Assistance - INCLUS INCLUS 
+• Réseau de soins - INCLUS INCLUS 
+
+--- PAGE 36 ---
+CONDITIONS GÉNÉRALES | CPCEA
+36
+TABLEAUX DES GARANTIES SANTÉ, EN VIGUEUR À COMPTER DU 1 er J ANVIER 2022 – ALSACE-MOSELLE
+Nature des risques
+(RO)  
+Remboursement 
+du régime de base 
+Alsace Moselle
+Remboursement 
+complémentaire Socle
+Remboursement total 
+Régime de base inclus
+SOINS COURANTS
+• Honoraires médicaux (y compris téléconsultation), actes techniques et 
+sages-femmes
+ 
+:
+- Honoraires des médecins généralistes adhérents au DPTM(1) 90 % BR 3 10  % BR 400  % BR 
+- Honoraires des médecins généralistes non adhérents au DPTM(1) 90  % BR 110  % BR 200  % BR 
+- Honoraires des médecins spécialistes adhérents au DPTM(1) 90  % BR 310  % BR 400  % BR 
+- Honoraires des médecins spécialistes non adhérents au DPTM(1) 90  % BR 110  % BR 200  % BR 
+• Honoraires paramédicaux 90  % BR 100  % FR - RO 100  % FR 
+• Analyses, et examens de laboratoire(2) 90  % ou 100  % BR 10  % ou 0  % BR 100  % BR 
+• Radiologie, électroradiographie, imagerie médicale et 
+ostéodensitométrie
+(2) 90  % BR 10  % BR 100  % BR 
+• Actes de prévention(3) de 3 5  % à 90  % BR 100  % FR - RO 100  % FR 
+• Honoraires de médecines douces :  ostéopathie, chiropractie, 
+acupuncture, diététique, ergothérapie, psychologie, psychomotricité, 
+psychothérapie, étiopathie, homéopathie
+- 50
+  €/séance limité à 4 
+séances/an/bénéﬁ
+ciaire 
+50  €/séance limité à 4 
+séances/an/bénéﬁ
+ciaire 
+• Médicaments 
+- Médicaments à service médical rendu "majeur ou important" 90
+ 
+% BR 10
+ 
+% BR 100 % BR 
+- Médicaments à service médical rendu "modéré" 80
+ 
+% BR 20
+ 
+% BR 100 % BR 
+- Médicaments à service médical rendu "faible" 15
+ 
+% BR 85
+ 
+% BR 100 % BR 
+- Pharmacie prescrite non remboursée par le régime de base y compris 
+contraceptifs et sevrages tabagiques (hors et sur prescription médicale) - 50
+ 
+€/an/bénéﬁ
+ciaire 50
+ 
+€/an/bénéﬁ
+ciaire 
+- Vaccins prescrits non remboursés par le régime de base - 50
+ 
+€/an/bénéﬁ
+ciaire 50
+ 
+€/an/bénéﬁ
+ciaire 
+• Matériel médical 
+- Fournitures médicales, pansements 90
+ 
+% BR 100
+ 
+% FR - RO 100
+ 
+% FR 
+- Gros et petits appareillages, orthopédie, prothèses (sauf prothèses 
+auditives et dentaires) 90
+ 
+% BR ou 100
+ 
+% BR 210
+ 
+% ou 200
+ 
+% BR 300
+ 
+%
+ 
+BR 
+HOSPITALISATION
+• Frais de séjour 100  % BR 100  % BR 200  % BR 
+• Honoraires : 
+- Honor
+aires des médecins adhérents au DPTM(1) 100  % BR 300  % BR 400  % BR 
+- Honoraires des médecins non adhérents au DPTM(1) 100  % BR 100  % BR 200  % BR 
+- Forfait actes lourds(3) - 100  % FR 100  % FR 
+• Forfait journalier hospitalier(5) 100  % FR - 100  % FR 
+• Forfait patient urgences(6) 100 % FR - 100  % FR 
+• Chambre particulière y compris en ambulatoire : 
+- Ho
+spitalisation conventionnée (hors maternité et psychiatrie) - 100
+ 
+% FR/jour limité à 
+180
+ 
+jours/an/bénéﬁ
+ciaire 
+100
+ 
+% FR/jour limité à 
+180
+ 
+jours/an/bénéﬁ
+ciaire 
+- Hospitalisation non conventionnée (hors maternité et psychiatrie) - 90
+ 
+% FR/jour limité à 180 jours/
+an/bénéﬁ
+ciaire
+90
+ 
+% FR/jour limité à 180 jours/
+an/bénéﬁ
+ciaire 
+- Psychiatrie - 60
+ 
+€/jour limité à 60 jours/an/
+bénéﬁ
+ciaire 
+60
+ 
+€/jour limité à 60 jours/an/
+bénéﬁ
+ciaire
+• Frais d'accompagnement pour enfant de moins de 16 ans - 40  €/jour limité à 60 jours/an/
+bénéﬁ ciaire
+40  €/jour limité à 60 jours/an/
+bénéﬁ ciaire
+MATERNITÉ
+• Maternité (dans la limite des frais réellement engagés) - 1/3 du PMSS 1/3 du PMSS 
+• Prime de maternité ou d'adoption - 210  € pour les 2 premiers 
+enfants et 310  € à partir du 3ème
+210 € pour les 2 premiers 
+enf
+ants et 310
+ 
+€ à partir du 3ème
+OPTIQUE
+• 1 équipement par bénéﬁ ciaire et pour 2 ans(7) 
+Plaf
+ond de 30
+ 
+€ pour la monture de classe A et de 100
+ 
+€ pour la monture de classe B
+• Équipements 100 % Santé (Classe A)(8) 
+- Montur
+e + 2 Verres 90
+ 
+% BR 100
+ 
+% FR - RO 100
+ 
+% FR 
+- Suppléments optiques et prestations associés aux équipements 100 % Santé 90 % BR 100  % FR - RO 100  % FR 
+• Autres équipements 
+- Monture Classe B + 2 verres Classe A(8) 90  % BR Monture  : 100  € - RO 
+Verres  : 100  % FR - RO
+Monture  : 100  € 
+Verres  : 100  % FR
+- Monture + 2 verres simples Classe B(9) 90  % BR 420  € - RO 420 € 
+- Monture + 1 verre simple et 1 verre complexe ou 1 verre très complexe Classe B(9) 90 % BR 560  € - RO 560  € 
+- Montur
+e + 2 verres complexes ou 2 verres très complexes ou 1 verre 
+complexe et 1 verre très complexe Classe B(9) 90 % BR 7 00  € - RO 700  € 
+• Prestation d'adaptation de la prescription pour des verres de Classe B(8) 90  % BR 100  % FR - RO 100  % FR 
+• Supplément pour verre avec ﬁltre(8) 90  % BR 100  % FR - RO 100  % FR 
+• Lentilles remboursées par le régime de base 90  % BR 10  % BR +470  €/an/bénéﬁ ciaire 100  % BR +470  €/an/
+bénéﬁ ciaire
+• Lentilles non remboursées par le régime de base - 470  €/an/bénéﬁ ciaire 470  €/an/bénéﬁ ciaire 
+• Chirurgie réfractive cornéenne de l'œil (par œil) - 1  000  €/an/bénéﬁ ciaire 1  000  €/an/bénéﬁ ciaire 
+
+--- PAGE 37 ---
+CONDITIONS GÉNÉRALES | CPCEA
+37
+Nature des risques
+(RO)  
+Remboursement 
+du régime de base 
+Alsace Moselle
+Remboursement 
+complémentaire Socle
+Remboursement total 
+Régime de base inclus
+DENTAIRE
+• Soins et prothèses 100 % Santé(8) 90 % BR 100  % FR - RO 100  % FR 
+• Soins (hors 100 % Santé) 90  % BR 100  % FR - RO 100  % FR 
+• Inlay Onlay (hors 100 % Santé)(10) 90 % BR 100  % FR - RO 100  % FR 
+• Prothèses (hors 100 % Santé) :
+- P
+rothèses à honoraires maîtrisés(10) 90 % BR 3 90  % BR 480  % BR 
+- Prothèses à honoraires libres 90
+ 
+% BR 390
+ 
+% BR 480
+ 
+% BR 
+- Prothèses dentaires non remboursées par le régime de base - Crédit de 215
+ 
+€/an/bénéﬁ
+ciaire Crédit de 215
+ 
+€/an/bénéﬁ
+ciaire
+• Orthodontie remboursée par le régime de base 90  % ou 100  % BR 310  % BR ou 300  % BR 400  % BR 
+• Orthodontie non remboursée par le régime de base - Crédit de 400 €/an/bénéﬁ ciaire Crédit de 400  €/an/bénéﬁ ciaire
+• Implantologie (hors couronne implanto-portée) - Crédit de 1  000  €/an/bénéﬁ ciaire Crédit de 1  000  €/an/bénéﬁ ciaire
+• Parodontologie non remboursée par le régime de base - Crédit de 200 €/an/bénéﬁ ciaire Crédit de 200  €/an/bénéﬁ ciaire
+AIDES AUDITIVES(11)
+• Équipements 100 % Santé (Classe I)(8) 90 % BR 100  % FR - RO 100  % FR 
+• Aides auditives Classe II prises en charge par le régime de base 
+jusqu'à 20 ans inclus ou sans condition d'âge pour les personnes 
+atteintes de cécité
+90
+ 
+% BR 1
+  7
+00
+ 
+€ - RO/Oreille 1
+  7
+00
+ 
+€/Oreille 
+• Aides auditives Classe II prises en charge par le régime de base à 
+partir de 21 ans 90
+  % BR 1  7 00  € - RO/Oreille 1   7 00  €/Oreille 
+• Prothèses auditives non remboursées par le régime de base - Crédit de 385  €/an/
+bénéﬁ ciaire
+Crédit de 385  €/an/
+bénéﬁ ciaire
+CURES THERMALES 
+• Honoraires de surveillance médicale 90  % BR 100  % FR - RO 100  % FR 
+• Honoraires médicaux(2) 90  % BR 30  % BR 100 % BR 
+• Frais de soins et de séjour 65  % ou 90  % BR 35  % BR ou 10  % BR + Crédit de 
+195  €/an/bénéﬁ ciaire
+100  % BR + Crédit de 195  €/an/
+bénéﬁ ciaire 
+DIVERS
+• Transports remboursés par le régime de base 100  % BR 100  % BR 200  % BR 
+• Assistance - INCLUS INCLUS 
+• Réseau de soins - INCLUS INCLUS 
+RO : Régime Obligatoire (MSA ou autres- BR  : Base de remboursement de la Sécurité sociale 
+FR
+ 
+: Frais réels - PMSS
+ 
+: Plafond Mensuel de la Sécurité sociale - SS 
+: Sécurité sociale
+(1) Le remboursement diffère selon que le médecin est adhérent ou non à l'un des Dispositifs 
+de Pratique Tarifaire Maîtrisée (DPTM) prévu à l'article L.871-1 du Code de la Sécurité sociale 
+(OPTAM/OPTAM Co). Pour les médecins non conventionnés, remboursement sur la base du 
+tarif d'autorité. Les actes techniques réalisés par des médecins sont remboursés comme des 
+honoraires de médecins spécialistes, sauf si le tableau des garanties prévoit un
+remboursement différent.
+(2) Les actes réalisés par des médecins sont remboursés comme des honoraires de médecins 
+spécialistes. Se référer au poste soins courants "honoraires médicaux - Honoraires des
+médecins spécialistes".
+(3) Tous les actes de prévention sont pris en charge au titre du contrat (cf. liste annexée ci-
+dessous à la date du 18.11.2014)
+ : dé
+tartrage annuel effectué en 2 séances maximum
+ ;
+o
+stéodensitométrie pour les femmes de plus de 50 ans
+ ; s
+cellement des sillons avant 14 ans
+ ;
+ 
+dépistage Hépatite B
+ ; 
+bilan du langage avant 14 ans
+ ; 
+dépistage des troubles de l'audition 
+après 50 ans
+ ; v
+accinations (diphtérie, tétanos, poliomyélite, coqueluche, hépatite B, BCG,
+rubéole, pneumocoque, selon âge).
+(4) Forfait actes lourds
+ : 
+il s'agit d'un ticket modérateur d'ordre public et forfaitaire. Il est dû par
+le patient au praticien pour tout acte technique dont le montant est supérieur ou égal à
+120
+ 
+€ (ou dont le coefficient est supérieur ou égal à 60).
+(5) Forfait journalier hospitalier
+ : s
+ont exclus les établissements médico-sociaux.
+(6) Forfait patient urgences : participation forfaitaire de l’assuré en cas de passage aux
+urgences hospitalières non-suivi d’une hospitalisation dans un service de médecine, de
+chirurgie, d’obstétrique ou d’odontologie. Le montant du forfait est défini par arrêté. Son
+montant peut être réduit ou supprimé dans les cas prévus à l’article L.
+ 160-13- I 
+du Code de 
+la Sécurité sociale.
+(7) Le renouvellement de la prise en charge d'un équipement (respectivement une monture 
+et deux verres) est possible au terme d'une période minimale de 2 ans après la dernière
+facturation d'un équipement (respectivement une monture et deux verres). La période de
+prise en charge de 2 ans est réduite à un an pour les enfants de moins de 16 ans et les
+personnes dont la vue évolue dans les conditions prévues par l'arrêté du 3
+ déc
+embre 2018 
+portant modification des modalités de prise en charge des dispositifs d'optique médicale et 
+hors cas de renouvellement anticipé prévus par cet arrêté.
+(8) Tels que définis par les textes réglementaires en vigueur. Les remboursements cumulés du 
+régime obligatoire et du régime complémentaire ne peuvent pas être supérieurs aux prix
+limites de vente fixés par la réglementation et aux honoraires limites de facturation prévus 
+par la convention dentaire en vigueur.
+(9) verres simples Classe B
+- 
+ V
+erres unifocaux sphériques avec sphère comprise entre -6 et + 6 dioptries
+-  V
+erres unifocaux sphéro-cylindriques avec sphère comprise entre -6 et 0 dioptries et dont 
+le cylindre ≤ +4 dioptries
+-  V erres unifocaux sphéro-cylindriques avec sphère positive et S (sphère + cylindre) ≤ 6 dioptries
+- Verres neutres
+Verres complexes Classe B
+- Verres unifocaux sphériques avec sphère hors zone de -6 à + 6 dioptries
+- 
+ V
+erres unifocaux sphéro-cylindriques avec sphère comprise entre -6 et 0 dioptries et
+cylindre > +4 dioptries
+- 
+ V
+erres unifocaux sphéro-cylindriques avec sphère < -6 dioptries et cylindre ≥ 0,25 dioptrie
+- 
+ Verres unifocaux sphéro-cylindriques avec sphère positive et S (sphère + cylindre) > 6 dioptries
+-  V erres multifocaux ou progressifs sphériques avec sphère comprise entre -4 et +4 dioptries
+- 
+ V
+erres multifocaux ou progressifs sphéro-cylindriques avec sphère comprise entre -8 et 0 
+dioptries et cylindre ≤ +4 dioptries
+-  V
+erres multifocaux ou progressifs sphéro-cylindriques avec sphère positive et S (sphère + 
+cylindre) ≤ 8 dioptries
+Verres très complexes Classe B
+- 
+ V
+erres multifocaux ou progressifs sphériques avec sphère hors zone de -4 à +4 dioptries
+-  V
+erres multifocaux ou progressifs sphéro-cylindriques avec sphère comprise entre -8 et 0 
+dioptries et cylindre > +4 dioptries
+-  V
+erres multifocaux ou progressifs sphéro-cylindriques avec sphère < -8 dioptries et cylindre 
+≥ 0,25 dioptrie
+-  V
+erres multifocaux ou progressifs sphéro-cylindriques avec sphère positive et S > 8 dioptries
+(10) Les honoraires des dentistes seront progressivement plafonnés pour les soins et les
+prothèses à honoraires maîtrisés entre
+ 2
+020 et
+ 2
+022. Dans ce cas, les remboursements
+cumulés du régime obligatoire et du régime complémentaire ne peuvent être supérieurs aux 
+honoraires limites de facturation prévus par la convention dentaire dès lors qu'ils ont pris effet.
+(11) Prise en charge d'une aide auditive par oreille tous les 4 ans suivant la date de facturation 
+de l'aide auditive précédente. Pour les équipements de Classe II, remboursement dans la
+limite de 1
+ 7
+00
+ €/appar
+eil (remboursement du régime obligatoire inclus). Le remboursement 
+comprend la prestation d'adaptation et de suivi.
+En cas d'exonération du ticket modérateur (ALD et autres cas), la prise en charge du régime 
+obligatoire augmente et la part correspondant au ticket modérateur est déduite du
+remboursement complémentaire. Le total des remboursements (régime de base et régime 
+complémentaire) est inchangé.
+
+--- PAGE 38 ---
+CONDITIONS GÉNÉRALES | CPCEA
+38
+TITRE 11
+RÉSEAU DE SOINS
+Carte Blanche est un réseau ouvert à tous les opticiens
+Le réseau vous permet de bénéficier du tiers payant, c’est à dire la dispense d’avance des frais sur vos équipements optiques.
+Carte Blanche assure la traçabilité des équipements. De plus, les opticiens partenaires offrent des prestations gratuites pour les
+assurés tels que l’entretien et le ré-ajustage des lunettes.
+Les garanties des opticiens partenaires du Réseau Carte Blanche:
+Casse verres et monture de 2 ans (avec une franchise limitée à 40%);
+Adaptation verres unifocaux et multifocaux de 6 mois;
+Traitement antireflet de 2 ans;
+Adaptation et déchirure lentilles 3 mois.
+Les tarifs des verres pour les bénéficiaires Carte Blanches sont de 35 à 40% inférieurs aux prix du marché.
+L’offre Carte Blanche - Prysme
+Carte Blanche propose aux assurés une monture fabriquée en France et équipée de verres simples ou progressifs  sans reste à
+charge pour l’assuré (sous conditions de garantie).
+
+--- PAGE 39 ---
+CONDITIONS GÉNÉRALES | CPCEA
+39
+TITRE 12
+GARANTIE
+ASSISTANCE
+A
+R
+TI
+C
+L
+E
+12.1
+Tableau des prestations
+Ci-après le tableau récapitulatif des prestations au titre de
+la garantie Assistance :
+
+--- PAGE 40 ---
+CONDITIONS GÉNÉRALES | CPCEA
+40
+Service disponible 7 jours sur 7 – 24 heures sur 24 – depuis la France et l’étranger par téléphone au 00331 55 98 71 17 .
+INFORMATIONS ET SERVICES SANTÉ
+•  Informations pratiques et juridiques Inclus
+•  Informations par téléphone pour les adresses des professionnels de santé proches du domicile Inclus
+•  Recherche d’un professionnel de santé Inclus
+•  Mise en relation avec un médecin Inclus
+•  Soutien psychologique en cas d’hospitalisation ou d'immobilisation au domicile 6 entretiens par événement
+ASSISTANCE DE L’ENFANT MALADE (durée minimale de l’immobilisation 3 jours)
+•  Garde d’enfant malade ou venue d’un proche Frais de garde  : 30  heures
+ou frais de transport 2 fois par an par enfant
+ASSISTANCE EN CAS D'HOSPITALISATION (durée minimale de l’immobilisation 4 jours)
+•  Accompagnement administratif et social Inclus
+•  Enfants mineurs de moins de 16 ans : gar de ou venue d’un proche, ou transfert chez un proche Frais de garde 15  heures ou frais de transport  
+1 fois par an
+•  Ascendants : gar de ou venue d’un proche, ou transfert chez un proche Frais de garde 15  heures  ou frais de transport 
+1 fois par an
+ASSISTANCE AU RETOUR D’HOSPITALISATION OU EN CAS D’IMMOBILISATION AU DOMICILE 
+(durée minimale de l’hospitalisation 4 jours ou de l’immobilisation 10 jours)
+•  Organisation et prise en charge de la venue d’un proche Frais de transport 2 fois par an
+•  Aide-ménagère 10  heures réparties sur 30 jours  
+2 fois par an
+•  Recherche et livraison de repas* 1 livraison par jour pendant 15 jours  
+2 fois par an
+•  Recherche et livraison de médicaments* 6 livraisons par an
+ASSISTANCE EN CAS DE DÉPLACEMENT EN FRANCE OU À L’ÉTRANGER
+•  Avance de frais médicaux (à l’étranger) 7  5 00  € par événement
+•  Rapatriement médical (à plus de 100 km du domicile) Fr ais de rapatriement par événement
+TABLEAU DES PRESTATIONS D’ASSISTANCE (PAR AN ET PAR BÉNÉFICIAIRE)
+Les prestations d’assistance sont assurées par MUTUAIDE ASSISTANCE, Société d’Assurance régie par le Code des Assurances. 
+* Garanties non cumulables avec l’aide-ménagère. 
+
+--- PAGE 41 ---
+CONDITIONS GÉNÉRALES | CPCEA
+41
+TITRE 13
+GARANTIE
+ASSISTANCE
+A
+R
+TI
+C
+L
+E
+13.1
+Conditions Générales
+ARTICLE 1 
+Dispositions générales de la garantie Assistance
+1.Objet de l’assistance
+La garantie ASSISTANCE est assurée par MUTUAIDE
+ASSISTANCE (entreprise régie par le Code des assurances
+située 126 rue de la Piazza, 93160 Noisy-le-Grand) est
+proposée en inclusion de la garantie Frais de santé des
+ingénieurs et cadres des entreprises et exploitations de la
+production agricole. Elle comprend un ensemble de
+prestations mises en oeuvre :
+au domicile du bénéficiaire, pour couvrir les conséquences
+d’une maladie ou d’un accident;
+lors d’un déplacement d’ordre professionnel au-delà de
+100 km du domicile, en cas de maladie, blessure et/ou
+hospitalisation sur place.
+2. Bénéficiaires
+Ingénieurs et cadres des entreprises et exploitations de la
+production agricole.
+Leurs ayants droit tels que définis au Titre 8.
+3. Début et fin de la garantie
+La garantie entre en vigueur dès l’affiliation du salarié à la
+garantie Frais de santé. Elle cesse tous ses effets en cas de
+cessation de la garantie Frais de santé. Dans ce cas les
+prestations prévues sont prises en charge si l’événement qui
+y a donné naissance est antérieur à la date de résiliation ou
+de sortie du contrat.
+4. Définitions
+L’assistance Santé 
+L’assistance aux personnes comprend l’ensemble des
+prestations mises en oeuvre au domicile du bénéficiaire, suite
+à une hospitalisation ou une immobilisation au domicile.
+
+--- PAGE 42 ---
+CONDITIONS GÉNÉRALES | CPCEA
+42
+Domicile
+Le lieu de résidence principal et habituel du bénéficiaire en
+France Métropolitaine, Principautés d’Andorre ou de Monaco,
+ou dans les DROM et figurant sur la déclaration d’impôts sur
+le revenu.
+Événements garantis
+Pour l’assistance Santé :
+hospitalisation ou immobilisation du bénéficiaire au
+domicile,
+immobilisation de l’enfant du bénéficiaire au domicile.
+Pour l’assistance aux personnes en déplacement :
+maladie ou blessure empêchant le bénéficiaire de
+poursuivre son déplacement dans les conditions prévues.
+Hospitalisation 
+Séjour d’une durée égale ou supérieure à 48 heures, dans un
+établissement de soins public ou privé, prescrit médicalement,
+pour un traitement médical ou chirurgical suite à une atteinte
+corporelle grave. Un séjour en maternité d’une durée inférieure
+à 12 jours n’est pas considéré comme une hospitalisation.
+Immobilisation d’un bénéficiaire au domicile 
+L’état qui empêche le bénéficiaire d’exercer son activité
+habituelle et qui entraîne, à la suite d’une maladie ou d’un
+accident, son immobilisation au domicile pour une durée
+égale ou supérieure à 10 jours consécutifs, pour des raisons
+médicalement justifiées et prouvées.
+Atteinte corporelle grave
+Accident ou maladie à caractère imprévisible dont la nature
+met en jeu le pronostic vital, ou risque d’engendrer, à brève
+échéance, une aggravation importante de l’état de la victime
+si des soins adéquats ne lui sont pas prodigués rapidement.
+Par accident on entend : altération brutale de la santé ayant
+pour cause un événement extérieur, soudain, imprévisible,
+violent et indépendant de la volonté de la victime.
+L’intoxication alimentaire est assimilée à un accident.
+Par maladie on entend : altération soudaine et imprévisible
+de la santé constatée par une autorité médicale compétente.
+Par maladie grave on entend : maladie mettant en jeu le
+pronostic vital.
+Blessure
+Toute atteinte corporelle médicalement constatée,
+consécutive à un événement soudain et fortuit, provenant de
+l’action soudaine d’une cause extérieure atteignant le
+bénéficiaire et non intentionnelle de la part de ce dernier.
+Proche
+Toute personne physique désignée par le bénéficiaire
+domiciliée :
+en France Métropolitaine, Principautés d’Andorre ou de
+Monaco si le bénéficiaire est domicilié en France
+Métropolitaine Principautés d’Andorre ou de Monaco,
+dans le même territoire ou département d’Outre-mer que
+le bénéficiaire est domicilié dans les DROM.
+Par « DROM » (départements et régions d’Outre-mer), on
+entend les nouvelles appellations des DOM TOM depuis la
+Réforme Constitutionnelle du 17 mars 2003, venant modifier
+les dénominations des DOM TOM et leurs définitions.
+L’assistance aux personnes en déplacement
+L’assistance aux personnes comprend l’ensemble des
+prestations mises en oeuvre en cas d’événement garanti, lors
+d’un déplacement garanti.
+Déplacements garantis 
+Les 90 premiers jours de tout déplacement d’ordre
+professionnel au-delà de 100 km du domicile.
+Franchise 
+100 km du domicile.
+Bagages
+Les effets courants de voyage (maximum 20 kg).
+La garantie organise
+La garantie accomplit les démarches nécessaires pour
+accomplir la prestation.
+La garantie prend en charge 
+La garantie finance le coût de la prestation.
+5. Étendue territoriale de la garantie 
+Pour l’assistance Santé :
+au domicile du bénéficiaire situé en France métropolitaine,
+Principautés d’Andorre ou de Monaco ou dans les DROM. 
+Pour l’assistance aux personnes en déplacement :
+monde entier sauf pays de domicile, France métropolitaine
+et DROM pour la garantie « Avance des frais médicaux et
+d’hospitalisation »,
+monde entier pour la garantie « rapatriement médical ».
+Dans tous les cas une franchise de 100 km est appliquée.
+La garantie n’est pas accordée dans les pays en état de guerre
+civile ou étrangère, déclarée ou non, ni dans les pays
+d’instabilité politique notoire, subissant des représailles, des
+restrictions à la libre circulation des personnes et des biens,
+et ce quel qu’en soit le motif, notamment sanitaire, de sécurité,
+météorologique, ni dans les pays subissant des actes de
+terrorisme, ayant subi des catastrophes naturelles ou une
+désintégration du noyau atomique.
+
+--- PAGE 43 ---
+CONDITIONS GÉNÉRALES | CPCEA
+43
+6. Modalités de mise en oeuvre de la garantie
+L’assistance doit toujours faire l’objet d’une demande
+préalable auprès de MUTUAIDE.
+En tout état de cause l’assistance qui n’a pas été organisée
+par MUTUAIDE ou en accord avec elle, ne donne pas droit, a
+posteriori, à un remboursement ou à une quelconque
+indemnisation.
+Déclenchement de la garantie 
+Seul l’appel téléphonique au moment de l’événement permet
+le déclenchement de l’assistance. 
+Pour bénéficier des prestations d’assistance, le bénéficiaire
+ou son représentant doit contacter MUTUAIDE préalablement
+à toute intervention. Lors du premier appel, un numéro de
+dossier d’assistance lui sera communiqué. Il devra le rappeler
+systématiquement, lors de toutes relations ultérieures avec le
+service.
+Pour contacter MUTUAIDE 7 jours sur 7 – 24 heures sur 24 
+de France ou de
+l’étranger de l’étranger 
+Par téléphone 01 55 98 71 17 01 55 98 71 17
+Par fax
+01 45 16 63 92
+ou
+01 45 16 63 94
+01 45 16 63 92
+ou
+01 45 16 63 94
+précédé de
+l’indicatif local
+d’accès au réseau
+international
+MUTUAIDE a tout pouvoir d’appréciation pour définir, au cas
+par cas, la durée d’application des garanties appropriées. Il
+sera notamment tenu compte, pour ce faire, de l’état de santé
+et de l’environnement familial du bénéficiaire.
+La garantie d’assistance n’a vocation à s’appliquer que dans
+les cas où l’entourage du bénéficiaire ne peut apporter à ce
+dernier l’aide requise par les circonstances.
+Éléments à communiquer
+Le bénéficiaire ou son représentant doit fournir les
+informations suivantes lors de chaque appel :
+l’identifiant du contrat ;
+ses nom et prénom ;
+son numéro de Sécurité sociale ;
+l’adresse de son domicile ;
+le cas échéant, les nom et prénom de la personne qui
+bénéficiera des prestations ;
+le lieu et le numéro de téléphone où le bénéficiaire ou son
+représentant peut être joint ;
+la nature de la demande.
+Remboursement des frais engagés
+MUTUAIDE rembourse, après accord exprès, sur présentation
+des factures originales correspondant aux frais engagés et
+ce, sous réserve d’avoir été contacté dans les délais impartis.
+Ces demandes doivent être adressées à :
+MUTUAIDE 
+Service Gestion des Sinistres
+126 rue de la Piazza
+93160 Noisy-le-Grand.
+Contrôle
+Pour ouvrir droit au bénéfice d’une prestation, MUTUAIDE peut
+demander au bénéficiaire de la garantie de justifier de la
+qualité qu’il invoque et de produire, à ses frais, les pièces ou
+documents prouvant ce droit.
+7. Limites de responsabilité
+La responsabilité de MUTUAIDE ne peut en aucun cas être
+engagée pour des manquements ou contretemps à
+l’exécution de ses obligations qui résulteraient de cas de force
+majeure, ou d’événements tels que guerre civile ou étrangère,
+révolution, mouvement populaire, émeute,grève, saisie ou
+contrainte par la force publique, interdiction officielle,
+piraterie, explosion d’engin, effet nucléaire ou radioactif,
+empêchement climatique.
+8. Limites et exclusions de la garantie 
+Outre les exclusions prévues au point n° 5, la garantie
+assistance exclut :
+les prestations qui n’ont pas été organisées par les soins
+de MUTUAIDE ou avec son accord, 
+la prise en charge des conséquences résultant d’actes
+intentionnels ou dolosifs du bénéficiaire, 
+les prestations servant à couvrir les conséquences
+d’infractions à la législation française ou étrangère, 
+les conséquences de l’exposition à des agents biologiques
+infectants, à des agents chimiques type gaz de combat,
+à des agents incapacitant, neurotoxiques ou à effets
+neurotoxiques rémanents, qui font l’objet d’une mise en
+quarantaine ou de mesures préventives ou de
+surveillances spécifiques de la part des autorités sanitaires
+internationales et/ou sanitaires locales du pays où le
+bénéficiaire séjourne et/ou nationale de son pays de
+domicile, 
+les conséquences d’actes dolosifs, de suicide ou de
+tentative de suicide, 
+les conséquences de toute mutilation volontaire du
+bénéficiaire, 
+les dommages provoqués intentionnellement par le
+bénéficiaire et ceux résultant de sa participation à un
+crime, à un délit ou à une rixe, sauf en cas de légitime
+défense, 
+l’usage de stupéfiants ou drogues non prescrits
+médicalement et leurs conséquences, 
+l’état d’imprégnation alcoolique et ses conséquences, 
+la pratique, à titre professionnel, de tout sport, 
+la participation à des compétitions ou à des épreuves
+d’endurance ou de vitesse et à leurs essais préparatoires,
+à bord de tout engin de locomotion terrestre ou aérien, 
+les conséquences des événements survenus au cours
+d’épreuves, courses et compétitions motorisées (et leurs
+essais) soumises par la réglementation en vigueur à
+l’autorisation préalable des pouvoirs publics, lorsque le
+bénéficiaire y participe en tant que concurrent, 
+les conséquences du non-respect des règles de sécurité
+reconnues liées à la pratique de toute activité sportive de
+loisirs, 
+l’inobservation volontaire de la réglementation du pays
+visité ou de la pratique d’activités non autorisées par les
+autorités locales, 
+les interdictions officielles, les saisies ou contraintes par la
+force publique ;
+l’absence d’aléa, 
+
+--- PAGE 44 ---
+CONDITIONS GÉNÉRALES | CPCEA
+44
+l’utilisation par le bénéficiaire d’appareils de navigation
+aérienne ;
+l’utilisation d’engins de guerre, explosifs et armes à feu, 
+les dommages résultant d’une faute intentionnelle ou
+dolosive du bénéficiaire conformément à l’article L.
+113-1 du Code des Assurances, 
+les frais non justifiés par des documents originaux.
+MUTUAIDE ne peut en aucun cas se substituer aux organismes
+locaux de secours d’urgence et intervient dans la limite des
+accords donnés par les autorités locales, ni prendre en charge
+les frais ainsi engagés, à l’exception des frais de transport en
+ambulance ou en taxi jusqu’au lieu le plus proche où pourront
+être prodigués les soins appropriés, en cas d’affection
+bénigne ou de blessures légères ne nécessitant ni un
+rapatriement ni un transport médicalisé.
+Exclusions de l’Assistance en déplacement :
+les voyages entrepris dans un but de diagnostic et/ou de
+traitement médical ou d’intervention de chirurgie
+esthétique, 
+les événements survenus après le 90 ème  jour du
+déplacement, 
+les événements survenus lors d’un déplacement à moins
+de 100 km du domicile, 
+les frais engagés après le retour du voyage ou l’expiration
+de la garantie, 
+les sinistres survenus dans les pays exclus de la garantie
+ou en dehors des dates de validité du contrat, et
+notamment au-delà de la durée du déplacement prévu, 
+les maladies chroniques, 
+les frais médicaux et d’hospitalisation dans le pays de
+domicile du bénéficiaire, en France métropolitaine et dans
+les DROM, 
+les affections ou lésions bénignes qui peuvent être traitées
+sur place et/ou qui n’empêchent pas le bénéficiaire de
+poursuivre son voyage, 
+les convalescences et les affections en cours de
+traitement, non encore consolidées et comportant un
+risque d’aggravation brutale, 
+les rééducations, kinésithérapies, chiropraxies et les frais
+en découlant, 
+les maladies et/ou blessures préexistantes diagnostiquées
+et/ou traitées ayant fait l’objet d’une hospitalisation
+ambulatoire dans les 3 mois précédant la date du départ
+en voyage, qu’il s’agisse de la manifestation ou de
+l’aggravation dudit état, 
+les événements liés à un traitement médical ou à une
+intervention chirurgicale qui ne présenteraient pas un
+caractère imprévu, fortuit ou accidentel, 
+les services médicaux ou paramédicaux et l’achat de
+produits dont le caractère thérapeutique n’est pas
+reconnu par la législation française, et les frais s’y
+rapportant, 
+les frais de prothèse (optique, dentaire, acoustique,
+fonctionnelle).
+Exclusions de l’Assistance Santé :
+l’hospitalisation du bénéficiaire pour une durée inférieure
+à 4 jours consécutifs, 
+l’immobilisation du bénéficiaire pour une durée inférieure
+à 10 jours, 
+l’immobilisation de l’enfant du bénéficiaire pour une durée
+inférieure à 3 jours, 
+les maladies chroniques, 
+l’invalidité ou l’infirmité préexistante, 
+les séjours en maison de repos et les frais en découlant, 
+les visites médicales de contrôle et les frais s’y rapportant, 
+les maladies chroniques, 
+les frais de cure thermale, traitement esthétique,
+vaccination et les frais en découlant.
+Article 2 - DESCRIPTIF DES GARANTIES ASSISTANCE
+Les prestations d’assistance proposées par le contrat sont
+résumées au tableau des prestations de la garantie
+Assistance.
+1. Informations et services santé 
+Informations pratiques et juridiques :
+MUTUAIDE met à la disposition du bénéficiaire, un service de
+renseignements et d’informations fonctionnant sans
+interruption 24 h/24 et 7 j/7. Les prestations sont fournies les
+jours ouvrables, entre 9 h 00 et 21 h 00, dans les délais
+normalement nécessaires à la satisfaction de la demande.
+MUTUAIDE recherche les informations pratiques à caractère
+documentaire destinées à orienter le salarié dans les
+domaines de la vie quotidienne. Les informations
+communiquées par MUTUAIDE sont des renseignements à
+caractère documentaire visés par l’article 66-1 de la loi
+modifiée du 31 décembre 1971. Elles ne constituent pas des
+consultations juridiques.
+Informations par téléphone sur les adresses des
+professionnels de santé proches du domicile :
+MUTUAIDE recherche et communique au bénéficiaire des
+informations à caractère général, dans le domaine de la
+maladie et de la santé, telles que :
+renseignements généraux ;
+adresses et coordonnées de professionnels de santé
+(médecins, dentistes, infirmiers, ambulanciers,
+kinésithérapeutes, pharmacies de garde, laboratoires…) ;
+vaccinations ;
+hygiène – prévention ;
+diététique ;
+associations spécialisées ;
+magasins de matériel médical ;
+centres de cure, centres hospitaliers, centres de soins, de
+convalescence ;
+établissements spécialisés ;
+précautions à prendre en cas de voyage selon les pays
+visités.
+Recherche et envoi d’un professionnel de santé 
+En cas d’absence du médecin traitant, MUTUAIDE peut
+apporter toute l’aide nécessaire pour la recherche d’un
+professionnel de santé (médecin, dentiste, personnel
+paramédical), en fonction des disponibilités locales.
+Les frais éventuels de déplacement, de soins, les honoraires
+et autres, restent intégralement à la charge du bénéficiaire.
+Réservation d’un lit en milieu hospitalier
+Si une hospitalisation est jugée nécessaire par le médecin
+traitant du bénéficiaire, MUTUAIDE réserve un lit dans le service
+hospitalier le plus proche de son domicile ou le plus apte à
+répondre aux besoins de traitement (après l’accord du centre
+d’admission).
+
+--- PAGE 45 ---
+CONDITIONS GÉNÉRALES | CPCEA
+45
+Mise en relation avec un médecin
+Si le bénéficiaire souhaite dialoguer avec un médecin, il peut
+contacter MUTUAIDE 24 h/24 qui organise la mise en relation
+avec l’un d’eux. Le bénéficiaire peut obtenir des informations
+médicales ou des explications sur des pathologies.
+Les médecins lui communiqueront les informations ou les
+renseignements souhaités, mais ne pourront en aucun cas
+faire de consultation médicale par téléphone.
+Soutien psychologique
+Le bénéficiaire est hospitalisé pour une durée égale ou
+supérieure à 48 heures, ou il est immobilisé au domicile pour
+une durée égale ou supérieure à 8 jours. 
+MUTUAIDE organise et prend en charge une aide
+psychologique en mettant le bénéficiaire en relation
+téléphonique avec un psychologue dans la limite d’un nombre
+d’entretiens téléphoniques par personne et par événement,
+tel que défini dans le tableau des prestations de la garantie
+Assistance figurant au point I.
+2. Assistance de l’enfant malade 
+Garde des enfants
+Suite à un problème médical imprévu constaté par un
+certificat médical, un des enfants du bénéficiaire doit garder
+la chambre pour une durée égale ou supérieure à 3 jours
+consécutifs, et le bénéficiaire ne peut rester à son chevet.
+MUTUAIDE organise et prend en charge, au choix, dès le
+premier jour de l’immobilisation :
+soit la garde de l’enfant au domicile par une personne
+qualifiée, dans la limite des contraintes locales, à
+concurrence d’un crédit d’heures défini dans le tableau
+des prestations de la garantie Assistance, réparties du
+lundi au vendredi (hors jours fériés) pour 2 heures minimum
+par jour, dans une tranche horaire de 8 h 00 à 19 h 00 ;
+soit un voyage aller et retour permettant à un proche de
+se rendre au domicile du bénéficiaire, pour garder l’enfant,
+et ce par les moyens les plus appropriés et en fonction des
+disponibilités locales.
+3. Assistance cas d’hospitalisation (prévue ou imprévue)
+Les prestations d’assistance détaillées ci-dessous sont
+acquises aux bénéficiaires dès le premier jour
+d’hospitalisation dans un établissement de soins pour une
+durée égale ou supérieure à celle définie dans le tableau des
+prestations de la garantie Assistance.
+Accompagnement administratif et social 
+Pendant ou au retour de l’hospitalisation, MUTUAIDE met à la
+disposition du bénéficiaire, par téléphone, un service
+d’information et d’accompagnement dans les démarches
+administratives : constitution de dossier, coordination entre
+les éventuels intervenants à domicile (…).
+Garde des enfants de moins de 16 ans
+Le bénéficiaire est hospitalisé et personne dans son
+entourage immédiat ne peut se charger de la garde des
+enfants au domicile. MUTUAIDE organise et prend en charge,
+au choix :
+soit la garde de l’enfant au domicile par une assistante
+maternelle, dans la limite des contraintes locales, à
+concurrence d’un crédit d’heures défini dans le tableau
+des prestations de la garantie Assistance, réparties du
+lundi au vendredi (hors jours fériés) pour 2 heures minimum
+par jour, dans une tranche horaire de 8 h 00 à 19 h 00.
+L’assistante maternelle se chargera, le cas échéant, de la
+conduite les enfants à l’école ;
+soit un voyage aller et retour permettant à un proche de
+se rendre au domicile du bénéficiaire pour garder l’enfant,
+et ce par les moyens les plus appropriés et en fonction des
+disponibilités locales ;
+soit le transport aller et retour du ou des enfant(s),
+accompagné(s) par une hôtesse le cas échéant, jusqu’au
+domicile d’un proche désigné par le bénéficiaire.
+Garde des ascendants  
+Le bénéficiaire est hospitalisé et personne dans son
+entourage immédiat ne peut se charger de la garde des
+ascendants à charge. MUTUAIDE organise et prend en charge,
+au choix :
+soit la venue d’une personne qualifiée au domicile pour en
+assurer la garde, dans la limite des contraintes locales, à
+concurrence d’un crédit d’heures défini dans le tableau
+des prestations de la garantie Assistance, réparties du
+lundi au vendredi (hors jours fériés) pour 2 heures minimum
+par jour, dans une tranche horaire de 8 h 00 à 19 h 00 ;
+soit un voyage aller et retour permettant à un proche de
+se rendre au domicile du bénéficiaire pour garder les
+ascendants, et ce par les moyens les plus appropriés et en
+fonction des disponibilités locales ;
+soit le transport aller et retour des ascendants jusqu’au
+domicile d’un proche désigné par le bénéficiaire.
+4. Assistance au retour d’hospitalisation ou en cas
+d’immobilisation au domicile (prévue ou imprévue)
+Les prestations d’assistance détaillées ci-dessous sont
+acquises aux bénéficiaires :
+dès le premier jour du retour au domicile suite à une
+hospitalisation d’une durée égale à un crédit d’heures
+défini dans le tableau des prestations de la garantie
+Assistance ;
+dès le premier jour d’une immobilisation au domicile d’une
+durée égale à un crédit d’heures défini dans le tableau des
+prestations de la garantie Assistance.
+Organisation et prise en charge de la venue d’un proche
+Si le bénéficiaire souhaite la présence d’un proche parent,
+MUTUAIDE organise et prend en charge les frais de transport
+du proche jusqu’à son chevet, et ce par les moyens les plus
+appropriés et en fonction des disponibilités locales.
+Aide-ménagè re 
+Le bénéficiaire, immobilisé au domicile, est dans l’impossibilité
+de remplir ses obligations domestiques. 
+MUTUAIDE organise en fonction des disponibilités locales et
+prend en charge la venue d’une aide-ménagère pour aider
+aux tâches quotidiennes (entretenir le domicile, préparer les
+repas, ou effectuer les courses).
+
+--- PAGE 46 ---
+CONDITIONS GÉNÉRALES | CPCEA
+46
+La prise en charge ne peut excéder le crédit d’heures défini
+dans le tableau des prestations de la garantie Assistance, à
+raison de 2 heures consécutives minimum par jour (du lundi au
+vendredi hors jours fériés et dans une tranche horaire de 8 h
+00 à 19 h 00), réparties dans les 30 jours depuis le premier jour
+de l’immobilisation au domicile.
+Cette garantie n’est pas cumulable avec les garanties « Re-
+cherche et livraison de repas » et « Recherche et livraison de
+médicaments ». 
+MUTUAIDE ne pourra en aucun cas se porter garant de la
+qualité des prestations et voir sa responsabilité engagée à ce
+titre.
+Recherche et livraison de repas
+Le bénéficiaire immobilisé au domicile est dans l’impossibilité
+de préparer les repas ou d’effectuer les courses. MUTUAIDE
+organise et prend en charge, dans la limite des contraintes
+locales, la livraison des repas à son domicile (comprenant un
+ou deux repas) selon les conditions définies dans le tableau
+des prestations de la garantie Assistance.
+Cette garantie n’est pas cumulable avec la garantie « Aide-
+ménagère ».
+Recherche et livraison de médicaments
+Le bénéficiaire immobilisé au domicile n’est pas en mesure
+d’aller acheter ses médicaments. MUTUAIDE organise et prend
+en charge, dans la limite des contraintes locales, la recherche
+et la livraison au domicile du bénéficiaire, des médicaments
+indispensables à son traitement sur présentation d’une
+prescription médicale.
+Le coût des médicaments reste à la charge du bénéficiaire.
+Cette garantie n’est pas cumulable avec la garantie« Aide-
+ménagère » .
+5. Assistance aux personnes en déplacement. 
+Ces garanties sont accordées lorsque le bénéficiaire est
+malade ou blessé lors d’un déplacement garanti. MUTUAIDE
+intervient dans les conditions suivantes :
+Avance des frais médicaux et d’hospitalisation (hors du pays
+de domicile) 
+MUTUAIDE peut procéder à l’avance des frais médicaux ou
+d’hospitalisation que le bénéficiaire doit engager hors de son
+pays de domicile, hors de France métropolitaine et hors des
+DROM, dans la limite d’un montant maximum par bénéficiaire,
+fixé dans le tableau des prestations de la garantie Assistance,
+aux conditions cumulatives suivantes :
+les médecins de MUTUAIDE doivent juger, après recueil des
+informations auprès du médecin local, qu’il est impossible
+de rapatrier le bénéficiaire dans l’immédiat dans son pays
+de domicile ;
+les soins auxquels s’applique l’avance doivent être prescrits
+en accord avec les médecins de MUTUAIDE. 
+Le bénéficiaire ou toute personne autorisée par lui doit :
+s’engager formellement par la signature d’un document
+spécifique, fourni par MUTUAIDE lors de la mise en oeuvre
+de la présente prestation ;
+engager les démarches de prise en charge des frais auprès
+des organismes d’assurance dans le délai de 15 jours à
+compter de la date d’envoi des éléments nécessaires à ces
+démarches par MUTUAIDE ;
+effectuer les remboursements à MUTUAIDE des sommes
+perçues à ce titre de la part des organismesd’assurance
+dans la semaine qui suit la réception deces sommes.
+Resteront uniquement à la charge de MUTUAIDE, et dans la
+limite du montant de prise en charge prévu pour la prestation,
+les frais non pris en charge par les organismes d’assurance.
+Le bénéficiaire doit communiquer à MUTUAIDE l’attestation
+de refus de prise en charge de ces organismes, dans la
+semaine qui suit sa réception.
+Pour préserver ses droits ultérieurs, MUTUAIDE se réserve le
+droit de demander au bénéficiaire ou à ses ayants droit soit
+une empreinte de carte bancaire, soit un chèque de caution,
+soit une reconnaissance de dette limitée au montant de
+l’avance. 
+À défaut d’avoir effectué les démarches de prise en charge
+auprès des organismes d’assurance dans les délais, ou à
+défaut de présentation à MUTUAIDE, dans les délais, de
+l’attestation de refus de prise en charge des organismes
+d’assurance, le bénéficiaire ne pourra en aucun cas se
+prévaloir de la prestation « Avance des frais médicaux et
+d’hospitalisation » et devra rembourser l’intégralité des frais
+d’hospitalisation avancés par MUTUAIDE, qui engagera, le
+cas échéant, toute procédure de recouvrement utile, dont le
+coût sera supporté par lui.
+Pour le cas où MUTUAIDE ferait l’avance des fonds à hauteur
+des montants exprimés dans le tableau des prestations de la
+garantie Assistance, le bénéficiaire s’engage à lui reverser les
+remboursements obtenus des organismes sociaux et de
+prévoyance dans un délai de 3 mois à compter du jour de
+l’avance.
+Les sommes avancées par MUTUAIDE sont dans tous les cas
+remboursables et exigibles dès le retour du bénéficiaire dans
+son pays de domicile, et dans un délai de 3 mois à compter
+de l’avance des fonds.
+Rapatriement d’un bénéficiaire malade ou blessé
+Le bénéficiaire est malade ou blessé lors d’un déplacement
+garanti. MUTUAIDE organise et prend en charge son
+rapatriement médical au domicile ou dans un établissement
+hospitalier proche de chez lui.
+Sur prescription de son médecin conseil, MUTUAIDE organise
+et prend en charge le transport d’un ou deux accompagnant
+(s) à ses côtés.
+Seules les exigences d’ordre médical sont prises en
+considération pour arrêter la date du rapatriement, le choix
+du moyen de transport ou du lieu d’hospitalisation. La décision
+de rapatriement est prise par le médecin conseil de
+MUTUAIDE, après avis du médecin traitant occasionnel et
+éventuellement du médecin de famille.
+Tout refus de la solution proposée par notre équipe médicale
+entraîne l’annulation de la garantie d’assistance aux
+personnes.
+
+--- PAGE 47 ---
+Réf. : 83597 - 01/2022 - Conception/Réalisation - Crédits photos :
+AGRICA PREVOYANCE représente CPCEA
+Institution de prévoyance régie par le code de la Sécurité sociale, soumise au contrôle de l’Autorité de Contrôle Prudentiel et de Résolution (ACPR), dont le
+siège se situe 4, Place de Budapest CS 92459 75436 PARIS Cedex 09 - SIRET - 784 411 134 00033 - Membre du GIE AGRICA GESTION - RCS Paris n°493 373 682 -
+Siège social - 21 rue de la Bienfaisance 75008 Paris
