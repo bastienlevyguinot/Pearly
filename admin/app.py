@@ -352,62 +352,170 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
     """
     Calcule un score de confiance OBJECTIF pour la réponse.
     Basé sur des critères mesurables, pas sur l'IA.
+    
+    AMÉLIORÉ: Pénalise les questions hors sujet et les réponses génériques.
     """
     score = 0.0
     factors = []
     
-    # 1. Pertinence du contexte (0-25%)
+    question_lower = user_question.lower()
+    response_lower = response.lower()
+    
+    # ================================================================
+    # DÉTECTION DES QUESTIONS HORS SUJET (pénalité forte)
+    # ================================================================
+    insurance_keywords = [
+        'garantie', 'remboursement', 'cotisation', 'couverture', 'sinistre',
+        'hospitalisation', 'dentaire', 'optique', 'prévoyance', 'mutuelle',
+        'adhésion', 'bénéficiaire', 'capital', 'décès', 'invalidité',
+        'incapacité', 'arrêt', 'maladie', 'accident', 'frais', 'santé',
+        'convention', 'contrat', 'souscription', 'résiliation', 'carence',
+        'franchise', 'plafond', 'taux', 'barème', 'montant', 'indemnité'
+    ]
+    
+    off_topic_keywords = [
+        'mécontent', 'plainte', 'réclamation', 'coordonnées', 'adresse',
+        'téléphone', 'email', 'mail', 'horaire', 'ouverture', 'météo',
+        'politique', 'sport', 'actualité', 'restaurant', 'voyage'
+    ]
+    
+    # Compter les mots-clés assurance dans la question
+    insurance_count = sum(1 for kw in insurance_keywords if kw in question_lower)
+    off_topic_count = sum(1 for kw in off_topic_keywords if kw in question_lower)
+    
+    # Si question hors sujet, score max = 50%
+    is_off_topic = off_topic_count > 0 and insurance_count == 0
+    if is_off_topic:
+        factors.append("HORS_SUJET")
+    
+    # ================================================================
+    # 1. PERTINENCE DU CONTEXTE (0-20%)
+    # ================================================================
     context_words = set(w.lower() for w in context.split() if len(w) > 3)
     response_words = set(w.lower() for w in response.split() if len(w) > 3)
     question_words = set(w.lower() for w in user_question.split() if len(w) > 3)
     
     # Mots de la question présents dans le contexte
-    question_in_context = len(question_words & context_words) / max(len(question_words), 1)
-    score += question_in_context * 0.25
-    factors.append(f"Q/C: {question_in_context:.2f}")
+    if question_words:
+        question_in_context = len(question_words & context_words) / len(question_words)
+        score += question_in_context * 0.20
+        factors.append(f"Q/C:{question_in_context:.1f}")
     
-    # 2. Utilisation du contexte dans la réponse (0-25%)
-    context_in_response = len(context_words & response_words) / max(len(context_words), 1)
-    score += min(0.25, context_in_response * 0.5)
-    factors.append(f"C/R: {context_in_response:.2f}")
+    # ================================================================
+    # 2. RÉPONSE BASÉE SUR LE CONTEXTE (0-20%)
+    # ================================================================
+    # La réponse utilise-t-elle des termes spécifiques du contexte?
+    if context_words:
+        # Mots spécifiques (pas les mots communs)
+        common_words = {'pour', 'dans', 'avec', 'cette', 'votre', 'vous', 'nous', 'sont', 'être', 'avoir', 'fait', 'peut', 'plus', 'tout', 'tous', 'quel', 'quels'}
+        specific_context = context_words - common_words
+        specific_response = response_words - common_words
+        
+        if specific_context:
+            context_usage = len(specific_context & specific_response) / len(specific_context)
+            score += min(0.20, context_usage * 0.4)
+            factors.append(f"C/R:{context_usage:.2f}")
     
-    # 3. Présence d'informations concrètes (0-20%)
-    concrete_indicators = ['%', '€', 'jour', 'an', 'mois', 'plafond', 'taux', 'montant', 'capital']
-    concrete_count = sum(1 for ind in concrete_indicators if ind.lower() in response.lower())
-    score += min(0.20, concrete_count * 0.04)
-    factors.append(f"Concret: {concrete_count}")
+    # ================================================================
+    # 3. PRÉSENCE D'INFORMATIONS CONCRÈTES ET VÉRIFIABLES (0-25%)
+    # ================================================================
+    import re
     
-    # 4. Profil utilisé (0-15%)
+    concrete_score = 0
+    concrete_found = []
+    
+    # Pourcentages avec valeur
+    if re.search(r'\d+\s*%', response):
+        concrete_score += 0.05
+        concrete_found.append('%')
+    
+    # Montants en euros
+    if re.search(r'\d+[\s,]*€|\d+\s*euros?', response_lower):
+        concrete_score += 0.05
+        concrete_found.append('€')
+    
+    # Durées spécifiques
+    if re.search(r'\d+\s*(jour|mois|an|semaine)', response_lower):
+        concrete_score += 0.05
+        concrete_found.append('durée')
+    
+    # Citations de sources (très important)
+    if re.search(r'(selon|d\'après|conformément|article|page|document)\s', response_lower):
+        concrete_score += 0.05
+        concrete_found.append('source')
+    
+    # Référence à un document spécifique
+    if re.search(r'\.pdf|\.txt|conditions générales|notice|barème', response_lower):
+        concrete_score += 0.05
+        concrete_found.append('doc_ref')
+    
+    score += concrete_score
+    if concrete_found:
+        factors.append(f"Concret:{'+'.join(concrete_found)}")
+    
+    # ================================================================
+    # 4. PROFIL UTILISATEUR UTILISÉ (0-10%)
+    # ================================================================
     if profile_provided:
-        score += 0.15
-        factors.append("Profil: OK")
-    
-    # 5. Longueur de réponse appropriée (0-10%)
-    response_len = len(response)
-    if 100 < response_len < 2000:
         score += 0.10
-    elif response_len >= 50:
-        score += 0.05
-    factors.append(f"Len: {response_len}")
+        factors.append("Profil:OK")
     
-    # 6. Pénalités pour incertitude (-20%)
+    # ================================================================
+    # 5. QUALITÉ DE LA RÉPONSE (0-10%)
+    # ================================================================
+    response_len = len(response)
+    if 200 < response_len < 1500:
+        score += 0.10
+    elif 100 < response_len < 2000:
+        score += 0.05
+    factors.append(f"Len:{response_len}")
+    
+    # ================================================================
+    # 6. PÉNALITÉS FORTES
+    # ================================================================
+    
+    # Pénalité pour incertitude explicite
     uncertainty_phrases = [
         "je ne sais pas", "je ne suis pas sûr", "incertain",
         "je n'ai pas assez d'information", "pourriez-vous préciser",
-        "j'aurais besoin de plus", "difficile de répondre"
+        "j'aurais besoin de plus", "difficile de répondre",
+        "je ne peux pas répondre", "information non disponible",
+        "ne figure pas dans", "sans plus de précisions"
     ]
     for phrase in uncertainty_phrases:
-        if phrase in response.lower():
-            score -= 0.10
-            factors.append(f"Incertitude: -{phrase[:20]}")
+        if phrase in response_lower:
+            score -= 0.15
+            factors.append(f"Incertitude:-15%")
+            break
     
-    # 7. Pénalité si demande de clarification
-    clarification_phrases = ["quel régime", "quelle formule", "pouvez-vous me préciser"]
+    # Pénalité pour réponse générique/vague
+    generic_phrases = [
+        "n'hésitez pas à me donner plus de détails",
+        "pour plus d'informations",
+        "contactez votre conseiller",
+        "je vous invite à consulter"
+    ]
+    for phrase in generic_phrases:
+        if phrase in response_lower:
+            score -= 0.10
+            factors.append("Générique:-10%")
+            break
+    
+    # Pénalité si demande de clarification
+    clarification_phrases = ["quel régime", "quelle formule", "pouvez-vous me préciser", "quelle est votre"]
     for phrase in clarification_phrases:
-        if phrase in response.lower():
+        if phrase in response_lower:
             score -= 0.05
     
-    final_score = max(0.10, min(0.95, score))
+    # ================================================================
+    # 7. PLAFONNEMENT SELON LE TYPE DE QUESTION
+    # ================================================================
+    if is_off_topic:
+        # Question hors sujet = max 50%
+        final_score = min(0.50, max(0.15, score))
+    else:
+        final_score = max(0.15, min(0.95, score))
+    
     print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
     return final_score
 
@@ -417,16 +525,39 @@ def compute_quality_metrics(response: str, user_question: str, context: dict, pr
     Calcule des métriques de qualité pour évaluation interne (côté assureur).
     Ces métriques permettent de juger la qualité de la réponse.
     
+    AMÉLIORÉ: Détecte mieux les questions hors sujet et les réponses génériques.
+    
     Returns:
         dict avec les scores et métriques détaillées
     """
     metrics = {}
+    question_lower = user_question.lower()
+    response_lower = response.lower()
+    
+    # ================================================================
+    # DÉTECTION QUESTION HORS SUJET
+    # ================================================================
+    insurance_keywords = [
+        'garantie', 'remboursement', 'cotisation', 'couverture', 'sinistre',
+        'hospitalisation', 'dentaire', 'optique', 'prévoyance', 'mutuelle'
+    ]
+    off_topic_keywords = ['mécontent', 'plainte', 'réclamation', 'coordonnées', 'adresse', 'téléphone']
+    
+    insurance_count = sum(1 for kw in insurance_keywords if kw in question_lower)
+    off_topic_count = sum(1 for kw in off_topic_keywords if kw in question_lower)
+    
+    is_off_topic = off_topic_count > 0 and insurance_count == 0
+    metrics["question_hors_sujet"] = is_off_topic
     
     # 1. PERTINENCE (Est-ce que la réponse répond à la question?)
     question_words = set(w.lower() for w in user_question.split() if len(w) > 3)
-    response_lower = response.lower()
     question_coverage = sum(1 for w in question_words if w in response_lower) / max(len(question_words), 1)
-    metrics["pertinence"] = round(question_coverage * 100, 1)
+    
+    # Si hors sujet, la pertinence est divisée par 2
+    pertinence = round(question_coverage * 100, 1)
+    if is_off_topic:
+        pertinence = min(50, pertinence)
+    metrics["pertinence"] = pertinence
     
     # 2. COMPLÉTUDE (Est-ce que la réponse utilise les données disponibles?)
     sources_used = 0
@@ -492,10 +623,17 @@ def compute_quality_metrics(response: str, user_question: str, context: dict, pr
     }
     
     global_score = sum(metrics.get(k, 0) * v for k, v in weights.items())
+    
+    # PÉNALITÉ FORTE pour questions hors sujet
+    if is_off_topic:
+        global_score = min(50, global_score * 0.6)
+    
     metrics["score_qualite_global"] = round(global_score, 1)
     
     # 8. NIVEAU DE QUALITÉ
-    if global_score >= 80:
+    if is_off_topic:
+        metrics["niveau_qualite"] = "HORS SUJET"
+    elif global_score >= 80:
         metrics["niveau_qualite"] = "EXCELLENT"
     elif global_score >= 60:
         metrics["niveau_qualite"] = "BON"
@@ -506,6 +644,8 @@ def compute_quality_metrics(response: str, user_question: str, context: dict, pr
     
     # 9. RECOMMANDATIONS D'AMÉLIORATION
     recommendations = []
+    if is_off_topic:
+        recommendations.append("⚠️ Question hors sujet - le conseiller ne traite que les questions d'assurance")
     if metrics["pertinence"] < 50:
         recommendations.append("La réponse ne semble pas répondre directement à la question")
     if metrics["precision"] < 40:
