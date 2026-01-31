@@ -268,6 +268,86 @@ def get_documents_content(organization_id: str) -> str:
         return ""
 
 
+def get_decision_tree_context(organization_id: str, user_profile: dict = None) -> str:
+    """
+    Récupère l'arbre de décision et l'applique au profil utilisateur.
+    Retourne les règles applicables et les décisions.
+    """
+    try:
+        dt_nodes = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute().data or []
+        
+        if not dt_nodes:
+            return ""
+        
+        context = "\n## ARBRE DE DÉCISION - RÈGLES APPLICABLES:\n\n"
+        
+        # Grouper par type de décision
+        by_type = {}
+        for node in dt_nodes:
+            node_type = node.get("node_type", "policy")
+            if node_type not in by_type:
+                by_type[node_type] = []
+            by_type[node_type].append(node)
+        
+        # Afficher les règles par type
+        for node_type, nodes in by_type.items():
+            context += f"### {node_type.upper().replace('_', ' ')}:\n"
+            for node in nodes[:15]:  # Limiter à 15 par type
+                condition = node.get("condition", "")
+                action = node.get("action", "")
+                metadata = node.get("metadata", {})
+                
+                context += f"- **Règle**: {condition}\n"
+                if action:
+                    context += f"  → **Action**: {action}\n"
+                if metadata:
+                    if isinstance(metadata, dict):
+                        for k, v in list(metadata.items())[:3]:
+                            context += f"  → {k}: {v}\n"
+            context += "\n"
+        
+        # Si on a un profil utilisateur, appliquer les règles
+        if user_profile:
+            context += "### ⚡ RÈGLES APPLICABLES AU PROFIL:\n"
+            applicable_rules = []
+            
+            profile_status = user_profile.get('status', '').lower()
+            profile_age = user_profile.get('age')
+            profile_convention = user_profile.get('convention', '').lower()
+            
+            for node in dt_nodes:
+                condition = str(node.get("condition", "")).lower()
+                
+                # Vérifier si la règle s'applique au profil
+                applies = False
+                if profile_status and profile_status in condition:
+                    applies = True
+                if profile_convention and profile_convention in condition:
+                    applies = True
+                if profile_age:
+                    if "ans" in condition or "age" in condition:
+                        applies = True
+                
+                if applies:
+                    applicable_rules.append({
+                        "condition": node.get("condition"),
+                        "action": node.get("action")
+                    })
+            
+            if applicable_rules:
+                for rule in applicable_rules[:10]:
+                    context += f"- ✅ {rule['condition']}\n"
+                    if rule['action']:
+                        context += f"  → {rule['action']}\n"
+            else:
+                context += "- Aucune règle spécifique trouvée pour ce profil\n"
+        
+        return context
+    except Exception as e:
+        print(f"Erreur récupération decision tree: {e}")
+        return ""
+
+
 def calculate_confidence_score(response: str, context: str, user_question: str, profile_provided: bool = False) -> float:
     """
     Calcule un score de confiance OBJECTIF pour la réponse.
@@ -330,6 +410,113 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
     final_score = max(0.10, min(0.95, score))
     print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
     return final_score
+
+
+def compute_quality_metrics(response: str, user_question: str, context: dict, profile_completeness: int) -> dict:
+    """
+    Calcule des métriques de qualité pour évaluation interne (côté assureur).
+    Ces métriques permettent de juger la qualité de la réponse.
+    
+    Returns:
+        dict avec les scores et métriques détaillées
+    """
+    metrics = {}
+    
+    # 1. PERTINENCE (Est-ce que la réponse répond à la question?)
+    question_words = set(w.lower() for w in user_question.split() if len(w) > 3)
+    response_lower = response.lower()
+    question_coverage = sum(1 for w in question_words if w in response_lower) / max(len(question_words), 1)
+    metrics["pertinence"] = round(question_coverage * 100, 1)
+    
+    # 2. COMPLÉTUDE (Est-ce que la réponse utilise les données disponibles?)
+    sources_used = 0
+    total_sources = 4
+    if context.get("kg_nodes"):
+        sources_used += 1
+    if context.get("guarantees"):
+        sources_used += 1
+    if context.get("documents"):
+        sources_used += 1
+    if context.get("decision_tree"):
+        sources_used += 1
+    metrics["completude_sources"] = round((sources_used / total_sources) * 100, 1)
+    
+    # 3. PRÉCISION (Est-ce que la réponse contient des données concrètes?)
+    concrete_patterns = [
+        (r'\d+\s*%', 'pourcentage'),
+        (r'\d+\s*€', 'montant_euro'),
+        (r'\d+\s*(jour|mois|an)', 'duree'),
+        (r'article\s*\d+', 'reference_article'),
+        (r'selon\s+(le|la|les)\s+', 'citation_source')
+    ]
+    
+    import re
+    precision_score = 0
+    found_patterns = []
+    for pattern, name in concrete_patterns:
+        if re.search(pattern, response.lower()):
+            precision_score += 20
+            found_patterns.append(name)
+    metrics["precision"] = min(100, precision_score)
+    metrics["elements_concrets"] = found_patterns
+    
+    # 4. CLARTÉ (Structure et lisibilité)
+    clarity_score = 50  # Base
+    if "- " in response or "• " in response:  # Listes à puces
+        clarity_score += 20
+    if len(response.split("\n")) > 2:  # Paragraphes multiples
+        clarity_score += 15
+    if len(response) > 200 and len(response) < 2000:  # Longueur appropriée
+        clarity_score += 15
+    metrics["clarte"] = min(100, clarity_score)
+    
+    # 5. TRAÇABILITÉ (Est-ce que les sources sont citées?)
+    traceability_score = 0
+    source_indicators = ["selon", "d'après", "conformément", "en vertu de", "comme indiqué dans"]
+    for indicator in source_indicators:
+        if indicator in response.lower():
+            traceability_score += 25
+    metrics["tracabilite"] = min(100, traceability_score)
+    
+    # 6. CONFORMITÉ PROFIL (Est-ce que le profil utilisateur a été utilisé?)
+    metrics["utilisation_profil"] = profile_completeness
+    
+    # 7. SCORE DE QUALITÉ GLOBAL
+    weights = {
+        "pertinence": 0.25,
+        "completude_sources": 0.15,
+        "precision": 0.20,
+        "clarte": 0.15,
+        "tracabilite": 0.15,
+        "utilisation_profil": 0.10
+    }
+    
+    global_score = sum(metrics.get(k, 0) * v for k, v in weights.items())
+    metrics["score_qualite_global"] = round(global_score, 1)
+    
+    # 8. NIVEAU DE QUALITÉ
+    if global_score >= 80:
+        metrics["niveau_qualite"] = "EXCELLENT"
+    elif global_score >= 60:
+        metrics["niveau_qualite"] = "BON"
+    elif global_score >= 40:
+        metrics["niveau_qualite"] = "MOYEN"
+    else:
+        metrics["niveau_qualite"] = "À AMÉLIORER"
+    
+    # 9. RECOMMANDATIONS D'AMÉLIORATION
+    recommendations = []
+    if metrics["pertinence"] < 50:
+        recommendations.append("La réponse ne semble pas répondre directement à la question")
+    if metrics["precision"] < 40:
+        recommendations.append("Ajouter plus de données concrètes (montants, pourcentages, durées)")
+    if metrics["tracabilite"] < 30:
+        recommendations.append("Citer les sources et documents de référence")
+    if metrics["utilisation_profil"] < 50:
+        recommendations.append("Profil utilisateur incomplet - demander plus d'informations")
+    metrics["recommandations"] = recommendations
+    
+    return metrics
 
 
 # =============================================================================
@@ -868,7 +1055,7 @@ def deanonymize_response(response: str, mapping: AnonymizationMapping) -> str:
 
 @app.post("/api/chat/llm")
 async def chat_with_llm(request: ChatRequest):
-    """Chat avec le LLM en utilisant le KG, les garanties et le contenu des documents"""
+    """Chat avec le LLM en utilisant le KG, le DT, les garanties et le contenu des documents"""
     
     session_id = request.session_id
     if not session_id:
@@ -889,7 +1076,7 @@ async def chat_with_llm(request: ChatRequest):
     # Récupérer tout le contexte disponible
     kg_context = get_kg_context(request.organization_id)
     guarantees_context = get_guarantees_context(request.organization_id)
-    documents_context = get_documents_content(request.organization_id)  # NOUVEAU: contenu des docs
+    documents_context = get_documents_content(request.organization_id)
     
     profile_context = ""
     profile_provided = False
@@ -1010,15 +1197,23 @@ Pour donner une réponse PRÉCISE et FIABLE, tu as BESOIN des informations suiva
    Exemple: "Pour vous donner une réponse précise sur votre garantie décès, j'aurais besoin de quelques informations complémentaires..."
 """
     
+    # Récupérer l'arbre de décision avec le profil utilisateur pour cibler les règles
+    decision_tree_context = get_decision_tree_context(request.organization_id, profile_info if profile_info else None)
+    
     # Construire le prompt système amélioré
     system_prompt = f"""Tu es un conseiller virtuel expert en assurance santé et prévoyance pour AGRICA.
 Tu dois fournir des réponses PRÉCISES et VÉRIFIABLES basées UNIQUEMENT sur les documents fournis.
 
 ═══════════════════════════════════════════════════════════════════
-                    PROFIL DE L'ASSURÉ
+                    PROFIL DE L'ASSURÉ (ANONYMISÉ)
 ═══════════════════════════════════════════════════════════════════
 {profile_context}
 {missing_context}
+
+═══════════════════════════════════════════════════════════════════
+                    ARBRE DE DÉCISION
+═══════════════════════════════════════════════════════════════════
+{decision_tree_context}
 
 ═══════════════════════════════════════════════════════════════════
                     DOCUMENTS DE RÉFÉRENCE
@@ -1041,7 +1236,12 @@ Tu dois fournir des réponses PRÉCISES et VÉRIFIABLES basées UNIQUEMENT sur l
    - NE JAMAIS inventer de montants, pourcentages, ou conditions
    - Dire "Je n'ai pas cette information dans les documents" est TOUJOURS mieux que donner une info fausse
 
-🔴 RÈGLE #2 - DEMANDER DES PRÉCISIONS SI NÉCESSAIRE:
+🔴 RÈGLE #2 - UTILISER L'ARBRE DE DÉCISION:
+   - Utilise l'arbre de décision pour appliquer les règles métier au profil utilisateur
+   - Les règles de l'arbre de décision ont PRIORITÉ sur les réponses génériques
+   - Si une règle s'applique au profil, la mentionner explicitement
+
+🔴 RÈGLE #3 - DEMANDER DES PRÉCISIONS SI NÉCESSAIRE:
    - Si le profil est incomplet et que tu as besoin d'informations pour répondre précisément,
      DEMANDE ces informations AVANT de répondre
    - Exemples de questions à poser:
@@ -1180,6 +1380,21 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
             "Avez-vous une option spécifique souscrite?"
         ]
     
+    # =====================================================================
+    # SCORE DE QUALITÉ INTERNE (pour évaluation côté assureur)
+    # =====================================================================
+    quality_metrics = compute_quality_metrics(
+        response=llm_response,
+        user_question=request.user_message,
+        context={
+            "kg_nodes": len(kg_context) > 100,
+            "guarantees": len(guarantees_context) > 100,
+            "documents": len(documents_context) > 100,
+            "decision_tree": len(decision_tree_context) > 50
+        },
+        profile_completeness=profile_completeness
+    )
+    
     return {
         "response": llm_response,
         "confidence_score": confidence_score,
@@ -1188,7 +1403,9 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         "session_id": session_id,
         "profile_completeness": profile_completeness,
         "missing_fields": [mf["field"] for mf in missing_fields[:3]] if missing_fields else [],
-        "suggested_questions": final_suggested_questions
+        "suggested_questions": final_suggested_questions,
+        # Métriques de qualité pour l'assureur
+        "quality_metrics": quality_metrics
     }
 
 
