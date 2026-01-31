@@ -5,7 +5,7 @@
 nixPkgs = ["python311", "tesseract", "poppler_utils"]
 
 [phases.install]
-cmds = ["cd admin && pip install -r requirements.txt"]
+cmds = ["python -m pip install -r admin/requirements.txt"]
 
 [start]
-cmd = "cd admin && uvicorn app:app --host 0.0.0.0 --port ${PORT:-8080}"
+cmd = "cd admin && python -m uvicorn app:app --host 0.0.0.0 --port ${PORT:-8080}"

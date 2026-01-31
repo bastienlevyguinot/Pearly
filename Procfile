@@ -1,1 +1,1 @@
-web: cd admin && uvicorn app:app --host 0.0.0.0 --port $PORT
+web: cd admin && python -m uvicorn app:app --host 0.0.0.0 --port $PORT
