@@ -1,0 +1,2 @@
+# This project version focuses on `evals/` and runs with the Python standard library.
+# If you later re-add ingestion/parsing/graph code, you can reintroduce dependencies here.

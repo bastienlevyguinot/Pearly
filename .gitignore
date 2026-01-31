@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Keep large corpora and generated artifacts local-only by default
+Corpus_Offres-Produits_AGRICA/
+parsed/
+evals_out.json
+evals_report.json
