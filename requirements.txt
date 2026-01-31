@@ -1,17 +1,28 @@
+# Dependencies pour Conseiller Virtuel AGRICA
+
+# Core dependencies
 networkx>=3.2
-# PDF text extraction (recommended for ingesting the Corpus_Offres-Produits_AGRICA PDFs)
+
+# PDF text extraction
 pypdf>=4.0.0
-# Excel parsing (optional; used if you want to ingest Questions_clients_AGRICA.xlsx)
+
+# Excel parsing
 openpyxl>=3.1.2
 
 # HTTP requests for LLM APIs
 requests>=2.31.0
 
+# Docling - Advanced PDF extraction
+docling>=2.0.0
+docling-core>=2.0.0
+docling-ibm-models>=2.0.0
+docling-parse>=2.0.0
+
+# Google Generative AI (Gemini)
+google-generativeai>=0.8.0
+
+# Image processing
+Pillow>=10.0.0
+
 # Optional: for faster JSON parsing
 # orjson>=3.9.0
-
-# Optional: for Mistral SDK
-# mistralai>=0.1.0
-
-# Optional: for OpenAI SDK
-# openai>=1.0.0
