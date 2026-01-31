@@ -2,10 +2,7 @@
 # Required for pytesseract OCR support
 
 [phases.setup]
-nixPkgs = ["python311", "tesseract", "poppler_utils"]
-
-[phases.install]
-cmds = ["python -m pip install -r admin/requirements.txt"]
+nixPkgs = ["python311", "tesseract", "poppler_utils", "python311Packages.pip"]
 
 [start]
 cmd = "cd admin && python -m uvicorn app:app --host 0.0.0.0 --port ${PORT:-8080}"
