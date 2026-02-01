@@ -4044,6 +4044,7 @@ async def run_pipeline_internal(job_id: str):
     
     if not extracted_text and file_path:
         print(f"[WORKER] Extraction du texte depuis {file_path}...")
+        extraction_error = None
         
         try:
             # Encoder le chemin pour gérer les caractères spéciaux (accents, espaces, etc.)
@@ -4057,28 +4058,41 @@ async def run_pipeline_internal(job_id: str):
             else:
                 encoded_path = urllib.parse.quote(file_path, safe='/')
             
+            print(f"[WORKER] Téléchargement depuis: {encoded_path}")
+            
             # Télécharger le fichier depuis Supabase Storage
+            file_bytes = None
             try:
                 file_bytes = supabase.storage.from_("documents").download(encoded_path)
+                print(f"[WORKER] Téléchargé avec chemin encodé: {len(file_bytes)} bytes")
             except Exception as e1:
                 # Fallback: essayer avec le chemin original
-                print(f"[WORKER] Tentative avec chemin original après erreur: {e1}")
-                file_bytes = supabase.storage.from_("documents").download(file_path)
-            print(f"[WORKER] Téléchargé {len(file_bytes)} bytes")
-            
-            # Extraire le texte selon le type de fichier
-            if filename.lower().endswith(".pdf"):
-                extracted_text = extract_text_from_pdf(file_bytes, filename)
-            elif filename.lower().endswith((".txt", ".md", ".csv")):
-                extracted_text = file_bytes.decode("utf-8", errors="ignore")
-            else:
-                # Essayer de décoder comme texte
+                print(f"[WORKER] Échec chemin encodé: {e1}")
                 try:
-                    extracted_text = file_bytes.decode("utf-8", errors="ignore")
-                except:
-                    extracted_text = ""
+                    file_bytes = supabase.storage.from_("documents").download(file_path)
+                    print(f"[WORKER] Téléchargé avec chemin original: {len(file_bytes)} bytes")
+                except Exception as e2:
+                    extraction_error = f"Téléchargement impossible: encodé={e1}, original={e2}"
+                    print(f"[WORKER] {extraction_error}")
             
-            print(f"[WORKER] Texte extrait: {len(extracted_text)} caractères")
+            if file_bytes:
+                # Extraire le texte selon le type de fichier
+                if filename.lower().endswith(".pdf"):
+                    try:
+                        extracted_text = extract_text_from_pdf(file_bytes, filename)
+                    except Exception as pdf_err:
+                        extraction_error = f"Erreur extraction PDF: {pdf_err}"
+                        print(f"[WORKER] {extraction_error}")
+                elif filename.lower().endswith((".txt", ".md", ".csv")):
+                    extracted_text = file_bytes.decode("utf-8", errors="ignore")
+                else:
+                    # Essayer de décoder comme texte
+                    try:
+                        extracted_text = file_bytes.decode("utf-8", errors="ignore")
+                    except:
+                        extracted_text = ""
+                
+                print(f"[WORKER] Texte extrait: {len(extracted_text) if extracted_text else 0} caractères")
             
             # Sauvegarder le texte extrait (limité à 50k caractères)
             if extracted_text:
@@ -4089,16 +4103,19 @@ async def run_pipeline_internal(job_id: str):
                 }).eq("id", document_id).execute()
                 
         except Exception as e:
-            print(f"[WORKER] Erreur extraction: {e}")
+            extraction_error = f"Erreur générale extraction: {e}"
+            print(f"[WORKER] {extraction_error}")
             extracted_text = ""
     
-    # Si toujours pas de texte, marquer comme échoué
+    # Si toujours pas de texte, marquer comme échoué avec détails
     if not extracted_text:
-        print(f"[WORKER] Impossible d'extraire le texte, échec")
+        error_msg = extraction_error if extraction_error else "Texte vide après extraction"
+        print(f"[WORKER] Impossible d'extraire le texte: {error_msg}")
         supabase.table("pipeline_jobs").update({
             "status": "failed",
             "progress_percent": 100,
             "error_message": "Impossible d'extraire le texte du document",
+            "error_details": json.dumps({"reason": error_msg, "file_path": file_path}),
             "completed_at": datetime.now(timezone.utc).isoformat()
         }).eq("id", job_id).execute()
         return
@@ -4302,6 +4319,65 @@ async def diagnostic_pipelines(organization_id: Optional[str] = None):
         
     except Exception as e:
         return {"error": str(e), "timestamp": datetime.now(timezone.utc).isoformat()}
+
+
+@app.get("/api/pipelines/errors")
+async def get_pipeline_errors(limit: int = 20):
+    """
+    Récupère les erreurs détaillées des jobs échoués.
+    """
+    try:
+        result = supabase.table("pipeline_jobs").select(
+            "id, document_id, error_message, error_details, completed_at"
+        ).eq("status", "failed").order("completed_at", desc=True).limit(limit).execute()
+        
+        errors = []
+        for job in result.data or []:
+            # Récupérer le nom du document
+            doc_name = None
+            if job.get("document_id"):
+                try:
+                    doc = supabase.table("documents").select("filename, file_path").eq("id", job["document_id"]).single().execute()
+                    doc_name = doc.data.get("filename") if doc.data else None
+                    file_path = doc.data.get("file_path") if doc.data else None
+                except:
+                    pass
+            
+            errors.append({
+                "job_id": job["id"][:8],
+                "document": doc_name,
+                "file_path": file_path if 'file_path' in locals() else None,
+                "error": job.get("error_message"),
+                "details": json.loads(job["error_details"]) if job.get("error_details") else None,
+                "at": job.get("completed_at")
+            })
+        
+        return {"errors": errors, "total": len(errors)}
+    except Exception as e:
+        return {"errors": [], "error": str(e)}
+
+
+@app.post("/api/pipelines/start-worker")
+async def start_worker(background_tasks: BackgroundTasks):
+    """
+    Force le démarrage du worker de traitement des jobs.
+    """
+    global _worker_running
+    
+    pending = supabase.table("pipeline_jobs").select("id").eq("status", "pending").execute()
+    pending_count = len(pending.data or [])
+    
+    if pending_count == 0:
+        return {"message": "Aucun job en attente", "pending": 0}
+    
+    # Lancer le worker
+    background_tasks.add_task(auto_worker)
+    _worker_running = True
+    
+    return {
+        "message": f"Worker démarré pour {pending_count} jobs",
+        "pending": pending_count
+    }
 
 
 @app.post("/api/pipelines/rerun-all")
