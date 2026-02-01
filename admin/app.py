@@ -1631,17 +1631,18 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         except Exception as e1:
             print(f"[Session {session_id[:8]}] User log ERROR: {e1}")
         
-        # Réponse du bot - ULTRA SIMPLIFIÉ
+        # Réponse du bot avec score
         try:
-            # On utilise exactement le même format que user_log qui marche
             bot_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
-                "content": f"[BOT] {(llm_response or '')[:4990]}",
+                "role": "assistant",
+                "content": (llm_response or "")[:5000],
+                "certitude_score": round(float(confidence_score), 4) if confidence_score else None,
                 "timestamp": now
             }
             supabase.table("session_logs").insert(bot_log).execute()
-            print(f"[Session {session_id[:8]}] Bot log OK")
+            print(f"[Session {session_id[:8]}] Bot log OK (score: {confidence_score:.2f})")
         except Exception as e2:
             print(f"[Session {session_id[:8]}] Bot log ERROR: {type(e2).__name__}: {str(e2)[:200]}")
         
