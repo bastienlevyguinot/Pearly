@@ -3293,7 +3293,8 @@
                                 montant: 100,  // Default amount for estimation
                                 contexte: 'maladie',
                                 lieu: profile.territoire
-                            }
+                            },
+                            question: message  // AJOUTÉ: Passer la question pour évaluer la pertinence
                         })
                     });
                     opaScore = await opaRes.json();
@@ -3552,16 +3553,22 @@
                 scoreCircle.classList.add('score-high');
             }
             
-            // Allow badge
+            // Allow badge - AMÉLIORÉ pour afficher si hors sujet
             const allowBadge = document.getElementById('opa-allow-badge');
-            allowBadge.innerHTML = opaScore.allow 
-                ? '<span class="badge bg-success"><i class="fas fa-check"></i> Autorisé</span>'
-                : '<span class="badge bg-danger"><i class="fas fa-times"></i> Non autorisé</span>';
+            const questionRelevance = opaScore.question_relevance || {};
+            if (questionRelevance.is_off_topic) {
+                allowBadge.innerHTML = '<span class="badge bg-warning text-dark"><i class="fas fa-question-circle"></i> Question hors sujet</span>';
+            } else if (opaScore.allow) {
+                allowBadge.innerHTML = '<span class="badge bg-success"><i class="fas fa-check"></i> Autorisé</span>';
+            } else {
+                allowBadge.innerHTML = '<span class="badge bg-danger"><i class="fas fa-times"></i> Non autorisé</span>';
+            }
             
             // Component scores
             const eligScore = opaScore.eligibility?.score || 0;
             const covScore = opaScore.coverage?.score || 0;
             const exclPenalty = opaScore.exclusions?.penalty || 0;
+            const questionScore = questionRelevance.score || 100;
             
             document.getElementById('opa-eligibility-bar').style.width = `${eligScore}%`;
             document.getElementById('opa-eligibility-score').textContent = eligScore;
@@ -3574,6 +3581,13 @@
             
             // Details summary
             let detailsHtml = '';
+            
+            // Question relevance (NOUVEAU)
+            if (questionRelevance.is_off_topic) {
+                detailsHtml += `<span class="opa-detail-item failed"><i class="fas fa-times"></i> Question hors sujet (${questionScore}%)</span>`;
+            } else if (questionScore < 80) {
+                detailsHtml += `<span class="opa-detail-item warning"><i class="fas fa-exclamation-triangle"></i> Question peu pertinente (${questionScore}%)</span>`;
+            }
             
             // Eligibility details
             const eligDetails = opaScore.eligibility?.details || [];

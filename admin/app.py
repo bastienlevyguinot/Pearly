@@ -3179,24 +3179,85 @@ async def api_rebuild_all(organization_id: str):
 async def evaluate_opa_policies(
     organization_id: str,
     client_data: dict = Body(...),
-    demande_data: dict = Body(...)
+    demande_data: dict = Body(...),
+    question: str = Body(default="")
 ):
     """
     Évalue les policies OPA avec les données client et calcule le score de fiabilité.
+    
+    AMÉLIORÉ: Inclut la pertinence de la question dans le calcul.
     
     Input:
     - organization_id: ID de l'organisation
     - client_data: Données du client (age, status, entreprise_adherente, date_adhesion_jours, etc.)
     - demande_data: Données de la demande (type, montant, contexte, lieu, etc.)
+    - question: Question posée par l'utilisateur (pour évaluer la pertinence)
     
     Output:
     - score: Score de fiabilité global (0-100)
     - eligibility: Résultat de l'éligibilité
     - applicable_guarantees: Garanties applicables
     - exclusions: Exclusions détectées
+    - question_relevance: Score de pertinence de la question
     - breakdown: Détail du calcul
     """
+    import re
+    
     try:
+        # =================================================================
+        # ÉVALUATION DE LA PERTINENCE DE LA QUESTION (NOUVEAU)
+        # =================================================================
+        question_lower = question.lower().strip() if question else ""
+        question_relevance_score = 100  # Par défaut pertinent
+        question_is_off_topic = False
+        question_flags = []
+        
+        if question_lower:
+            # Patterns de questions complètement hors sujet
+            off_topic_patterns = [
+                r'^\d+\s*[\+\-\*\/]\s*\d+',  # Calculs math comme "2+2"
+                r'^(bonjour|salut|hello|hey|coucou)[\s\!\?]*$',  # Juste un salut
+                r'\b(dinosaure|pokemon|dragon|licorne|extraterrestre)\b',
+                r'\b(météo|football|politique|recette|cuisine|jeu vidéo)\b',
+                r'\b(blague|humour|drole|marrant)\b',
+            ]
+            
+            for pattern in off_topic_patterns:
+                if re.search(pattern, question_lower):
+                    question_is_off_topic = True
+                    question_relevance_score = 5  # Score très bas
+                    question_flags.append(f"HORS_SUJET:{pattern[:20]}")
+                    break
+            
+            # Mots-clés assurance
+            insurance_keywords = [
+                'garantie', 'remboursement', 'cotisation', 'couverture', 'sinistre',
+                'hospitalisation', 'dentaire', 'optique', 'prévoyance', 'mutuelle',
+                'adhésion', 'bénéficiaire', 'capital', 'décès', 'invalidité',
+                'incapacité', 'arrêt', 'maladie', 'accident', 'frais', 'santé',
+                'convention', 'contrat', 'souscription', 'résiliation', 'carence',
+                'franchise', 'plafond', 'taux', 'barème', 'montant', 'indemnité'
+            ]
+            
+            # Compter les mots-clés assurance
+            insurance_count = sum(1 for kw in insurance_keywords if kw in question_lower)
+            
+            if not question_is_off_topic:
+                # Question courte sans mot-clé = peut-être hors sujet
+                words = [w for w in question_lower.split() if len(w) > 2]
+                if insurance_count == 0 and len(words) < 4:
+                    question_relevance_score = 30
+                    question_flags.append("QUESTION_COURTE_SANS_CONTEXTE")
+                elif insurance_count == 0:
+                    question_relevance_score = 50
+                    question_flags.append("PAS_DE_MOT_CLE_ASSURANCE")
+                elif insurance_count >= 2:
+                    question_relevance_score = 100
+                    question_flags.append("QUESTION_PERTINENTE")
+                else:
+                    question_relevance_score = 80
+                    question_flags.append("PARTIELLEMENT_PERTINENTE")
+        
         # Récupérer toutes les policies de l'organisation
         policies_result = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute()
         policies = policies_result.data or []
@@ -3317,18 +3378,33 @@ async def evaluate_opa_policies(
             exclusion_penalty += 10
         
         # =================================================================
-        # CALCUL DU SCORE GLOBAL
+        # CALCUL DU SCORE GLOBAL (AMÉLIORÉ AVEC PERTINENCE)
         # =================================================================
-        # Formule: (éligibilité * 0.3) + (couverture * 0.6) - (exclusions * 0.1)
-        raw_score = (eligibility_score * 0.3) + (coverage_score * 0.6) - (exclusion_penalty * 0.1)
-        final_score = max(0, min(100, raw_score))
-        
-        # Déterminer si autorisé
-        allow = is_eligible and final_score > 50
+        # Si question hors sujet, le score final est plafonné bas
+        if question_is_off_topic:
+            # Question complètement hors sujet = score max 10%
+            final_score = question_relevance_score  # = 5
+            allow = False
+        else:
+            # Formule: (pertinence * 0.2) + (éligibilité * 0.25) + (couverture * 0.45) - (exclusions * 0.1)
+            raw_score = (
+                (question_relevance_score * 0.20) +
+                (eligibility_score * 0.25) +
+                (coverage_score * 0.45) -
+                (exclusion_penalty * 0.10)
+            )
+            final_score = max(0, min(100, raw_score))
+            allow = is_eligible and final_score > 50
         
         return {
             "score": round(final_score, 2),
             "allow": allow,
+            "question_relevance": {
+                "score": question_relevance_score,
+                "is_off_topic": question_is_off_topic,
+                "flags": question_flags,
+                "question": question_lower[:100] if question_lower else None
+            },
             "eligibility": {
                 "is_eligible": is_eligible,
                 "score": eligibility_score,
@@ -3345,17 +3421,21 @@ async def evaluate_opa_policies(
                 "count": len(exclusions)
             },
             "breakdown": {
-                "eligibility_weight": 0.3,
-                "eligibility_contribution": round(eligibility_score * 0.3, 2),
-                "coverage_weight": 0.6,
-                "coverage_contribution": round(coverage_score * 0.6, 2),
-                "exclusion_weight": -0.1,
-                "exclusion_contribution": round(-exclusion_penalty * 0.1, 2),
-                "formula": "(eligibility * 0.3) + (coverage * 0.6) - (exclusions * 0.1)"
+                "question_weight": 0.20,
+                "question_contribution": round(question_relevance_score * 0.20, 2),
+                "eligibility_weight": 0.25,
+                "eligibility_contribution": round(eligibility_score * 0.25, 2),
+                "coverage_weight": 0.45,
+                "coverage_contribution": round(coverage_score * 0.45, 2),
+                "exclusion_weight": -0.10,
+                "exclusion_contribution": round(-exclusion_penalty * 0.10, 2),
+                "formula": "(question * 0.20) + (eligibility * 0.25) + (coverage * 0.45) - (exclusions * 0.10)",
+                "note": "Question hors sujet = score plafonné à 5"
             },
             "input": {
                 "client": client_data,
-                "demande": demande_data
+                "demande": demande_data,
+                "question": question_lower[:100] if question_lower else None
             }
         }
         
