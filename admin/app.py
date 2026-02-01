@@ -3718,15 +3718,17 @@ async def get_document_url(doc_id: str):
 @app.get("/api/knowledge-graph")
 async def get_knowledge_graph(organization_id: Optional[str] = None):
     try:
+        # Augmenter la limite par défaut de Supabase (1000) pour récupérer tous les nœuds
         query = supabase.table("kg_nodes").select("*")
         if organization_id:
             query = query.eq("organization_id", organization_id)
-        nodes = query.execute().data or []
+        nodes = query.limit(10000).execute().data or []
         
+        # Augmenter la limite pour récupérer TOUTES les relations
         query = supabase.table("kg_edges").select("*")
         if organization_id:
             query = query.eq("organization_id", organization_id)
-        edges = query.execute().data or []
+        edges = query.limit(10000).execute().data or []
         
         vis_nodes = []
         for node in nodes:
@@ -4085,6 +4087,78 @@ async def run_pipeline_internal(job_id: str):
                         print(f"[WORKER] Erreur insertion garantie: {ge}")
             
             print(f"[WORKER] {guarantees_saved} garanties sauvegardées sur {len(result.get('guarantees', []))}")
+            
+            # =========================================================
+            # Créer les validations humaines pour les infos manquantes
+            # =========================================================
+            validations_created = 0
+            
+            # 1. Infos manquantes signalées par l'IA
+            for info in result.get("missing_info", []):
+                try:
+                    validation_data = {
+                        "organization_id": organization_id,
+                        "document_id": document_id,
+                        "validation_type": "missing_info",
+                        "field_name": str(info.get("field_name", ""))[:255],
+                        "extracted_value": None,
+                        "ai_confidence": None,
+                        "ai_comment": str(info.get("description", ""))[:1000],
+                        "context_snippet": str(info.get("context_snippet", ""))[:500] if info.get("context_snippet") else None,
+                        "status": "pending",
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    supabase.table("human_validations").insert(validation_data).execute()
+                    validations_created += 1
+                except Exception as ve:
+                    print(f"[WORKER] Validation insert error: {ve}")
+            
+            # 2. Si l'IA demande une revue humaine
+            quality = result.get("quality_assessment", {})
+            if quality.get("needs_human_review"):
+                try:
+                    reasons = quality.get("review_reasons", [])
+                    validation_data = {
+                        "organization_id": organization_id,
+                        "document_id": document_id,
+                        "validation_type": "verification_needed",
+                        "field_name": "Document complet",
+                        "extracted_value": f"{guarantees_saved} garanties extraites",
+                        "ai_confidence": quality.get("extraction_confidence"),
+                        "ai_comment": f"Raisons: {', '.join(reasons)}" if reasons else "Revue demandée par l'IA",
+                        "status": "pending",
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    supabase.table("human_validations").insert(validation_data).execute()
+                    validations_created += 1
+                except Exception as ve:
+                    print(f"[WORKER] Validation insert error: {ve}")
+            
+            # 3. Garanties avec faible confiance
+            for g in result.get("guarantees", []):
+                confidence = g.get("confidence", 1.0)
+                if confidence and confidence < 0.6:
+                    try:
+                        validation_data = {
+                            "organization_id": organization_id,
+                            "document_id": document_id,
+                            "validation_type": "ambiguous_extraction",
+                            "field_name": f"Garantie: {str(g.get('name', ''))[:100]}",
+                            "extracted_value": str(g.get("base_amount", g.get("amount", "")))[:255],
+                            "ai_confidence": confidence,
+                            "ai_comment": f"Extraction incertaine (confiance: {confidence:.0%})",
+                            "context_snippet": str(g.get("description", ""))[:200] if g.get("description") else None,
+                            "status": "pending",
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        }
+                        supabase.table("human_validations").insert(validation_data).execute()
+                        validations_created += 1
+                    except Exception as ve:
+                        print(f"[WORKER] Validation insert error: {ve}")
+            
+            if validations_created > 0:
+                print(f"[WORKER] {validations_created} validations humaines créées")
+            
             supabase.table("pipeline_jobs").update({"progress_percent": 75}).eq("id", job_id).execute()
         except Exception as e:
             print(f"[WORKER] LLM analysis error: {e}")
