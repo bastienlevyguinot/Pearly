@@ -4469,11 +4469,87 @@ async def storage_diagnostic(organization_id: Optional[str] = None, limit: int =
         return {"error": str(e), "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
+@app.post("/api/storage/sync-paths")
+async def sync_storage_paths(organization_id: str):
+    """
+    Synchronise les chemins file_path dans la DB avec les fichiers réels dans Storage.
+    Corrige le problème où la normalisation a changé les noms dans la DB mais pas dans Storage.
+    """
+    try:
+        # 1. Lister les fichiers réels dans le Storage
+        files_in_storage = supabase.storage.from_("documents").list(organization_id)
+        storage_files = {f["name"]: f["name"] for f in files_in_storage if f.get("name") and f["name"] != ".placeholder"}
+        
+        print(f"[SYNC] {len(storage_files)} fichiers trouvés dans Storage pour org {organization_id[:8]}")
+        
+        # 2. Récupérer les documents de la DB
+        docs = supabase.table("documents").select("id, filename, file_path").eq("organization_id", organization_id).execute().data or []
+        
+        synced = 0
+        not_found = 0
+        already_ok = 0
+        
+        for doc in docs:
+            db_file_path = doc.get("file_path", "")
+            db_filename = doc.get("filename", "")
+            
+            if not db_file_path:
+                not_found += 1
+                continue
+            
+            # Extraire le nom du fichier du chemin DB
+            db_file_name = db_file_path.split("/")[-1] if "/" in db_file_path else db_file_path
+            
+            # Vérifier si le fichier existe tel quel dans Storage
+            if db_file_name in storage_files:
+                already_ok += 1
+                continue
+            
+            # Chercher un fichier correspondant dans Storage (même hash au début)
+            # Le format est: hash_filename.pdf
+            db_hash = db_file_name.split("_")[0] if "_" in db_file_name else ""
+            
+            found_file = None
+            for storage_file in storage_files:
+                storage_hash = storage_file.split("_")[0] if "_" in storage_file else ""
+                if db_hash and storage_hash == db_hash:
+                    found_file = storage_file
+                    break
+            
+            if found_file:
+                # Mettre à jour le chemin dans la DB
+                new_path = f"{organization_id}/{found_file}"
+                supabase.table("documents").update({
+                    "file_path": new_path,
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", doc["id"]).execute()
+                synced += 1
+                print(f"[SYNC] Corrigé: {db_file_name} -> {found_file}")
+            else:
+                not_found += 1
+                print(f"[SYNC] Non trouvé: {db_file_name}")
+        
+        return {
+            "success": True,
+            "organization_id": organization_id,
+            "total_docs": len(docs),
+            "synced": synced,
+            "already_ok": already_ok,
+            "not_found": not_found,
+            "storage_files": len(storage_files)
+        }
+        
+    except Exception as e:
+        print(f"[SYNC] Erreur: {e}")
+        return {"success": False, "error": str(e)}
+
+
 @app.post("/api/pipelines/rerun-all")
 async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Optional[str] = None):
     """
     Réinitialise TOUS les jobs (completed, failed) en pending et relance le traitement.
-    Normalise aussi les noms de fichiers avec accents.
+    NOTE: Ne modifie plus les file_path car cela casse la correspondance avec Storage.
+    Utilisez /api/storage/sync-paths d'abord si nécessaire.
     """
     try:
         # 1. Récupérer tous les documents
@@ -4484,30 +4560,9 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
         documents = docs_result.data or []
         
         reinitialized = 0
-        normalized = 0
         
         for doc in documents:
-            # 2. Normaliser le nom de fichier si nécessaire
-            filename = doc.get("filename", "")
-            file_path = doc.get("file_path", "")
-            
-            normalized_filename = normalize_filename(filename)
-            normalized_path = normalize_filepath(file_path)
-            
-            # Mettre à jour si changé
-            if normalized_filename != filename or normalized_path != file_path:
-                try:
-                    supabase.table("documents").update({
-                        "filename": normalized_filename,
-                        "file_path": normalized_path,
-                        "updated_at": datetime.now(timezone.utc).isoformat()
-                    }).eq("id", doc["id"]).execute()
-                    normalized += 1
-                    print(f"[RERUN] Normalisé: {filename} -> {normalized_filename}")
-                except Exception as e:
-                    print(f"[RERUN] Erreur normalisation {filename}: {e}")
-            
-            # 3. Supprimer les KG nodes/edges liés aux garanties de ce document (contraintes FK)
+            # 2. Supprimer les KG nodes/edges liés aux garanties de ce document (contraintes FK)
             # D'abord récupérer les IDs des garanties
             guarantees_result = supabase.table("guarantees").select("id").eq("document_id", doc["id"]).execute()
             guarantee_ids = [g["id"] for g in (guarantees_result.data or [])]
@@ -4516,13 +4571,13 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
             for gid in guarantee_ids:
                 supabase.table("kg_nodes").delete().eq("source_guarantee_id", gid).execute()
             
-            # 4. Supprimer les anciennes garanties (maintenant sans contraintes FK)
+            # 3. Supprimer les anciennes garanties (maintenant sans contraintes FK)
             supabase.table("guarantees").delete().eq("document_id", doc["id"]).execute()
             
-            # 5. Supprimer les anciens jobs pour ce document
+            # 4. Supprimer les anciens jobs pour ce document
             supabase.table("pipeline_jobs").delete().eq("document_id", doc["id"]).execute()
             
-            # 6. Créer un nouveau job
+            # 5. Créer un nouveau job
             job_data = {
                 "organization_id": doc.get("organization_id"),
                 "document_id": doc["id"],
@@ -4536,7 +4591,7 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
             supabase.table("pipeline_jobs").insert(job_data).execute()
             reinitialized += 1
             
-            # 7. Remettre le document en statut "uploaded"
+            # 6. Remettre le document en statut "uploaded"
             supabase.table("documents").update({
                 "status": "uploaded",
                 "extracted_text": None,
@@ -4544,7 +4599,7 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
                 "updated_at": datetime.now(timezone.utc).isoformat()
             }).eq("id", doc["id"]).execute()
         
-        # 8. Supprimer les anciens KG nodes et edges pour reconstruire complètement
+        # 7. Supprimer les anciens KG nodes et edges pour reconstruire complètement
         if organization_id:
             supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
             supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
