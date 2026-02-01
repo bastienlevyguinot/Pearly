@@ -64,8 +64,9 @@ try:
         genai.configure(api_key=GEMINI_API_KEY)
         # Modèle rapide pour le chat interactif
         LLM_MODEL = genai.GenerativeModel('gemini-2.0-flash')
-        # Modèle plus performant pour l'analyse de documents (meilleure extraction)
-        LLM_MODEL_PRO = genai.GenerativeModel('gemini-1.5-pro')
+        # Modèle pour l'analyse de documents - utiliser gemini-2.0-flash (plus fiable)
+        # Note: gemini-1.5-pro peut ne pas être disponible selon l'API version
+        LLM_MODEL_PRO = genai.GenerativeModel('gemini-2.0-flash')
         LLM_AVAILABLE = True
     else:
         LLM_AVAILABLE = False
