@@ -1535,28 +1535,29 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         # Enregistrer les messages dans session_logs
         now = datetime.now(timezone.utc).isoformat()
         try:
-            # Message utilisateur (avec version anonymisée pour audit RGPD)
-            supabase.table("session_logs").insert({
+            # Message utilisateur
+            user_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "log_type": "user_message",
                 "role": "user",
                 "content": request.user_message,
-                "content_anonymized": anonymized_message,  # Version envoyée au LLM
                 "timestamp": now
-            }).execute()
+            }
+            supabase.table("session_logs").insert(user_log).execute()
             
-            # Réponse du bot (avec version avant dé-anonymisation)
-            supabase.table("session_logs").insert({
+            # Réponse du bot
+            bot_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "log_type": "bot_response",
                 "role": "assistant",
                 "content": llm_response,
-                "content_anonymized": llm_response_anonymized,  # Réponse brute du LLM
                 "certitude_score": confidence_score,
                 "timestamp": now
-            }).execute()
+            }
+            supabase.table("session_logs").insert(bot_log).execute()
+            print(f"[Session {session_id[:8]}] Logs enregistrés OK")
         except Exception as log_err:
             print(f"[Session {session_id[:8]}] Erreur logs: {log_err}")
         
