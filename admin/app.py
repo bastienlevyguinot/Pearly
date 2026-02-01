@@ -2865,11 +2865,17 @@ async def rebuild_organization_kg(organization_id: str):
     
     # =========================================================
     # 7. CRÉER DES RELATIONS ENTRE GARANTIES (ENRICHISSEMENT)
+    # Optimisé pour éviter de surcharger la base de données
     # =========================================================
     print(f"[KG] Creating guarantee relationships...")
     
     guarantee_ids = list(guarantee_nodes.keys())
     relations_batch = []
+    created_pairs = set()  # Éviter les doublons de relations
+    
+    # Limiter le nombre de relations same_category (sinon explosion combinatoire)
+    same_category_count = {}
+    MAX_SAME_CATEGORY_PER_TYPE = 20  # Max 20 relations same_category par type de couverture
     
     for i, g_id1 in enumerate(guarantee_ids):
         g1 = guarantee_nodes[g_id1]
@@ -2881,18 +2887,28 @@ async def rebuild_organization_kg(organization_id: str):
             if g_id1 == g_id2:
                 continue
             
+            # Clé unique pour éviter doublons
+            pair_key = tuple(sorted([g1['node_id'], g2['node_id']]))
+            
             # --------------------------------------------------------
-            # Relation: SAME_CATEGORY (même type de couverture)
+            # Relation: SAME_CATEGORY (même type de couverture) - LIMITÉ
             # --------------------------------------------------------
-            if g1['coverage_type'] == g2['coverage_type'] and g1['coverage_type'] != 'autre':
-                relations_batch.append({
-                    "organization_id": organization_id,
-                    "source_node_id": g1['node_id'],
-                    "target_node_id": g2['node_id'],
-                    "relation_type": "same_category",
-                    "properties": json.dumps({"category": g1['coverage_type']}),
-                    "created_at": datetime.now(timezone.utc).isoformat()
-                })
+            ctype = g1['coverage_type']
+            if ctype == g2['coverage_type'] and ctype != 'autre':
+                # Limiter le nombre de relations same_category par type
+                if same_category_count.get(ctype, 0) < MAX_SAME_CATEGORY_PER_TYPE:
+                    rel_key = (pair_key, 'same_category')
+                    if rel_key not in created_pairs:
+                        relations_batch.append({
+                            "organization_id": organization_id,
+                            "source_node_id": g1['node_id'],
+                            "target_node_id": g2['node_id'],
+                            "relation_type": "same_category",
+                            "properties": json.dumps({"category": ctype}),
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        })
+                        created_pairs.add(rel_key)
+                        same_category_count[ctype] = same_category_count.get(ctype, 0) + 1
             
             # --------------------------------------------------------
             # Relation: COMPLEMENTS (garanties complémentaires)
@@ -2913,42 +2929,34 @@ async def rebuild_organization_kg(organization_id: str):
                 name2_lower = g2['name'].lower()
                 if (pair[0] in name1_lower and pair[1] in name2_lower) or \
                    (pair[1] in name1_lower and pair[0] in name2_lower):
-                    relations_batch.append({
-                        "organization_id": organization_id,
-                        "source_node_id": g1['node_id'],
-                        "target_node_id": g2['node_id'],
-                        "relation_type": "complements",
-                        "properties": json.dumps({"reason": f"{pair[0]} + {pair[1]}"}),
-                        "created_at": datetime.now(timezone.utc).isoformat()
-                    })
+                    rel_key = (pair_key, 'complements')
+                    if rel_key not in created_pairs:
+                        relations_batch.append({
+                            "organization_id": organization_id,
+                            "source_node_id": g1['node_id'],
+                            "target_node_id": g2['node_id'],
+                            "relation_type": "complements",
+                            "properties": json.dumps({"reason": f"{pair[0]} + {pair[1]}"}),
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        })
+                        created_pairs.add(rel_key)
                     break
             
             # --------------------------------------------------------
             # Relation: SAME_DOCUMENT (issues du même document)
             # --------------------------------------------------------
             if g1.get('document_id') and g1['document_id'] == g2.get('document_id'):
-                relations_batch.append({
-                    "organization_id": organization_id,
-                    "source_node_id": g1['node_id'],
-                    "target_node_id": g2['node_id'],
-                    "relation_type": "same_document",
-                    "properties": json.dumps({}),
-                    "created_at": datetime.now(timezone.utc).isoformat()
-                })
-            
-            # --------------------------------------------------------
-            # Relation: SIMILAR_BENEFICIARIES (mêmes bénéficiaires)
-            # --------------------------------------------------------
-            if g1.get('beneficiaries') and g2.get('beneficiaries'):
-                if g1['beneficiaries'] == g2['beneficiaries']:
+                rel_key = (pair_key, 'same_document')
+                if rel_key not in created_pairs:
                     relations_batch.append({
                         "organization_id": organization_id,
                         "source_node_id": g1['node_id'],
                         "target_node_id": g2['node_id'],
-                        "relation_type": "same_beneficiaries",
-                        "properties": json.dumps({"beneficiaries": g1['beneficiaries']}),
+                        "relation_type": "same_document",
+                        "properties": json.dumps({}),
                         "created_at": datetime.now(timezone.utc).isoformat()
                     })
+                    created_pairs.add(rel_key)
             
             # --------------------------------------------------------
             # Relation: ALTERNATIVE (garanties alternatives/options)
@@ -2956,43 +2964,36 @@ async def rebuild_organization_kg(organization_id: str):
             keywords_similar = ['option', 'formule', 'niveau', 'pack']
             for kw in keywords_similar:
                 if kw in g1['name'].lower() and kw in g2['name'].lower():
-                    relations_batch.append({
-                        "organization_id": organization_id,
-                        "source_node_id": g1['node_id'],
-                        "target_node_id": g2['node_id'],
-                        "relation_type": "alternative_to",
-                        "properties": json.dumps({"keyword": kw}),
-                        "created_at": datetime.now(timezone.utc).isoformat()
-                    })
+                    rel_key = (pair_key, 'alternative_to')
+                    if rel_key not in created_pairs:
+                        relations_batch.append({
+                            "organization_id": organization_id,
+                            "source_node_id": g1['node_id'],
+                            "target_node_id": g2['node_id'],
+                            "relation_type": "alternative_to",
+                            "properties": json.dumps({"keyword": kw}),
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        })
+                        created_pairs.add(rel_key)
                     break
-            
-            # --------------------------------------------------------
-            # Relation: RELATED_CONDITION (conditions similaires)  
-            # --------------------------------------------------------
-            if g1.get('conditions') and g2.get('conditions'):
-                cond1 = str(g1['conditions']).lower()
-                cond2 = str(g2['conditions']).lower()
-                # Chercher des mots clés communs dans les conditions
-                condition_keywords = ['délai', 'carence', 'franchise', 'plafond', 'limite', 'exclusion']
-                common_conditions = [kw for kw in condition_keywords if kw in cond1 and kw in cond2]
-                if common_conditions:
-                    relations_batch.append({
-                        "organization_id": organization_id,
-                        "source_node_id": g1['node_id'],
-                        "target_node_id": g2['node_id'],
-                        "relation_type": "similar_conditions",
-                        "properties": json.dumps({"common": common_conditions}),
-                        "created_at": datetime.now(timezone.utc).isoformat()
-                    })
     
-    # Insérer les relations par batch
-    print(f"[KG] Inserting {len(relations_batch)} guarantee relationships...")
-    for rel in relations_batch:
+    # Insérer les relations PAR BATCH de 50 (au lieu d'une par une)
+    print(f"[KG] Inserting {len(relations_batch)} guarantee relationships (by batches of 50)...")
+    BATCH_SIZE = 50
+    for i in range(0, len(relations_batch), BATCH_SIZE):
+        batch = relations_batch[i:i+BATCH_SIZE]
         try:
-            supabase.table("kg_edges").insert(rel).execute()
-            edges_created += 1
+            supabase.table("kg_edges").insert(batch).execute()
+            edges_created += len(batch)
         except Exception as e:
-            print(f"[KG] Edge insert error: {e}")
+            print(f"[KG] Batch insert error at {i}: {e}")
+            # En cas d'erreur batch, essayer un par un pour ce batch
+            for rel in batch:
+                try:
+                    supabase.table("kg_edges").insert(rel).execute()
+                    edges_created += 1
+                except:
+                    pass
     
     # =========================================================
     # 8. CRÉER DES RELATIONS INTER-CATÉGORIES
