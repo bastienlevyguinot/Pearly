@@ -454,60 +454,103 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
     Calcule un score de confiance OBJECTIF pour la réponse.
     Basé sur des critères mesurables, pas sur l'IA.
     
-    AMÉLIORÉ: Pénalise les questions hors sujet et les réponses génériques.
+    AMÉLIORÉ V2: Pénalise fortement les questions hors sujet.
     """
     score = 0.0
     factors = []
     
-    question_lower = user_question.lower()
+    question_lower = user_question.lower().strip()
     response_lower = response.lower()
     
     # ================================================================
-    # DÉTECTION DES QUESTIONS HORS SUJET (pénalité forte)
+    # DÉTECTION DES QUESTIONS COMPLÈTEMENT HORS SUJET (pénalité très forte)
     # ================================================================
+    
+    # Mots-clés assurance/prévoyance
     insurance_keywords = [
         'garantie', 'remboursement', 'cotisation', 'couverture', 'sinistre',
         'hospitalisation', 'dentaire', 'optique', 'prévoyance', 'mutuelle',
         'adhésion', 'bénéficiaire', 'capital', 'décès', 'invalidité',
         'incapacité', 'arrêt', 'maladie', 'accident', 'frais', 'santé',
         'convention', 'contrat', 'souscription', 'résiliation', 'carence',
-        'franchise', 'plafond', 'taux', 'barème', 'montant', 'indemnité'
+        'franchise', 'plafond', 'taux', 'barème', 'montant', 'indemnité',
+        'agrica', 'cpcea', 'ccn', 'cadre', 'non-cadre', 'salarié',
+        'ayant', 'droit', 'conjoint', 'enfant', 'famille', 'option',
+        'base', 'complémentaire', 'surcomplémentaire', 'formule'
     ]
     
-    off_topic_keywords = [
-        'mécontent', 'plainte', 'réclamation', 'coordonnées', 'adresse',
-        'téléphone', 'email', 'mail', 'horaire', 'ouverture', 'météo',
-        'politique', 'sport', 'actualité', 'restaurant', 'voyage'
+    # Détection de questions complètement hors sujet
+    off_topic_patterns = [
+        r'\b(dinosaure|pokemon|dragon|licorne|extraterrestre)\b',
+        r'\b(météo|football|politique|recette|cuisine|jeu vidéo)\b',
+        r'^\d+\s*[\+\-\*\/]\s*\d+',  # Calculs mathématiques comme "2+2"
+        r'\b(combien font|calcule|math)\b.*\d',
+        r'\b(blague|humour|drole|marrant)\b',
+        r'\b(bonjour|salut|hello|coucou|hey)\s*$',  # Juste un salut
     ]
+    
+    import re
+    is_completely_off_topic = False
+    
+    # Vérifier les patterns hors sujet
+    for pattern in off_topic_patterns:
+        if re.search(pattern, question_lower):
+            is_completely_off_topic = True
+            factors.append(f"HORS_SUJET:{pattern[:15]}")
+            break
     
     # Compter les mots-clés assurance dans la question
     insurance_count = sum(1 for kw in insurance_keywords if kw in question_lower)
-    off_topic_count = sum(1 for kw in off_topic_keywords if kw in question_lower)
     
-    # Si question hors sujet, score max = 50%
-    is_off_topic = off_topic_count > 0 and insurance_count == 0
-    if is_off_topic:
-        factors.append("HORS_SUJET")
+    # Si aucun mot-clé assurance et question très courte = suspect
+    question_words = [w for w in question_lower.split() if len(w) > 2]
+    if insurance_count == 0 and len(question_words) < 5:
+        # Peut-être hors sujet - vérifier si c'est une question générale
+        general_greetings = ['bonjour', 'salut', 'hello', 'merci', 'ok', 'oui', 'non']
+        if any(g in question_lower for g in general_greetings):
+            is_completely_off_topic = True
+            factors.append("GREETING_ONLY")
+    
+    # ================================================================
+    # SI COMPLÈTEMENT HORS SUJET -> SCORE TRÈS BAS
+    # ================================================================
+    if is_completely_off_topic:
+        print(f"[Confidence] Question HORS SUJET détectée: '{question_lower[:50]}'")
+        # Score entre 5% et 20% pour les questions hors sujet
+        final_score = 0.10 if profile_provided else 0.05
+        print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
+        return final_score
+    
+    # ================================================================
+    # DÉTECTION DE QUESTIONS PARTIELLEMENT HORS SUJET
+    # ================================================================
+    off_topic_keywords = [
+        'mécontent', 'plainte', 'réclamation', 'coordonnées', 'adresse',
+        'téléphone', 'email', 'mail', 'horaire', 'ouverture'
+    ]
+    off_topic_count = sum(1 for kw in off_topic_keywords if kw in question_lower)
+    is_partial_off_topic = off_topic_count > 0 and insurance_count == 0
+    
+    if is_partial_off_topic:
+        factors.append("PARTIAL_OFFTOPIC")
     
     # ================================================================
     # 1. PERTINENCE DU CONTEXTE (0-20%)
     # ================================================================
     context_words = set(w.lower() for w in context.split() if len(w) > 3)
     response_words = set(w.lower() for w in response.split() if len(w) > 3)
-    question_words = set(w.lower() for w in user_question.split() if len(w) > 3)
+    question_words_set = set(w.lower() for w in user_question.split() if len(w) > 3)
     
     # Mots de la question présents dans le contexte
-    if question_words:
-        question_in_context = len(question_words & context_words) / len(question_words)
+    if question_words_set:
+        question_in_context = len(question_words_set & context_words) / len(question_words_set)
         score += question_in_context * 0.20
         factors.append(f"Q/C:{question_in_context:.1f}")
     
     # ================================================================
     # 2. RÉPONSE BASÉE SUR LE CONTEXTE (0-20%)
     # ================================================================
-    # La réponse utilise-t-elle des termes spécifiques du contexte?
     if context_words:
-        # Mots spécifiques (pas les mots communs)
         common_words = {'pour', 'dans', 'avec', 'cette', 'votre', 'vous', 'nous', 'sont', 'être', 'avoir', 'fait', 'peut', 'plus', 'tout', 'tous', 'quel', 'quels'}
         specific_context = context_words - common_words
         specific_response = response_words - common_words
@@ -518,34 +561,27 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
             factors.append(f"C/R:{context_usage:.2f}")
     
     # ================================================================
-    # 3. PRÉSENCE D'INFORMATIONS CONCRÈTES ET VÉRIFIABLES (0-25%)
+    # 3. PRÉSENCE D'INFORMATIONS CONCRÈTES (0-25%)
     # ================================================================
-    import re
-    
     concrete_score = 0
     concrete_found = []
     
-    # Pourcentages avec valeur
     if re.search(r'\d+\s*%', response):
         concrete_score += 0.05
         concrete_found.append('%')
     
-    # Montants en euros
     if re.search(r'\d+[\s,]*€|\d+\s*euros?', response_lower):
         concrete_score += 0.05
         concrete_found.append('€')
     
-    # Durées spécifiques
     if re.search(r'\d+\s*(jour|mois|an|semaine)', response_lower):
         concrete_score += 0.05
         concrete_found.append('durée')
     
-    # Citations de sources (très important)
     if re.search(r'(selon|d\'après|conformément|article|page|document)\s', response_lower):
         concrete_score += 0.05
         concrete_found.append('source')
     
-    # Référence à un document spécifique
     if re.search(r'\.pdf|\.txt|conditions générales|notice|barème', response_lower):
         concrete_score += 0.05
         concrete_found.append('doc_ref')
@@ -569,35 +605,49 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
         score += 0.10
     elif 100 < response_len < 2000:
         score += 0.05
-    factors.append(f"Len:{response_len}")
     
     # ================================================================
-    # 6. PÉNALITÉS FORTES
+    # 6. PÉNALITÉS
     # ================================================================
-    
-    # Pénalité pour incertitude explicite
     uncertainty_phrases = [
         "je ne sais pas", "je ne suis pas sûr", "incertain",
         "je n'ai pas assez d'information", "pourriez-vous préciser",
-        "j'aurais besoin de plus", "difficile de répondre",
-        "je ne peux pas répondre", "information non disponible",
-        "ne figure pas dans", "sans plus de précisions"
+        "difficile de répondre", "je ne peux pas répondre"
     ]
     for phrase in uncertainty_phrases:
         if phrase in response_lower:
             score -= 0.15
-            factors.append(f"Incertitude:-15%")
+            factors.append("Incertitude:-15%")
             break
     
-    # Pénalité pour réponse générique/vague
     generic_phrases = [
         "n'hésitez pas à me donner plus de détails",
-        "pour plus d'informations",
         "contactez votre conseiller",
         "je vous invite à consulter"
     ]
     for phrase in generic_phrases:
         if phrase in response_lower:
+            score -= 0.10
+            factors.append("Générique:-10%")
+            break
+    
+    # ================================================================
+    # 7. PÉNALITÉ SANS PROFIL COMPLET
+    # ================================================================
+    if not profile_provided:
+        score *= 0.7
+        factors.append("NoProfil:-30%")
+    
+    # ================================================================
+    # 8. PLAFONNEMENT FINAL
+    # ================================================================
+    if is_partial_off_topic:
+        final_score = min(0.40, max(0.10, score))
+    else:
+        final_score = max(0.15, min(0.90, score))
+    
+    print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
+    return final_score
             score -= 0.10
             factors.append("Générique:-10%")
             break
@@ -1595,31 +1645,52 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         # Enregistrer les messages dans session_logs
         now = datetime.now(timezone.utc).isoformat()
         try:
-            # Message utilisateur
+            # Message utilisateur - avec tous les champs requis par le schéma
             user_log = {
+                "id": str(uuid.uuid4()),
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "log_type": "user_message",
+                "level": "info",
                 "role": "user",
                 "content": request.user_message,
-                "timestamp": now
+                "timestamp": now,
+                "metadata": {}
             }
-            supabase.table("session_logs").insert(user_log).execute()
+            result1 = supabase.table("session_logs").insert(user_log).execute()
+            print(f"[Session {session_id[:8]}] User log inserté: {len(result1.data) if result1.data else 0}")
             
-            # Réponse du bot
+            # Réponse du bot - avec tous les champs
             bot_log = {
+                "id": str(uuid.uuid4()),
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "log_type": "bot_response",
+                "level": "info",
                 "role": "assistant",
                 "content": llm_response,
                 "certitude_score": confidence_score,
-                "timestamp": now
+                "timestamp": now,
+                "metadata": {"profile_completeness": profile_completeness}
             }
-            supabase.table("session_logs").insert(bot_log).execute()
-            print(f"[Session {session_id[:8]}] Logs enregistrés OK")
+            result2 = supabase.table("session_logs").insert(bot_log).execute()
+            print(f"[Session {session_id[:8]}] Bot log inserté: {len(result2.data) if result2.data else 0}")
+            
         except Exception as log_err:
-            print(f"[Session {session_id[:8]}] Erreur logs: {log_err}")
+            print(f"[Session {session_id[:8]}] ERREUR logs: {type(log_err).__name__}: {log_err}")
+            # Essayer avec moins de champs si erreur
+            try:
+                minimal_log = {
+                    "session_id": session_id,
+                    "organization_id": request.organization_id,
+                    "role": "user",
+                    "content": request.user_message[:500],
+                    "timestamp": now
+                }
+                supabase.table("session_logs").insert(minimal_log).execute()
+                print(f"[Session {session_id[:8]}] Fallback log OK")
+            except Exception as e2:
+                print(f"[Session {session_id[:8]}] ERREUR fallback: {e2}")
         
         print(f"[Session {session_id[:8]}] Messages: {current_messages} -> {current_messages + 2}, Profile: {profile_completeness}%")
     except Exception as e:
@@ -1805,6 +1876,88 @@ async def add_session_feedback(session_id: str, feedback: SessionFeedback):
         return {"session": result.data[0], "message": "Feedback enregistré"}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/sessions/{session_id}/test-log")
+async def test_session_log(session_id: str, organization_id: str):
+    """Endpoint de diagnostic pour tester l'insertion dans session_logs."""
+    now = datetime.now(timezone.utc).isoformat()
+    results = {"steps": [], "success": False}
+    
+    # Étape 1: Vérifier que la session existe
+    try:
+        session = supabase.table("conversation_sessions").select("id").eq("id", session_id).execute()
+        results["steps"].append({
+            "step": "check_session",
+            "success": len(session.data or []) > 0,
+            "data": session.data
+        })
+    except Exception as e:
+        results["steps"].append({"step": "check_session", "error": str(e)})
+        return results
+    
+    # Étape 2: Essayer d'insérer avec tous les champs
+    test_log = {
+        "id": str(uuid.uuid4()),
+        "session_id": session_id,
+        "organization_id": organization_id,
+        "log_type": "test_diagnostic",
+        "level": "info",
+        "role": "system",
+        "content": f"Test log at {now}",
+        "timestamp": now,
+        "metadata": {"test": True}
+    }
+    try:
+        result = supabase.table("session_logs").insert(test_log).execute()
+        results["steps"].append({
+            "step": "insert_full",
+            "success": True,
+            "inserted": result.data
+        })
+        results["success"] = True
+    except Exception as e:
+        results["steps"].append({
+            "step": "insert_full",
+            "success": False,
+            "error": str(e),
+            "error_type": type(e).__name__
+        })
+        
+        # Étape 3: Fallback - essayer avec un minimum de champs
+        try:
+            minimal_log = {
+                "session_id": session_id,
+                "organization_id": organization_id,
+                "content": "Minimal test",
+                "timestamp": now
+            }
+            result2 = supabase.table("session_logs").insert(minimal_log).execute()
+            results["steps"].append({
+                "step": "insert_minimal",
+                "success": True,
+                "inserted": result2.data
+            })
+            results["success"] = True
+        except Exception as e2:
+            results["steps"].append({
+                "step": "insert_minimal",
+                "success": False,
+                "error": str(e2)
+            })
+    
+    # Étape 4: Lire les logs après insert
+    try:
+        logs = supabase.table("session_logs").select("*").eq("session_id", session_id).order("timestamp", desc=True).limit(5).execute()
+        results["steps"].append({
+            "step": "read_logs",
+            "count": len(logs.data or []),
+            "logs": logs.data
+        })
+    except Exception as e:
+        results["steps"].append({"step": "read_logs", "error": str(e)})
+    
+    return results
 
 
 # =============================================================================
