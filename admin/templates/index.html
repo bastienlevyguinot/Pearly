@@ -918,8 +918,13 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <span>📋 Documents enregistrés <span class="badge bg-primary ms-2" id="docs-count">0</span></span>
+                            <span>📋 Documents enregistrés <span class="badge bg-primary ms-2" id="docs-count">0</span>
+                                <span class="badge bg-warning text-dark ms-1" id="docs-uploaded-count" style="display:none;">0 en attente</span>
+                            </span>
                             <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-warning" onclick="processUploadedDocs()" title="Traiter les documents en attente" id="process-uploaded-btn" style="display:none;">
+                                    <i class="fas fa-play-circle"></i> Traiter en attente
+                                </button>
                                 <button class="btn btn-outline-secondary" onclick="loadDocuments()" title="Rafraîchir">
                                     <i class="fas fa-sync-alt"></i>
                                 </button>
@@ -2228,6 +2233,20 @@
                 const docs = data.documents || [];
                 document.getElementById('docs-count').textContent = docs.length;
                 
+                // Compter les documents "uploaded" (en attente de traitement)
+                const uploadedCount = docs.filter(d => d.status === 'uploaded').length;
+                const uploadedBadge = document.getElementById('docs-uploaded-count');
+                const processBtn = document.getElementById('process-uploaded-btn');
+                
+                if (uploadedCount > 0) {
+                    uploadedBadge.textContent = `${uploadedCount} en attente`;
+                    uploadedBadge.style.display = 'inline';
+                    processBtn.style.display = 'inline-block';
+                } else {
+                    uploadedBadge.style.display = 'none';
+                    processBtn.style.display = 'none';
+                }
+                
                 const tbody = document.querySelector('#docs-table tbody');
                 if (docs.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Aucun document enregistré</td></tr>';
@@ -2252,7 +2271,7 @@
                             : d.filename;
                         
                         return `
-                            <tr>
+                            <tr class="${d.status === 'uploaded' ? 'table-warning' : ''}">
                                 <td title="${d.filename}">
                                     <i class="fas fa-file-pdf text-danger me-1"></i>
                                     <small>${shortName}</small>
@@ -2352,6 +2371,48 @@
             } catch(e) {
                 alert('❌ Erreur: ' + e.message);
             }
+        }
+        
+        async function processUploadedDocs() {
+            const orgFilter = document.getElementById('docs-org-filter').value;
+            if (!orgFilter) {
+                alert('⚠️ Veuillez sélectionner une organisation');
+                return;
+            }
+            
+            const btn = document.getElementById('process-uploaded-btn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement...';
+            
+            try {
+                const res = await fetch(`${API_BASE}/documents/process-uploaded?organization_id=${orgFilter}`, {
+                    method: 'POST'
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    let msg = `✅ ${data.message}\n\n📊 Résumé:\n- Documents en attente: ${data.total_uploaded}\n- Jobs créés: ${data.jobs_created}`;
+                    
+                    if (data.files_missing && data.files_missing.length > 0) {
+                        msg += `\n\n⚠️ Fichiers manquants (${data.files_missing.length}):\n- ${data.files_missing.slice(0, 5).join('\n- ')}`;
+                        if (data.files_missing.length > 5) {
+                            msg += `\n... et ${data.files_missing.length - 5} autres`;
+                        }
+                    }
+                    
+                    alert(msg);
+                    loadDocuments();
+                    loadPipelines();
+                } else {
+                    alert('❌ Erreur: ' + (data.error || 'Erreur inconnue'));
+                }
+            } catch(e) {
+                alert('❌ Erreur: ' + e.message);
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = originalText;
         }
         
         // =====================================================================

@@ -5120,6 +5120,151 @@ async def reprocess_all_documents(organization_id: str, background_tasks: Backgr
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/api/documents/process-uploaded")
+async def process_uploaded_documents(organization_id: str, background_tasks: BackgroundTasks):
+    """
+    Relance le traitement uniquement pour les documents en statut "uploaded" (bloqués).
+    Ne supprime pas les données déjà extraites des autres documents.
+    """
+    try:
+        # 1. Trouver les documents en statut "uploaded"
+        docs = supabase.table("documents").select("id, filename, file_path").eq(
+            "organization_id", organization_id
+        ).eq("status", "uploaded").execute()
+        
+        uploaded_docs = docs.data or []
+        
+        if len(uploaded_docs) == 0:
+            return {
+                "success": True, 
+                "message": "Aucun document en attente de traitement",
+                "documents_processed": 0
+            }
+        
+        print(f"[PROCESS-UPLOADED] Trouvé {len(uploaded_docs)} documents à traiter")
+        
+        # 2. Vérifier que les fichiers existent dans le storage et créer les jobs
+        jobs_created = 0
+        files_missing = []
+        
+        for doc in uploaded_docs:
+            file_path = doc.get("file_path")
+            doc_id = doc["id"]
+            filename = doc.get("filename", "")
+            
+            # Vérifier si le fichier existe dans le storage
+            file_exists = False
+            if file_path:
+                try:
+                    # Essayer de récupérer les métadonnées du fichier
+                    files_in_folder = supabase.storage.from_("documents").list(
+                        path=file_path.rsplit("/", 1)[0] if "/" in file_path else ""
+                    )
+                    file_name_only = file_path.rsplit("/", 1)[-1] if "/" in file_path else file_path
+                    file_exists = any(f.get("name") == file_name_only for f in files_in_folder)
+                except:
+                    file_exists = False
+            
+            if not file_exists:
+                files_missing.append(filename)
+                print(f"[PROCESS-UPLOADED] ⚠️ Fichier manquant: {filename}")
+                continue
+            
+            # Vérifier s'il existe déjà un job pending pour ce document
+            existing_job = supabase.table("pipeline_jobs").select("id").eq(
+                "document_id", doc_id
+            ).eq("status", "pending").execute()
+            
+            if existing_job.data:
+                print(f"[PROCESS-UPLOADED] Job déjà existant pour {filename}")
+                continue
+            
+            # Créer un nouveau job
+            job_data = {
+                "id": str(uuid.uuid4()),
+                "document_id": doc_id,
+                "organization_id": organization_id,
+                "status": "pending",
+                "step": "waiting",
+                "progress_percent": 0,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            
+            try:
+                supabase.table("pipeline_jobs").insert(job_data).execute()
+                jobs_created += 1
+                print(f"[PROCESS-UPLOADED] ✅ Job créé pour {filename}")
+            except Exception as e:
+                print(f"[PROCESS-UPLOADED] ❌ Erreur création job pour {filename}: {e}")
+        
+        # 3. Lancer le traitement
+        if jobs_created > 0:
+            background_tasks.add_task(process_pending_batch)
+        
+        return {
+            "success": True,
+            "message": f"{jobs_created} job(s) créé(s) pour traitement",
+            "total_uploaded": len(uploaded_docs),
+            "jobs_created": jobs_created,
+            "files_missing": files_missing,
+            "info": "Les jobs s'exécutent en arrière-plan. Rafraîchissez pour voir la progression."
+        }
+        
+    except Exception as e:
+        print(f"[PROCESS-UPLOADED] Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/documents/uploaded-status")
+async def get_uploaded_documents_status(organization_id: str):
+    """
+    Diagnostic des documents en statut 'uploaded' - vérifie si les fichiers existent.
+    """
+    try:
+        # Récupérer les documents uploaded
+        docs = supabase.table("documents").select("id, filename, file_path, status").eq(
+            "organization_id", organization_id
+        ).eq("status", "uploaded").execute()
+        
+        uploaded_docs = docs.data or []
+        
+        results = []
+        for doc in uploaded_docs:
+            file_path = doc.get("file_path")
+            
+            # Vérifier existence du fichier
+            file_exists = False
+            if file_path:
+                try:
+                    folder = file_path.rsplit("/", 1)[0] if "/" in file_path else ""
+                    file_name_only = file_path.rsplit("/", 1)[-1] if "/" in file_path else file_path
+                    files_in_folder = supabase.storage.from_("documents").list(path=folder)
+                    file_exists = any(f.get("name") == file_name_only for f in files_in_folder)
+                except:
+                    pass
+            
+            # Vérifier s'il y a un job pour ce document
+            jobs = supabase.table("pipeline_jobs").select("id, status, error_message").eq(
+                "document_id", doc["id"]
+            ).execute()
+            
+            results.append({
+                "filename": doc.get("filename"),
+                "file_path": file_path,
+                "file_exists_in_storage": file_exists,
+                "jobs": jobs.data or [],
+                "has_pending_job": any(j.get("status") == "pending" for j in (jobs.data or []))
+            })
+        
+        return {
+            "total_uploaded": len(uploaded_docs),
+            "documents": results
+        }
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+
 # =============================================================================
 # ROUTES - VALIDATION HUMAINE
 # =============================================================================
