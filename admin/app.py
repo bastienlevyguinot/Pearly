@@ -1617,52 +1617,31 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         # Enregistrer les messages dans session_logs
         now = datetime.now(timezone.utc).isoformat()
         try:
-            # Message utilisateur - avec tous les champs requis par le schéma
+            # Message utilisateur - sans log_type custom (contrainte CHECK)
             user_log = {
-                "id": str(uuid.uuid4()),
                 "session_id": session_id,
                 "organization_id": request.organization_id,
-                "log_type": "user_message",
-                "level": "info",
                 "role": "user",
                 "content": request.user_message,
-                "timestamp": now,
-                "metadata": {}
+                "timestamp": now
             }
             result1 = supabase.table("session_logs").insert(user_log).execute()
             print(f"[Session {session_id[:8]}] User log inserté: {len(result1.data) if result1.data else 0}")
             
-            # Réponse du bot - avec tous les champs
+            # Réponse du bot
             bot_log = {
-                "id": str(uuid.uuid4()),
                 "session_id": session_id,
                 "organization_id": request.organization_id,
-                "log_type": "bot_response",
-                "level": "info",
                 "role": "assistant",
                 "content": llm_response,
                 "certitude_score": confidence_score,
-                "timestamp": now,
-                "metadata": {"profile_completeness": profile_completeness}
+                "timestamp": now
             }
             result2 = supabase.table("session_logs").insert(bot_log).execute()
             print(f"[Session {session_id[:8]}] Bot log inserté: {len(result2.data) if result2.data else 0}")
             
         except Exception as log_err:
             print(f"[Session {session_id[:8]}] ERREUR logs: {type(log_err).__name__}: {log_err}")
-            # Essayer avec moins de champs si erreur
-            try:
-                minimal_log = {
-                    "session_id": session_id,
-                    "organization_id": request.organization_id,
-                    "role": "user",
-                    "content": request.user_message[:500],
-                    "timestamp": now
-                }
-                supabase.table("session_logs").insert(minimal_log).execute()
-                print(f"[Session {session_id[:8]}] Fallback log OK")
-            except Exception as e2:
-                print(f"[Session {session_id[:8]}] ERREUR fallback: {e2}")
         
         print(f"[Session {session_id[:8]}] Messages: {current_messages} -> {current_messages + 2}, Profile: {profile_completeness}%")
     except Exception as e:
