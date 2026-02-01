@@ -4542,6 +4542,132 @@ async def sync_storage_paths(organization_id: str):
         return {"success": False, "error": str(e)}
 
 
+@app.get("/api/storage/orphan-documents")
+async def list_orphan_documents(organization_id: str):
+    """
+    Liste les documents "fantômes" - présents en DB mais absents du Storage.
+    Ces documents causent des échecs de pipeline car le fichier ne peut pas être téléchargé.
+    """
+    try:
+        # 1. Lister les fichiers réels dans le Storage
+        files_in_storage = supabase.storage.from_("documents").list(organization_id)
+        storage_files = set(f["name"] for f in files_in_storage if f.get("name") and f["name"] != ".placeholder")
+        
+        # 2. Récupérer les documents de la DB
+        docs = supabase.table("documents").select("id, filename, file_path, status").eq("organization_id", organization_id).execute().data or []
+        
+        orphans = []
+        valid = []
+        
+        for doc in docs:
+            file_path = doc.get("file_path", "")
+            if not file_path:
+                orphans.append({
+                    "id": doc["id"],
+                    "filename": doc.get("filename"),
+                    "reason": "Pas de file_path"
+                })
+                continue
+            
+            # Extraire le nom du fichier
+            file_name = file_path.split("/")[-1] if "/" in file_path else file_path
+            
+            if file_name in storage_files:
+                valid.append(doc.get("filename"))
+            else:
+                # Essayer de trouver par hash
+                db_hash = file_name.split("_")[0] if "_" in file_name else ""
+                found = False
+                for sf in storage_files:
+                    storage_hash = sf.split("_")[0] if "_" in sf else ""
+                    if db_hash and storage_hash == db_hash:
+                        found = True
+                        break
+                
+                if not found:
+                    orphans.append({
+                        "id": doc["id"],
+                        "filename": doc.get("filename"),
+                        "file_path": file_path,
+                        "reason": "Fichier non trouvé dans Storage"
+                    })
+        
+        return {
+            "organization_id": organization_id,
+            "total_in_db": len(docs),
+            "total_in_storage": len(storage_files),
+            "valid_documents": len(valid),
+            "orphan_documents": len(orphans),
+            "orphans": orphans,
+            "action_available": "/api/storage/cleanup-orphans pour supprimer les documents fantômes"
+        }
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.delete("/api/storage/cleanup-orphans")
+async def cleanup_orphan_documents(organization_id: str):
+    """
+    Supprime les documents "fantômes" (présents en DB mais absents du Storage).
+    Supprime aussi leurs garanties et jobs associés.
+    """
+    try:
+        # 1. Identifier les orphelins
+        orphans_result = await list_orphan_documents(organization_id)
+        orphans = orphans_result.get("orphans", [])
+        
+        if not orphans:
+            return {"message": "Aucun document fantôme à supprimer", "deleted": 0}
+        
+        deleted_docs = 0
+        deleted_guarantees = 0
+        deleted_jobs = 0
+        
+        for orphan in orphans:
+            doc_id = orphan["id"]
+            
+            # Supprimer les garanties associées
+            try:
+                result = supabase.table("guarantees").delete().eq("document_id", doc_id).execute()
+                deleted_guarantees += len(result.data) if result.data else 0
+            except:
+                pass
+            
+            # Supprimer les jobs associés
+            try:
+                result = supabase.table("pipeline_jobs").delete().eq("document_id", doc_id).execute()
+                deleted_jobs += len(result.data) if result.data else 0
+            except:
+                pass
+            
+            # Supprimer les validations humaines
+            try:
+                supabase.table("human_validations").delete().eq("document_id", doc_id).execute()
+            except:
+                pass
+            
+            # Supprimer le document
+            try:
+                supabase.table("documents").delete().eq("id", doc_id).execute()
+                deleted_docs += 1
+                print(f"[CLEANUP] Deleted orphan document: {orphan.get('filename')}")
+            except Exception as e:
+                print(f"[CLEANUP] Error deleting document {doc_id}: {e}")
+        
+        return {
+            "success": True,
+            "message": f"Nettoyage terminé",
+            "deleted_documents": deleted_docs,
+            "deleted_guarantees": deleted_guarantees,
+            "deleted_jobs": deleted_jobs,
+            "orphans_processed": [o.get("filename") for o in orphans]
+        }
+        
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+
 @app.post("/api/pipelines/rerun-all")
 async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Optional[str] = None):
     """
