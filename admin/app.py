@@ -250,6 +250,69 @@ def invalidate_context_cache(organization_id: str = None):
         _context_cache = {}
 
 
+def _fetch_organization_info(organization_id: str) -> dict:
+    """Récupère les informations complètes de l'organisation pour le contexte LLM"""
+    try:
+        org = supabase.table("organizations").select("*").eq("id", organization_id).single().execute()
+        org_data = org.data or {}
+        
+        # Statistiques sur les données disponibles
+        docs_count = len(supabase.table("documents").select("id").eq("organization_id", organization_id).execute().data or [])
+        guarantees_count = len(supabase.table("guarantees").select("id").eq("organization_id", organization_id).execute().data or [])
+        kg_nodes_count = len(supabase.table("kg_nodes").select("id").eq("organization_id", organization_id).execute().data or [])
+        dt_nodes_count = len(supabase.table("decision_tree_nodes").select("id").eq("organization_id", organization_id).execute().data or [])
+        
+        return {
+            "name": org_data.get("name", "Organisation"),
+            "description": org_data.get("description", ""),
+            "contact_email": org_data.get("contact_email", ""),
+            "contact_phone": org_data.get("contact_phone", ""),
+            "website": org_data.get("website", ""),
+            "settings": org_data.get("settings", {}),
+            "stats": {
+                "documents": docs_count,
+                "guarantees": guarantees_count,
+                "kg_nodes": kg_nodes_count,
+                "dt_rules": dt_nodes_count
+            }
+        }
+    except Exception as e:
+        return {"name": "Organisation", "error": str(e)}
+
+
+def get_organization_info(organization_id: str) -> dict:
+    """Version cachée de _fetch_organization_info"""
+    return get_cached_context(organization_id, "org_info", _fetch_organization_info)
+
+
+def get_organization_context(organization_id: str) -> str:
+    """Génère un contexte textuel sur l'organisation pour le LLM"""
+    org_info = get_organization_info(organization_id)
+    
+    context = f"""## INFORMATIONS SUR L'ORGANISATION
+
+**Nom**: {org_info.get('name', 'Non renseigné')}
+**Description**: {org_info.get('description', 'Assureur santé et prévoyance')}
+
+### Données disponibles pour répondre:
+- 📄 **{org_info.get('stats', {}).get('documents', 0)}** documents de référence
+- ✅ **{org_info.get('stats', {}).get('guarantees', 0)}** garanties extraites
+- 🔗 **{org_info.get('stats', {}).get('kg_nodes', 0)}** connaissances dans le graphe
+- 🌳 **{org_info.get('stats', {}).get('dt_rules', 0)}** règles de décision
+
+"""
+    
+    if org_info.get('contact_phone') or org_info.get('contact_email'):
+        context += f"""### Contact service client:
+- Téléphone: {org_info.get('contact_phone', 'Non renseigné')}
+- Email: {org_info.get('contact_email', 'Non renseigné')}
+- Site web: {org_info.get('website', 'Non renseigné')}
+
+"""
+    
+    return context
+
+
 def _fetch_kg_context(organization_id: str) -> str:
     """Récupère le contexte du Knowledge Graph pour une organisation"""
     try:
@@ -1346,6 +1409,7 @@ async def chat_with_llm(request: ChatRequest):
             session_id = session_data["id"]
     
     # Récupérer tout le contexte disponible
+    organization_context = get_organization_context(request.organization_id)
     kg_context = get_kg_context(request.organization_id)
     guarantees_context = get_guarantees_context(request.organization_id)
     documents_context = get_documents_content(request.organization_id)
@@ -1475,6 +1539,11 @@ Pour donner une réponse PRÉCISE et FIABLE, tu as BESOIN des informations suiva
     # Construire le prompt système amélioré
     system_prompt = f"""Tu es un conseiller virtuel expert en assurance santé et prévoyance pour AGRICA.
 Tu dois fournir des réponses PRÉCISES et VÉRIFIABLES basées UNIQUEMENT sur les documents fournis.
+
+═══════════════════════════════════════════════════════════════════
+                    ORGANISATION ET CONTEXTE
+═══════════════════════════════════════════════════════════════════
+{organization_context}
 
 ═══════════════════════════════════════════════════════════════════
                     PROFIL DE L'ASSURÉ (ANONYMISÉ)
@@ -1795,24 +1864,131 @@ async def get_sessions_stats(organization_id: Optional[str] = None):
 
 @app.get("/api/sessions/{session_id}")
 async def get_session(session_id: str):
+    """
+    Récupère les détails complets d'une session pour analyse par les assureurs.
+    
+    Retourne:
+    - Infos de la session (durée, statut, feedback)
+    - Historique complet des messages avec métriques
+    - Statistiques agrégées (score moyen, topics abordés)
+    - Profil utilisateur anonymisé
+    """
     try:
         session = supabase.table("conversation_sessions").select("*").eq("id", session_id).single().execute()
         session_data = session.data
         
+        # Récupérer l'email utilisateur (anonymisé partiellement)
         if session_data.get("user_id"):
             try:
-                user = supabase.table("users").select("email").eq("id", session_data["user_id"]).single().execute()
-                session_data["user_email"] = user.data.get("email") if user.data else None
+                user = supabase.table("users").select("email, first_name, created_at").eq("id", session_data["user_id"]).single().execute()
+                if user.data:
+                    email = user.data.get("email", "")
+                    # Anonymiser partiellement l'email (ex: j***n@domain.com)
+                    if email and "@" in email:
+                        local, domain = email.split("@", 1)
+                        if len(local) > 2:
+                            session_data["user_email"] = f"{local[0]}{'*' * (len(local)-2)}{local[-1]}@{domain}"
+                        else:
+                            session_data["user_email"] = f"***@{domain}"
+                    session_data["user_since"] = user.data.get("created_at")
             except:
                 pass
         
+        # Récupérer les logs avec détails
         try:
             logs = supabase.table("session_logs").select("*").eq("session_id", session_id).order("timestamp").execute()
             logs_data = logs.data or []
         except:
             logs_data = []
         
-        return {"session": session_data, "logs": logs_data, "total_logs": len(logs_data)}
+        # =========================================================
+        # STATISTIQUES ENRICHIES POUR ANALYSE ASSUREUR
+        # =========================================================
+        
+        # Séparer messages utilisateur et bot
+        user_messages = [l for l in logs_data if l.get("role") == "user"]
+        bot_messages = [l for l in logs_data if l.get("role") == "assistant"]
+        
+        # Calculer les métriques agrégées
+        confidence_scores = [l.get("certitude_score") for l in bot_messages if l.get("certitude_score")]
+        avg_confidence = sum(confidence_scores) / len(confidence_scores) if confidence_scores else 0
+        
+        # Détecter les topics abordés (simple analyse par mots-clés)
+        all_content = " ".join([l.get("content", "") for l in logs_data]).lower()
+        topics = []
+        topic_keywords = {
+            "remboursement": ["remboursement", "rembourse", "prise en charge"],
+            "hospitalisation": ["hospitalisation", "hôpital", "clinique", "séjour"],
+            "dentaire": ["dentaire", "dent", "orthodontie", "prothèse dentaire"],
+            "optique": ["optique", "lunettes", "lentilles", "vue"],
+            "décès": ["décès", "capital décès", "rente éducation"],
+            "incapacité": ["incapacité", "arrêt de travail", "invalidité"],
+            "cotisation": ["cotisation", "tarif", "prix", "coût"],
+            "garantie": ["garantie", "couverture", "prestation"],
+            "adhésion": ["adhésion", "adhérent", "souscription"],
+            "résiliation": ["résiliation", "résilier", "fin de contrat"]
+        }
+        for topic, keywords in topic_keywords.items():
+            if any(kw in all_content for kw in keywords):
+                topics.append(topic)
+        
+        # Calculer la durée de la session
+        duration_minutes = 0
+        if logs_data and len(logs_data) >= 2:
+            try:
+                first_ts = datetime.fromisoformat(logs_data[0]["timestamp"].replace("Z", "+00:00"))
+                last_ts = datetime.fromisoformat(logs_data[-1]["timestamp"].replace("Z", "+00:00"))
+                duration_minutes = round((last_ts - first_ts).total_seconds() / 60, 1)
+            except:
+                pass
+        
+        # Détecter si l'utilisateur a eu des réponses à faible confiance
+        low_confidence_count = sum(1 for s in confidence_scores if s and s < 0.3)
+        
+        # Analyse de la qualité de l'échange
+        quality_analysis = {
+            "questions_posées": len(user_messages),
+            "réponses_données": len(bot_messages),
+            "score_confiance_moyen": round(avg_confidence * 100, 1),
+            "réponses_faible_confiance": low_confidence_count,
+            "topics_abordés": topics,
+            "durée_minutes": duration_minutes,
+            "taux_réponse": round(len(bot_messages) / max(len(user_messages), 1) * 100, 1)
+        }
+        
+        # Enrichir chaque log avec des métadonnées
+        enriched_logs = []
+        for i, log in enumerate(logs_data):
+            enriched_log = {
+                **log,
+                "index": i + 1,
+                "is_user": log.get("role") == "user",
+                "is_bot": log.get("role") == "assistant",
+                "confidence_level": None,
+                "confidence_color": None
+            }
+            
+            # Ajouter niveau de confiance visuel pour les réponses bot
+            if log.get("certitude_score"):
+                score = log["certitude_score"]
+                if score >= 0.7:
+                    enriched_log["confidence_level"] = "haute"
+                    enriched_log["confidence_color"] = "success"
+                elif score >= 0.4:
+                    enriched_log["confidence_level"] = "moyenne"
+                    enriched_log["confidence_color"] = "warning"
+                else:
+                    enriched_log["confidence_level"] = "basse"
+                    enriched_log["confidence_color"] = "danger"
+            
+            enriched_logs.append(enriched_log)
+        
+        return {
+            "session": session_data, 
+            "logs": enriched_logs, 
+            "total_logs": len(logs_data),
+            "analysis": quality_analysis
+        }
     except Exception as e:
         raise HTTPException(status_code=404, detail=f"Session non trouvée: {e}")
 
@@ -2593,6 +2769,8 @@ async def rebuild_organization_kg(organization_id: str):
     
     # 6. Créer les nœuds garanties groupés par type
     coverage_types = {}
+    guarantee_nodes = {}  # Pour stocker les infos des garanties
+    
     for g in all_guarantees:
         ctype = g.get("coverage_type", "autre")
         if ctype not in coverage_types:
@@ -2629,6 +2807,19 @@ async def rebuild_organization_kg(organization_id: str):
         for idx, g in enumerate(guarantees):
             g_node_id = f"g_{g['id'][:8]}"
             
+            # Stocker les infos pour créer des relations plus tard
+            guarantee_nodes[g['id']] = {
+                'node_id': g_node_id,
+                'name': g.get('name', ''),
+                'coverage_type': ctype,
+                'cat_node_id': cat_node_id,
+                'amount': g.get('amount', ''),
+                'conditions': g.get('conditions', ''),
+                'document_id': g.get('document_id'),
+                'beneficiaries': g.get('beneficiaries', ''),
+                'sub_category': g.get('sub_category', '')
+            }
+            
             supabase.table("kg_nodes").insert({
                 "organization_id": organization_id,
                 "node_id": g_node_id,
@@ -2638,7 +2829,9 @@ async def rebuild_organization_kg(organization_id: str):
                 "properties": json.dumps({
                     "amount": g.get("amount"),
                     "conditions": g.get("conditions"),
-                    "coverage_type": g.get("coverage_type")
+                    "coverage_type": g.get("coverage_type"),
+                    "beneficiaries": g.get("beneficiaries"),
+                    "sub_category": g.get("sub_category")
                 }),
                 "source_guarantee_id": g["id"],
                 "source_document_id": g.get("document_id"),
@@ -2669,6 +2862,161 @@ async def rebuild_organization_kg(organization_id: str):
                     "created_at": datetime.now(timezone.utc).isoformat()
                 }).execute()
                 edges_created += 1
+    
+    # =========================================================
+    # 7. CRÉER DES RELATIONS ENTRE GARANTIES (ENRICHISSEMENT)
+    # =========================================================
+    print(f"[KG] Creating guarantee relationships...")
+    
+    guarantee_ids = list(guarantee_nodes.keys())
+    relations_batch = []
+    
+    for i, g_id1 in enumerate(guarantee_ids):
+        g1 = guarantee_nodes[g_id1]
+        
+        for g_id2 in guarantee_ids[i+1:]:
+            g2 = guarantee_nodes[g_id2]
+            
+            # Skip si même garantie
+            if g_id1 == g_id2:
+                continue
+            
+            # --------------------------------------------------------
+            # Relation: SAME_CATEGORY (même type de couverture)
+            # --------------------------------------------------------
+            if g1['coverage_type'] == g2['coverage_type'] and g1['coverage_type'] != 'autre':
+                relations_batch.append({
+                    "organization_id": organization_id,
+                    "source_node_id": g1['node_id'],
+                    "target_node_id": g2['node_id'],
+                    "relation_type": "same_category",
+                    "properties": json.dumps({"category": g1['coverage_type']}),
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                })
+            
+            # --------------------------------------------------------
+            # Relation: COMPLEMENTS (garanties complémentaires)
+            # --------------------------------------------------------
+            complementary_pairs = [
+                ('hospitalisation', 'chirurgie'),
+                ('dentaire', 'orthodontie'),
+                ('optique', 'chirurgie réfractive'),
+                ('décès', 'incapacité'),
+                ('incapacité', 'invalidité'),
+                ('maternité', 'hospitalisation'),
+                ('prévention', 'soins courants'),
+                ('médecine douce', 'soins courants')
+            ]
+            
+            for pair in complementary_pairs:
+                name1_lower = g1['name'].lower()
+                name2_lower = g2['name'].lower()
+                if (pair[0] in name1_lower and pair[1] in name2_lower) or \
+                   (pair[1] in name1_lower and pair[0] in name2_lower):
+                    relations_batch.append({
+                        "organization_id": organization_id,
+                        "source_node_id": g1['node_id'],
+                        "target_node_id": g2['node_id'],
+                        "relation_type": "complements",
+                        "properties": json.dumps({"reason": f"{pair[0]} + {pair[1]}"}),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    })
+                    break
+            
+            # --------------------------------------------------------
+            # Relation: SAME_DOCUMENT (issues du même document)
+            # --------------------------------------------------------
+            if g1.get('document_id') and g1['document_id'] == g2.get('document_id'):
+                relations_batch.append({
+                    "organization_id": organization_id,
+                    "source_node_id": g1['node_id'],
+                    "target_node_id": g2['node_id'],
+                    "relation_type": "same_document",
+                    "properties": json.dumps({}),
+                    "created_at": datetime.now(timezone.utc).isoformat()
+                })
+            
+            # --------------------------------------------------------
+            # Relation: SIMILAR_BENEFICIARIES (mêmes bénéficiaires)
+            # --------------------------------------------------------
+            if g1.get('beneficiaries') and g2.get('beneficiaries'):
+                if g1['beneficiaries'] == g2['beneficiaries']:
+                    relations_batch.append({
+                        "organization_id": organization_id,
+                        "source_node_id": g1['node_id'],
+                        "target_node_id": g2['node_id'],
+                        "relation_type": "same_beneficiaries",
+                        "properties": json.dumps({"beneficiaries": g1['beneficiaries']}),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    })
+            
+            # --------------------------------------------------------
+            # Relation: ALTERNATIVE (garanties alternatives/options)
+            # --------------------------------------------------------
+            keywords_similar = ['option', 'formule', 'niveau', 'pack']
+            for kw in keywords_similar:
+                if kw in g1['name'].lower() and kw in g2['name'].lower():
+                    relations_batch.append({
+                        "organization_id": organization_id,
+                        "source_node_id": g1['node_id'],
+                        "target_node_id": g2['node_id'],
+                        "relation_type": "alternative_to",
+                        "properties": json.dumps({"keyword": kw}),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    })
+                    break
+            
+            # --------------------------------------------------------
+            # Relation: RELATED_CONDITION (conditions similaires)  
+            # --------------------------------------------------------
+            if g1.get('conditions') and g2.get('conditions'):
+                cond1 = str(g1['conditions']).lower()
+                cond2 = str(g2['conditions']).lower()
+                # Chercher des mots clés communs dans les conditions
+                condition_keywords = ['délai', 'carence', 'franchise', 'plafond', 'limite', 'exclusion']
+                common_conditions = [kw for kw in condition_keywords if kw in cond1 and kw in cond2]
+                if common_conditions:
+                    relations_batch.append({
+                        "organization_id": organization_id,
+                        "source_node_id": g1['node_id'],
+                        "target_node_id": g2['node_id'],
+                        "relation_type": "similar_conditions",
+                        "properties": json.dumps({"common": common_conditions}),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    })
+    
+    # Insérer les relations par batch
+    print(f"[KG] Inserting {len(relations_batch)} guarantee relationships...")
+    for rel in relations_batch:
+        try:
+            supabase.table("kg_edges").insert(rel).execute()
+            edges_created += 1
+        except Exception as e:
+            print(f"[KG] Edge insert error: {e}")
+    
+    # =========================================================
+    # 8. CRÉER DES RELATIONS INTER-CATÉGORIES
+    # =========================================================
+    category_relations = [
+        ("cat_sante", "cat_prevoyance", "complements", "Santé et prévoyance"),
+        ("cat_hospitalisation", "cat_soins_courants", "extends", "Extension hospitalisation"),
+        ("cat_dentaire", "cat_optique", "same_family", "Équipements santé"),
+        ("cat_deces", "cat_incapacite", "same_family", "Protection du revenu"),
+    ]
+    
+    for src, tgt, rel_type, description in category_relations:
+        try:
+            supabase.table("kg_edges").insert({
+                "organization_id": organization_id,
+                "source_node_id": src,
+                "target_node_id": tgt,
+                "relation_type": rel_type,
+                "properties": json.dumps({"description": description}),
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }).execute()
+            edges_created += 1
+        except:
+            pass  # Ignorer si la catégorie n'existe pas
     
     print(f"[KG] Created {nodes_created} nodes and {edges_created} edges")
 

@@ -3186,25 +3186,125 @@
                 
                 const session = data.session;
                 const logs = data.logs || [];
+                const analysis = data.analysis || {};
+                
+                // Calculer la durée de session
+                let duration = analysis.durée_minutes ? `${analysis.durée_minutes} min` : 'N/A';
+                
+                // Générer les badges de topics
+                const topicsBadges = (analysis.topics_abordés || []).map(t => 
+                    `<span class="badge bg-info me-1">${t}</span>`
+                ).join('') || '<span class="text-muted">Aucun topic détecté</span>';
+                
+                // Couleur du score de confiance moyen
+                let confColor = 'danger';
+                if (analysis.score_confiance_moyen >= 70) confColor = 'success';
+                else if (analysis.score_confiance_moyen >= 40) confColor = 'warning';
                 
                 document.getElementById('session-detail-content').innerHTML = `
-                    <div class="mb-3">
-                        <strong>ID:</strong> ${session.id}<br>
-                        <strong>Début:</strong> ${new Date(session.started_at).toLocaleString('fr-FR')}<br>
-                        <strong>Statut:</strong> <span class="badge badge-status badge-${session.status}">${session.status}</span><br>
-                        <strong>Messages:</strong> ${session.total_messages || 0}
-                    </div>
-                    <hr>
-                    <h6>Historique de la conversation:</h6>
-                    <div style="max-height: 400px; overflow-y: auto;">
-                        ${logs.map(log => `
-                            <div class="p-2 mb-2 rounded ${log.log_type === 'user_message' ? 'bg-light' : 'bg-success bg-opacity-10'}">
-                                <small class="text-muted">${new Date(log.timestamp).toLocaleTimeString('fr-FR')}</small>
-                                <br>${log.content}
-                                ${log.certitude_score ? `<br><small class="text-muted">Confiance: ${(log.certitude_score * 100).toFixed(0)}%</small>` : ''}
+                    <!-- EN-TÊTE DE LA SESSION -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-primary text-white">
+                            <i class="fas fa-info-circle me-2"></i>Informations de la session
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>ID:</strong> <code>${session.id.substring(0, 8)}...</code></p>
+                                    <p><strong>Début:</strong> ${new Date(session.started_at).toLocaleString('fr-FR')}</p>
+                                    <p><strong>Utilisateur:</strong> ${session.user_email || '<em class="text-muted">Anonyme</em>'}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Statut:</strong> <span class="badge badge-status badge-${session.status}">${session.status}</span></p>
+                                    <p><strong>Durée:</strong> ${duration}</p>
+                                    <p><strong>Feedback:</strong> ${session.user_feedback ? 
+                                        `<span class="badge bg-${session.user_feedback === 'positive' ? 'success' : session.user_feedback === 'negative' ? 'danger' : 'secondary'}">${session.user_feedback}</span>` 
+                                        : '<em class="text-muted">Aucun</em>'}</p>
+                                </div>
                             </div>
-                        `).join('')}
+                        </div>
                     </div>
+                    
+                    <!-- MÉTRIQUES D'ANALYSE -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-success text-white">
+                            <i class="fas fa-chart-bar me-2"></i>Analyse de la conversation
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3">
+                                    <div class="h3 text-primary">${analysis.questions_posées || 0}</div>
+                                    <small class="text-muted">Questions posées</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="h3 text-success">${analysis.réponses_données || 0}</div>
+                                    <small class="text-muted">Réponses données</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="h3 text-${confColor}">${analysis.score_confiance_moyen || 0}%</div>
+                                    <small class="text-muted">Confiance moyenne</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="h3 ${analysis.réponses_faible_confiance > 0 ? 'text-warning' : 'text-success'}">${analysis.réponses_faible_confiance || 0}</div>
+                                    <small class="text-muted">Rép. faible confiance</small>
+                                </div>
+                            </div>
+                            <hr>
+                            <p class="mb-0"><strong>Topics abordés:</strong> ${topicsBadges}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- HISTORIQUE DE LA CONVERSATION -->
+                    <div class="card">
+                        <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-comments me-2"></i>Historique de la conversation</span>
+                            <span class="badge bg-light text-dark">${logs.length} messages</span>
+                        </div>
+                        <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                            ${logs.length === 0 ? '<p class="p-3 text-muted">Aucun message enregistré</p>' : logs.map((log, idx) => `
+                                <div class="p-3 border-bottom ${log.is_user ? 'bg-light' : ''}">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="badge ${log.is_user ? 'bg-primary' : 'bg-success'} me-2">
+                                                <i class="fas ${log.is_user ? 'fa-user' : 'fa-robot'} me-1"></i>
+                                                ${log.is_user ? 'Client' : 'Conseiller IA'}
+                                            </span>
+                                            <small class="text-muted">${new Date(log.timestamp).toLocaleTimeString('fr-FR')}</small>
+                                        </div>
+                                        ${log.certitude_score ? `
+                                            <span class="badge bg-${log.confidence_color}" title="Score de confiance">
+                                                <i class="fas fa-chart-line me-1"></i>${(log.certitude_score * 100).toFixed(0)}%
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                    <div class="message-content ${log.is_bot ? 'ps-3 border-start border-success border-3' : ''}">
+                                        ${log.content ? log.content.replace(/\n/g, '<br>').substring(0, 1500) + (log.content.length > 1500 ? '...' : '') : '<em class="text-muted">Message vide</em>'}
+                                    </div>
+                                    ${log.is_bot && log.confidence_level ? `
+                                        <div class="mt-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-signal me-1"></i>Confiance: 
+                                                <span class="text-${log.confidence_color}">${log.confidence_level}</span>
+                                            </small>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    ${session.feedback_comment ? `
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning">
+                                <i class="fas fa-comment-dots me-2"></i>Commentaire du client
+                            </div>
+                            <div class="card-body">
+                                <blockquote class="blockquote mb-0">
+                                    <p>${session.feedback_comment}</p>
+                                </blockquote>
+                            </div>
+                        </div>
+                    ` : ''}
                 `;
                 
                 new bootstrap.Modal(document.getElementById('sessionDetailModal')).show();
