@@ -4620,7 +4620,6 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
             "success": True,
             "message": f"Relance de {reinitialized} documents",
             "documents_reinitialized": reinitialized,
-            "filenames_normalized": normalized,
             "organization_id": organization_id
         }
         
