@@ -4380,6 +4380,95 @@ async def start_worker(background_tasks: BackgroundTasks):
     }
 
 
+@app.get("/api/storage/diagnostic")
+async def storage_diagnostic(organization_id: Optional[str] = None, limit: int = 10):
+    """
+    Diagnostic du Supabase Storage : vérifie si les fichiers existent réellement.
+    """
+    try:
+        result = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "bucket": "documents",
+            "files_checked": [],
+            "summary": {}
+        }
+        
+        # 1. Lister les fichiers dans le bucket
+        try:
+            # Lister tous les dossiers (organizations)
+            folders = supabase.storage.from_("documents").list()
+            result["bucket_folders"] = [f["name"] for f in folders if f.get("name")]
+            result["bucket_exists"] = True
+        except Exception as e:
+            result["bucket_exists"] = False
+            result["bucket_error"] = str(e)
+            return result
+        
+        # 2. Si organization_id fourni, lister ses fichiers
+        if organization_id:
+            try:
+                files_in_storage = supabase.storage.from_("documents").list(organization_id)
+                result["files_in_storage"] = [f["name"] for f in files_in_storage if f.get("name")]
+                result["storage_file_count"] = len(result["files_in_storage"])
+            except Exception as e:
+                result["storage_list_error"] = str(e)
+        
+        # 3. Vérifier quelques documents de la DB
+        query = supabase.table("documents").select("id, filename, file_path")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        docs = query.limit(limit).execute().data or []
+        
+        found = 0
+        not_found = 0
+        
+        for doc in docs:
+            file_path = doc.get("file_path")
+            check = {
+                "filename": doc.get("filename"),
+                "file_path": file_path,
+                "exists": False,
+                "error": None
+            }
+            
+            if file_path:
+                try:
+                    # Essayer de télécharger (HEAD serait mieux mais pas supporté)
+                    # On télécharge juste 1 byte pour vérifier si le fichier existe
+                    supabase.storage.from_("documents").download(file_path)
+                    check["exists"] = True
+                    found += 1
+                except Exception as e:
+                    check["exists"] = False
+                    check["error"] = str(e)
+                    not_found += 1
+            else:
+                check["error"] = "Pas de file_path"
+                not_found += 1
+            
+            result["files_checked"].append(check)
+        
+        result["summary"] = {
+            "total_checked": len(docs),
+            "found_in_storage": found,
+            "not_found": not_found,
+            "issue": "Les fichiers n'existent pas dans Supabase Storage" if not_found > 0 else "OK"
+        }
+        
+        # 4. Recommandation
+        if not_found > 0:
+            result["recommendation"] = (
+                "Les fichiers référencés dans la DB n'existent pas dans le Storage. "
+                "Il faut ré-uploader les documents via l'interface d'administration. "
+                "Le chemin dans file_path ne correspond à aucun fichier réel."
+            )
+        
+        return result
+        
+    except Exception as e:
+        return {"error": str(e), "timestamp": datetime.now(timezone.utc).isoformat()}
+
+
 @app.post("/api/pipelines/rerun-all")
 async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Optional[str] = None):
     """
