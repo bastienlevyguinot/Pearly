@@ -648,36 +648,8 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
     
     print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
     return final_score
-            score -= 0.10
-            factors.append("Générique:-10%")
-            break
-    
-    # Pénalité si demande de clarification
-    clarification_phrases = ["quel régime", "quelle formule", "pouvez-vous me préciser", "quelle est votre"]
-    for phrase in clarification_phrases:
-        if phrase in response_lower:
-            score -= 0.05
-    
-    # ================================================================
-    # 7. PÉNALITÉ SANS PROFIL COMPLET
-    # ================================================================
-    # Sans profil, le score max est limité car on ne peut pas personnaliser
-    if not profile_provided:
-        score *= 0.7  # Réduction de 30% sans profil
-        factors.append("NoProfil:-30%")
-    
-    # ================================================================
-    # 8. PLAFONNEMENT SELON LE TYPE DE QUESTION
-    # ================================================================
-    if is_off_topic:
-        # Question hors sujet = max 50%
-        final_score = min(0.50, max(0.15, score))
-    else:
-        # Score normal entre 15% et 90% (pas 95%)
-        final_score = max(0.15, min(0.90, score))
-    
-    print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
-    return final_score
+
+
 
 
 def compute_quality_metrics(response: str, user_question: str, context: dict, profile_completeness: int) -> dict:
