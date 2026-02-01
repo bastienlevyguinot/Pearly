@@ -1616,32 +1616,35 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         
         # Enregistrer les messages dans session_logs
         now = datetime.now(timezone.utc).isoformat()
+        
+        # Message utilisateur
         try:
-            # Message utilisateur - sans log_type custom (contrainte CHECK)
             user_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "role": "user",
-                "content": request.user_message,
+                "content": request.user_message[:5000],  # Limiter la taille
                 "timestamp": now
             }
             result1 = supabase.table("session_logs").insert(user_log).execute()
-            print(f"[Session {session_id[:8]}] User log inserté: {len(result1.data) if result1.data else 0}")
-            
-            # Réponse du bot
+            print(f"[Session {session_id[:8]}] User log OK: {len(result1.data) if result1.data else 0}")
+        except Exception as e1:
+            print(f"[Session {session_id[:8]}] User log ERROR: {e1}")
+        
+        # Réponse du bot (insert séparé pour isoler les erreurs)
+        try:
             bot_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
                 "role": "assistant",
-                "content": llm_response,
-                "certitude_score": confidence_score,
+                "content": llm_response[:5000] if llm_response else "Erreur de génération",
+                "certitude_score": float(confidence_score) if confidence_score else None,
                 "timestamp": now
             }
             result2 = supabase.table("session_logs").insert(bot_log).execute()
-            print(f"[Session {session_id[:8]}] Bot log inserté: {len(result2.data) if result2.data else 0}")
-            
-        except Exception as log_err:
-            print(f"[Session {session_id[:8]}] ERREUR logs: {type(log_err).__name__}: {log_err}")
+            print(f"[Session {session_id[:8]}] Bot log OK: {len(result2.data) if result2.data else 0}")
+        except Exception as e2:
+            print(f"[Session {session_id[:8]}] Bot log ERROR: {e2}")
         
         print(f"[Session {session_id[:8]}] Messages: {current_messages} -> {current_messages + 2}, Profile: {profile_completeness}%")
     except Exception as e:
