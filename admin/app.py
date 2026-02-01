@@ -1633,18 +1633,20 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
         
         # Réponse du bot (insert séparé pour isoler les erreurs)
         try:
+            # Note: on utilise role=null et on met "assistant" dans metadata
+            # car certaines bases ont des contraintes sur role
             bot_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
-                "role": "assistant",
                 "content": llm_response[:5000] if llm_response else "Erreur de génération",
-                "certitude_score": float(confidence_score) if confidence_score else None,
-                "timestamp": now
+                "certitude_score": round(float(confidence_score), 4) if confidence_score else None,
+                "timestamp": now,
+                "metadata": {"role": "assistant", "profile_completeness": profile_completeness}
             }
             result2 = supabase.table("session_logs").insert(bot_log).execute()
             print(f"[Session {session_id[:8]}] Bot log OK: {len(result2.data) if result2.data else 0}")
         except Exception as e2:
-            print(f"[Session {session_id[:8]}] Bot log ERROR: {e2}")
+            print(f"[Session {session_id[:8]}] Bot log ERROR: {type(e2).__name__}: {str(e2)[:200]}")
         
         print(f"[Session {session_id[:8]}] Messages: {current_messages} -> {current_messages + 2}, Profile: {profile_completeness}%")
     except Exception as e:
