@@ -3735,6 +3735,106 @@ async def get_document_url(doc_id: str):
         raise HTTPException(status_code=404, detail=str(e))
 
 
+@app.delete("/api/documents/{doc_id}")
+async def delete_document(doc_id: str, delete_storage: bool = True):
+    """
+    Supprime un document de la base de données et optionnellement du storage S3.
+    Supprime aussi toutes les données associées (garanties, jobs, validations).
+    """
+    try:
+        # 1. Récupérer le document
+        doc_result = supabase.table("documents").select("*").eq("id", doc_id).single().execute()
+        if not doc_result.data:
+            raise HTTPException(status_code=404, detail="Document non trouvé")
+        
+        doc = doc_result.data
+        filename = doc.get("filename", "")
+        file_path = doc.get("file_path", "")
+        
+        deleted_data = {
+            "guarantees": 0,
+            "jobs": 0,
+            "validations": 0,
+            "storage_file": False
+        }
+        
+        # 2. Supprimer les garanties associées
+        try:
+            result = supabase.table("guarantees").delete().eq("document_id", doc_id).execute()
+            deleted_data["guarantees"] = len(result.data) if result.data else 0
+        except Exception as e:
+            print(f"[DELETE] Erreur suppression garanties: {e}")
+        
+        # 3. Supprimer les jobs de pipeline associés
+        try:
+            result = supabase.table("pipeline_jobs").delete().eq("document_id", doc_id).execute()
+            deleted_data["jobs"] = len(result.data) if result.data else 0
+        except Exception as e:
+            print(f"[DELETE] Erreur suppression jobs: {e}")
+        
+        # 4. Supprimer les validations humaines associées
+        try:
+            result = supabase.table("human_validations").delete().eq("document_id", doc_id).execute()
+            deleted_data["validations"] = len(result.data) if result.data else 0
+        except Exception as e:
+            print(f"[DELETE] Erreur suppression validations: {e}")
+        
+        # 5. Supprimer le fichier du storage S3 si demandé
+        if delete_storage and file_path:
+            try:
+                supabase.storage.from_("documents").remove([file_path])
+                deleted_data["storage_file"] = True
+                print(f"[DELETE] Fichier S3 supprimé: {file_path}")
+            except Exception as e:
+                print(f"[DELETE] Erreur suppression S3: {e}")
+        
+        # 6. Supprimer le document de la base
+        supabase.table("documents").delete().eq("id", doc_id).execute()
+        
+        print(f"[DELETE] Document supprimé: {filename} (ID: {doc_id})")
+        
+        return {
+            "success": True,
+            "message": f"Document '{filename}' supprimé avec succès",
+            "deleted": deleted_data
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.delete("/api/storage/files")
+async def delete_storage_file(file_path: str):
+    """
+    Supprime un fichier directement du storage S3 (sans toucher à la base de données).
+    Utilisé pour les fichiers non synchronisés comme .placeholder.
+    """
+    try:
+        if not file_path:
+            raise HTTPException(status_code=400, detail="file_path requis")
+        
+        # Vérifier si c'est un fichier protégé
+        if file_path.endswith(".placeholder"):
+            # Ne pas supprimer les placeholders (nécessaires pour la structure des dossiers)
+            return {"success": False, "message": "Les fichiers .placeholder ne peuvent pas être supprimés"}
+        
+        # Supprimer le fichier du storage
+        result = supabase.storage.from_("documents").remove([file_path])
+        
+        print(f"[DELETE S3] Fichier supprimé: {file_path}")
+        
+        return {
+            "success": True,
+            "message": f"Fichier '{file_path}' supprimé du storage",
+            "file_path": file_path
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # =============================================================================
 # ROUTES - KNOWLEDGE GRAPH
 # =============================================================================

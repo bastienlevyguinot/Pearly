@@ -239,6 +239,47 @@
         .badge-pending { background: #fff3cd; color: #856404; }
         .badge-running { background: #cce5ff; color: #004085; }
         .badge-error, .badge-failed { background: #f8d7da; color: #721c24; }
+        .badge-extracted { background: #d4edda; color: #155724; }
+        .badge-uploaded { background: #fff3cd; color: #856404; }
+        .badge-synced { background: #e2e3e5; color: #383d41; }
+        
+        /* Table styles améliorés */
+        .table-responsive {
+            scrollbar-width: thin;
+            scrollbar-color: #ccc #f8f9fa;
+        }
+        .table-responsive::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+        
+        .table-sm td, .table-sm th {
+            padding: 0.4rem 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .sticky-top {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+        }
+        
+        /* Btn group styles */
+        .btn-group-sm .btn {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.75rem;
+        }
+        
+        /* Truncated text */
+        .text-truncate-hover:hover {
+            white-space: normal;
+            word-break: break-all;
+        }
         
         /* Chat Container */
         .chat-container {
@@ -753,14 +794,19 @@
         <div id="section-documents" class="content-section">
             <div class="page-header">
                 <h1>📄 Documents & Storage S3</h1>
-                <button class="btn btn-outline-primary btn-refresh" onclick="scanStorage()">
-                    <i class="fas fa-search"></i> Scanner S3
-                </button>
+                <div>
+                    <button class="btn btn-outline-danger me-2" onclick="cleanupOrphans()" title="Nettoyer les documents orphelins">
+                        <i class="fas fa-broom"></i> Nettoyer orphelins
+                    </button>
+                    <button class="btn btn-outline-primary btn-refresh" onclick="scanStorage()">
+                        <i class="fas fa-search"></i> Scanner S3
+                    </button>
+                </div>
             </div>
             
             <div class="filter-bar">
                 <label><i class="fas fa-filter"></i> Organisation:</label>
-                <select class="form-select" id="docs-org-filter" onchange="loadDocuments()">
+                <select class="form-select" id="docs-org-filter" onchange="loadDocuments(); scanStorage();">
                     <option value="">Toutes</option>
                 </select>
             </div>
@@ -769,20 +815,23 @@
                 <!-- SCAN S3 -->
                 <div class="col-md-12 mb-4">
                     <div class="card border-primary">
-                        <div class="card-header bg-primary text-white">
-                            <i class="fas fa-cloud"></i> Fichiers dans Supabase Storage (S3)
-                            <span class="badge bg-light text-dark ms-2" id="s3-new-count">0 nouveaux</span>
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-cloud"></i> Fichiers dans Supabase Storage (S3)
+                                <span class="badge bg-light text-dark ms-2" id="s3-new-count">0 nouveaux</span>
+                                <span class="badge bg-secondary ms-1" id="s3-total-count">0 total</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-light" onclick="toggleS3Table()" id="s3-toggle-btn">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="card-body">
-                            <div class="alert alert-info mb-3">
+                        <div class="card-body" id="s3-card-body">
+                            <div class="alert alert-info mb-3 small">
                                 <i class="fas fa-info-circle"></i> 
-                                <strong>Comment ça marche:</strong>
-                                <ol class="mb-0 mt-2">
-                                    <li>Uploadez vos documents dans Supabase Storage (bucket "documents")</li>
-                                    <li>Cliquez sur "Scanner S3" pour détecter les nouveaux fichiers</li>
-                                    <li>Sélectionnez une organisation et cliquez sur "Synchroniser" pour chaque fichier</li>
-                                    <li>Un pipeline d'analyse sera automatiquement créé</li>
-                                </ol>
+                                <strong>Workflow:</strong>
+                                Upload S3 → Scanner → Synchroniser → Pipeline automatique
                             </div>
                             
                             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -797,20 +846,22 @@
                                 </button>
                             </div>
                             
-                            <table class="table table-sm" id="s3-files-table">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Fichier</th>
-                                        <th>Dossier</th>
-                                        <th>Taille</th>
-                                        <th>Statut</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td colspan="5" class="text-center text-muted">Cliquez sur "Scanner S3" pour voir les fichiers</td></tr>
-                                </tbody>
-                            </table>
+                            <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                <table class="table table-sm table-hover" id="s3-files-table">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th style="width: 40%;">Fichier</th>
+                                            <th style="width: 20%;">Dossier</th>
+                                            <th style="width: 10%;">Taille</th>
+                                            <th style="width: 10%;">Statut</th>
+                                            <th style="width: 20%;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td colspan="5" class="text-center text-muted">Cliquez sur "Scanner S3" pour voir les fichiers</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -866,20 +917,29 @@
                 <!-- LISTE DES DOCUMENTS -->
                 <div class="col-md-8">
                     <div class="card">
-                        <div class="card-header">📋 Documents enregistrés</div>
-                        <div class="card-body">
-                            <table class="table" id="docs-table">
-                                <thead>
-                                    <tr>
-                                        <th>Fichier</th>
-                                        <th>Type</th>
-                                        <th>Organisation</th>
-                                        <th>Statut</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>📋 Documents enregistrés <span class="badge bg-primary ms-2" id="docs-count">0</span></span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="loadDocuments()" title="Rafraîchir">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                                <table class="table table-sm table-hover mb-0" id="docs-table">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th style="width: 35%;">Fichier</th>
+                                            <th style="width: 15%;">Type</th>
+                                            <th style="width: 15%;">Organisation</th>
+                                            <th style="width: 10%;">Statut</th>
+                                            <th style="width: 25%;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2161,26 +2221,60 @@
                 const res = await fetch(url);
                 const data = await res.json();
                 
+                const docs = data.documents || [];
+                document.getElementById('docs-count').textContent = docs.length;
+                
                 const tbody = document.querySelector('#docs-table tbody');
-                if ((data.documents || []).length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Aucun document enregistré</td></tr>';
+                if (docs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Aucun document enregistré</td></tr>';
                 } else {
-                    tbody.innerHTML = (data.documents || []).map(d => `
-                        <tr>
-                            <td><i class="fas fa-file-pdf text-danger"></i> ${d.filename}</td>
-                            <td>${d.document_type || '-'}</td>
-                            <td>${d.organization_name || '-'}</td>
-                            <td><span class="badge badge-status badge-${d.status}">${d.status}</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary" onclick="downloadDocument('${d.id}')">
-                                    <i class="fas fa-download"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-success" onclick="runPipelineForDocument('${d.id}')" title="Lancer analyse">
-                                    <i class="fas fa-play"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    `).join('');
+                    tbody.innerHTML = docs.map(d => {
+                        const statusClass = d.status === 'extracted' ? 'bg-success' : 
+                                           d.status === 'uploaded' ? 'bg-warning' : 
+                                           d.status === 'error' ? 'bg-danger' : 'bg-secondary';
+                        const typeLabels = {
+                            tableau_garanties: '📊 Tableau',
+                            bareme: '💰 Barème', 
+                            conditions_generales: '📜 CG',
+                            notice_information: '📋 Notice',
+                            annexe_conditions_generales: '📎 Annexe CG',
+                            autres: '📄 Autres',
+                            autre: '📄 Autre'
+                        };
+                        const typeLabel = typeLabels[d.document_type] || d.document_type || '-';
+                        // Tronquer le nom si trop long
+                        const shortName = d.filename && d.filename.length > 40 
+                            ? d.filename.substring(0, 37) + '...' 
+                            : d.filename;
+                        
+                        return `
+                            <tr>
+                                <td title="${d.filename}">
+                                    <i class="fas fa-file-pdf text-danger me-1"></i>
+                                    <small>${shortName}</small>
+                                </td>
+                                <td><small class="badge bg-light text-dark">${typeLabel}</small></td>
+                                <td><small>${d.organization_name || '-'}</small></td>
+                                <td><span class="badge ${statusClass}">${d.status}</span></td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" onclick="downloadDocument('${d.id}')" title="Télécharger">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-outline-success" onclick="runPipelineForDocument('${d.id}')" title="Lancer analyse">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="btn btn-outline-info" onclick="viewDocumentDetails('${d.id}')" title="Voir détails">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger" onclick="deleteDocument('${d.id}', '${d.filename.replace(/'/g, "\\'")}')" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
                 }
                 
             } catch(e) {
@@ -2188,9 +2282,87 @@
             }
         }
         
+        async function deleteDocument(docId, filename) {
+            if (!confirm(`⚠️ Supprimer le document "${filename}" ?\n\nCela supprimera aussi:\n- Les garanties extraites\n- Les jobs de pipeline\n- Le fichier du storage S3`)) {
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE}/documents/${docId}?delete_storage=true`, {
+                    method: 'DELETE'
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    alert(`✅ ${data.message}\n\n📊 Supprimé:\n- ${data.deleted.guarantees} garanties\n- ${data.deleted.jobs} jobs\n- Fichier S3: ${data.deleted.storage_file ? 'Oui' : 'Non'}`);
+                    loadDocuments();
+                    scanStorage();
+                    loadPipelines();
+                } else {
+                    const err = await res.json();
+                    alert('❌ Erreur: ' + (err.detail || 'Erreur inconnue'));
+                }
+            } catch(e) {
+                alert('❌ Erreur: ' + e.message);
+            }
+        }
+        
+        async function viewDocumentDetails(docId) {
+            // Pour l'instant, on pourrait ouvrir un modal avec les détails
+            // Simplifié: on ouvre le lien de téléchargement
+            try {
+                const res = await fetch(`${API_BASE}/documents/${docId}/download`);
+                const data = await res.json();
+                if (data.url) {
+                    window.open(data.url, '_blank');
+                }
+            } catch(e) {
+                alert('Erreur: ' + e.message);
+            }
+        }
+        
+        async function cleanupOrphans() {
+            const orgFilter = document.getElementById('docs-org-filter').value;
+            if (!orgFilter) {
+                alert('⚠️ Veuillez sélectionner une organisation');
+                return;
+            }
+            
+            if (!confirm('🧹 Nettoyer les documents orphelins ?\n\nCela supprimera les documents présents en base mais absents du Storage S3.')) {
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE}/storage/cleanup-orphans?organization_id=${orgFilter}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert(`✅ Nettoyage terminé\n\n📊 Supprimé:\n- ${data.deleted_documents} documents\n- ${data.deleted_guarantees} garanties\n- ${data.deleted_jobs} jobs`);
+                    loadDocuments();
+                    loadPipelines();
+                } else {
+                    alert(data.message || 'Aucun orphelin trouvé');
+                }
+            } catch(e) {
+                alert('❌ Erreur: ' + e.message);
+            }
+        }
+        
         // =====================================================================
         // SCAN S3 STORAGE
         // =====================================================================
+        let s3TableVisible = true;
+        
+        function toggleS3Table() {
+            const cardBody = document.getElementById('s3-card-body');
+            const btn = document.getElementById('s3-toggle-btn');
+            s3TableVisible = !s3TableVisible;
+            cardBody.style.display = s3TableVisible ? 'block' : 'none';
+            btn.innerHTML = s3TableVisible ? '<i class="fas fa-chevron-up"></i>' : '<i class="fas fa-chevron-down"></i>';
+        }
+        
         async function scanStorage() {
             const tbody = document.querySelector('#s3-files-table tbody');
             tbody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> Scan en cours...</td></tr>';
@@ -2199,34 +2371,73 @@
                 const res = await fetch(`${API_BASE}/storage/scan`);
                 const data = await res.json();
                 
+                const files = data.storage_files || [];
                 const newCount = data.total_new || 0;
+                const totalCount = files.length;
+                
                 document.getElementById('s3-new-count').textContent = `${newCount} nouveau${newCount > 1 ? 'x' : ''}`;
+                document.getElementById('s3-total-count').textContent = `${totalCount} total`;
                 
                 // Activer le bouton sync all si des nouveaux fichiers
                 document.getElementById('sync-all-btn').disabled = newCount === 0;
                 
-                if ((data.storage_files || []).length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Aucun fichier dans le Storage S3. Uploadez des fichiers via Supabase Dashboard.</td></tr>';
+                if (files.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Aucun fichier dans le Storage S3. Uploadez des fichiers via Supabase Dashboard.</td></tr>';
                     return;
                 }
                 
-                tbody.innerHTML = (data.storage_files || []).map(f => {
+                // Filtrer les fichiers selon l'organisation sélectionnée
+                const orgFilter = document.getElementById('docs-org-filter').value;
+                const filteredFiles = orgFilter 
+                    ? files.filter(f => f.folder === orgFilter || f.path?.startsWith(orgFilter))
+                    : files;
+                
+                tbody.innerHTML = filteredFiles.map(f => {
                     const isNew = f.status === 'new';
-                    const statusBadge = isNew 
-                        ? '<span class="badge bg-success">Nouveau</span>'
-                        : `<span class="badge badge-status badge-${f.status}">${f.status || 'synced'}</span>`;
+                    const isPlaceholder = f.name === '.placeholder';
+                    const statusClass = isNew ? 'bg-success' : 
+                                       f.status === 'extracted' ? 'bg-primary' : 
+                                       f.status === 'uploaded' ? 'bg-warning' : 'bg-secondary';
+                    const statusBadge = `<span class="badge ${statusClass}">${isNew ? 'Nouveau' : f.status || 'synced'}</span>`;
                     
-                    const syncBtn = isNew 
-                        ? `<button class="btn btn-sm btn-success" onclick="syncFile('${f.path}')"><i class="fas fa-sync"></i> Sync</button>`
-                        : `<span class="text-muted">Déjà synchronisé</span>`;
+                    // Tronquer le nom de fichier si trop long
+                    const shortName = f.name.length > 50 ? f.name.substring(0, 47) + '...' : f.name;
+                    
+                    let actions = '';
+                    if (isPlaceholder) {
+                        actions = '<small class="text-muted">Fichier système</small>';
+                    } else if (isNew) {
+                        actions = `
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-success" onclick="syncFile('${f.path}')" title="Synchroniser">
+                                    <i class="fas fa-sync"></i>
+                                </button>
+                                <button class="btn btn-outline-danger" onclick="deleteS3File('${f.path}', '${f.name.replace(/'/g, "\\'")}')" title="Supprimer du S3">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        actions = `
+                            <div class="btn-group btn-group-sm">
+                                <span class="btn btn-sm btn-outline-secondary disabled"><i class="fas fa-check"></i> Sync</span>
+                                <button class="btn btn-outline-danger" onclick="deleteS3File('${f.path}', '${f.name.replace(/'/g, "\\'")}')" title="Supprimer du S3">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
                     
                     return `
-                        <tr class="${isNew ? 'table-success' : ''}">
-                            <td><i class="fas fa-file"></i> ${f.name}</td>
-                            <td><code>${f.folder || '/'}</code></td>
-                            <td>${f.size ? (f.size / 1024).toFixed(1) + ' KB' : '-'}</td>
+                        <tr class="${isNew ? 'table-success' : ''} ${isPlaceholder ? 'text-muted' : ''}">
+                            <td title="${f.name}">
+                                <i class="fas fa-file${f.name.endsWith('.pdf') ? '-pdf text-danger' : ''}"></i>
+                                <small>${shortName}</small>
+                            </td>
+                            <td><code class="small">${f.folder || '/'}</code></td>
+                            <td><small>${f.size ? (f.size / 1024).toFixed(1) + ' KB' : '-'}</small></td>
                             <td>${statusBadge}</td>
-                            <td>${syncBtn}</td>
+                            <td>${actions}</td>
                         </tr>
                     `;
                 }).join('');
@@ -2234,6 +2445,29 @@
             } catch(e) {
                 console.error('Error scanning storage:', e);
                 tbody.innerHTML = `<tr><td colspan="5" class="text-danger">Erreur: ${e.message}</td></tr>`;
+            }
+        }
+        
+        async function deleteS3File(filePath, filename) {
+            if (!confirm(`⚠️ Supprimer le fichier "${filename}" du Storage S3 ?\n\n⚡ Attention: Si ce fichier est synchronisé, le document en base restera mais deviendra orphelin.`)) {
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE}/storage/files?file_path=${encodeURIComponent(filePath)}`, {
+                    method: 'DELETE'
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    alert(`✅ ${data.message}`);
+                    scanStorage();
+                } else {
+                    const err = await res.json();
+                    alert('❌ Erreur: ' + (err.detail || err.message || 'Erreur inconnue'));
+                }
+            } catch(e) {
+                alert('❌ Erreur: ' + e.message);
             }
         }
         
