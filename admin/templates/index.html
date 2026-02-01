@@ -2524,37 +2524,93 @@
                     `<span class="badge bg-secondary me-1">${t}</span>`
                 ).join('');
                 
+                // Couleurs par type de nœud
+                const getNodeStyle = (group) => {
+                    switch(group) {
+                        case 'organization': return { color: '#FF6B6B', shape: 'diamond', size: 35 };
+                        case 'document': return { color: '#4ECDC4', shape: 'box', size: 20 };
+                        case 'category': return { color: '#45B7D1', shape: 'ellipse', size: 25 };
+                        case 'guarantee': return { color: '#95D5B2', shape: 'dot', size: 15 };
+                        default: return { color: '#95A5A6', shape: 'dot', size: 15 };
+                    }
+                };
+                
                 // Draw graph
                 const container = document.getElementById('kg-graph');
                 const graphData = {
-                    nodes: new vis.DataSet(data.nodes?.map(n => ({
-                        id: n.id,
-                        label: n.label,
-                        group: n.group,
-                        title: n.title
-                    })) || []),
+                    nodes: new vis.DataSet(data.nodes?.map(n => {
+                        const style = getNodeStyle(n.group);
+                        // Tronquer le label pour lisibilité
+                        let shortLabel = n.label || '';
+                        if (shortLabel.length > 25) shortLabel = shortLabel.substring(0, 22) + '...';
+                        return {
+                            id: n.id,
+                            label: shortLabel,
+                            group: n.group,
+                            title: `<b>${n.label}</b><br/>${n.title || ''}`,
+                            color: { background: style.color, border: style.color },
+                            shape: style.shape,
+                            size: style.size,
+                            font: { size: 10, color: '#333' }
+                        };
+                    }) || []),
                     edges: new vis.DataSet(data.edges?.map(e => ({
                         from: e.from,
                         to: e.to,
-                        label: e.label,
-                        arrows: 'to'
+                        label: '',  // Pas de label sur les edges pour plus de clarté
+                        title: e.label,  // Label visible au survol
+                        arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+                        color: { color: '#ccc', highlight: '#FF6B6B' },
+                        width: 1,
+                        smooth: { type: 'continuous' }
                     })) || [])
                 };
                 
                 const options = {
-                    nodes: { shape: 'dot', size: 20, font: { size: 12 } },
-                    edges: { font: { size: 10, align: 'middle' }, arrows: 'to' },
-                    physics: { stabilization: { iterations: 100 } },
-                    groups: {
-                        garantie: { color: '#4CAF50' },
-                        produit: { color: '#2196F3' },
-                        condition: { color: '#FF9800' },
-                        beneficiaire: { color: '#9C27B0' }
+                    nodes: { 
+                        borderWidth: 2,
+                        shadow: true,
+                        font: { size: 10, face: 'Arial' }
+                    },
+                    edges: { 
+                        font: { size: 8 },
+                        smooth: { type: 'continuous', roundness: 0.3 }
+                    },
+                    physics: { 
+                        enabled: true,
+                        solver: 'forceAtlas2Based',
+                        forceAtlas2Based: {
+                            gravitationalConstant: -50,
+                            centralGravity: 0.01,
+                            springLength: 150,
+                            springConstant: 0.08,
+                            damping: 0.4
+                        },
+                        stabilization: { 
+                            enabled: true, 
+                            iterations: 200,
+                            fit: true
+                        }
+                    },
+                    interaction: {
+                        hover: true,
+                        tooltipDelay: 100,
+                        zoomView: true,
+                        dragView: true,
+                        dragNodes: true
+                    },
+                    layout: {
+                        improvedLayout: true
                     }
                 };
                 
                 if (kgNetwork) kgNetwork.destroy();
                 kgNetwork = new vis.Network(container, graphData, options);
+                
+                // Stabiliser puis figer
+                kgNetwork.on('stabilizationIterationsDone', function() {
+                    kgNetwork.setOptions({ physics: { enabled: false } });
+                });
                 
             } catch(e) {
                 console.error('Error loading KG:', e);

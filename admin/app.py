@@ -208,86 +208,10 @@ DEFAULT_DT_TREE = {
 # =============================================================================
 # HELPERS
 # =============================================================================
-
-def normalize_filename(filename: str) -> str:
-    """
-    Normalise un nom de fichier en remplaçant les accents et caractères spéciaux.
-    
-    Exemples:
-        "Régime d'adhésion_Prévoyance.pdf" -> "Regime_d_adhesion_Prevoyance.pdf"
-        "Barème_CCN 52_PREV SANTÉ.txt" -> "Bareme_CCN_52_PREV_SANTE.txt"
-    """
-    if not filename:
-        return filename
-    
-    # Séparer l'extension du nom
-    name, ext = os.path.splitext(filename)
-    
-    # Normaliser les caractères Unicode (NFD = décomposition)
-    # puis enlever les caractères diacritiques (accents)
-    normalized = unicodedata.normalize('NFD', name)
-    without_accents = ''.join(
-        char for char in normalized 
-        if unicodedata.category(char) != 'Mn'  # Mn = Mark, Nonspacing (accents)
-    )
-    
-    # Remplacer les caractères spéciaux problématiques
-    replacements = {
-        "'": "_",
-        "'": "_",
-        " ": "_",
-        "(": "_",
-        ")": "_",
-        "[": "_",
-        "]": "_",
-        "&": "_et_",
-        "+": "_plus_",
-        "/": "_",
-        "\\": "_",
-        ":": "_",
-        ";": "_",
-        ",": "_",
-        "!": "",
-        "?": "",
-        '"': "",
-        "«": "",
-        "»": "",
-        "–": "-",
-        "—": "-",
-    }
-    
-    result = without_accents
-    for old, new in replacements.items():
-        result = result.replace(old, new)
-    
-    # Supprimer les underscores multiples et les espaces
-    result = re.sub(r'_+', '_', result)
-    result = re.sub(r'\s+', '_', result)
-    
-    # Supprimer les underscores en début et fin
-    result = result.strip('_')
-    
-    # Ne garder que les caractères alphanumériques, underscores et tirets
-    result = re.sub(r'[^a-zA-Z0-9_\-]', '', result)
-    
-    return result + ext.lower()
-
-
-def normalize_filepath(filepath: str) -> str:
-    """
-    Normalise un chemin complet de fichier en normalisant chaque partie.
-    """
-    parts = filepath.split('/')
-    normalized_parts = []
-    
-    for i, part in enumerate(parts):
-        if i == len(parts) - 1:  # Dernier élément = nom du fichier
-            normalized_parts.append(normalize_filename(part))
-        else:
-            # Normaliser aussi les dossiers
-            normalized_parts.append(normalize_filename(part).rstrip('_'))
-    
-    return '/'.join(normalized_parts)
+# NOTE: Les fonctions normalize_filename et normalize_filepath ont été supprimées
+# car elles causaient des problèmes de désynchronisation entre la DB et Supabase Storage.
+# Les noms de fichiers doivent rester identiques entre DB et Storage.
+# =============================================================================
 
 
 def get_kg_context(organization_id: str) -> str:
@@ -2437,8 +2361,11 @@ async def rebuild_organization_kg(organization_id: str):
         }).execute()
         edges_created += 1
     
-    # 5b. Créer des relations entre documents (amélioré)
+    # 5b. Créer des relations entre documents - UNIQUEMENT les plus pertinentes
+    # On limite aux relations structurelles (types complémentaires) pour éviter le bruit
     doc_ids = list(doc_nodes.keys())
+    created_relations = set()  # Pour éviter les doublons
+    
     for i, doc_id1 in enumerate(doc_ids):
         for doc_id2 in doc_ids[i+1:]:
             doc1 = doc_nodes[doc_id1]
@@ -2447,71 +2374,36 @@ async def rebuild_organization_kg(organization_id: str):
             relation = None
             properties = {}
             
-            # Critère 1: Même produit (si product_name existe)
-            if doc1.get('product_name') and doc2.get('product_name'):
-                words1 = set(doc1['product_name'].lower().split())
-                words2 = set(doc2['product_name'].lower().split())
-                common = words1 & words2
-                if len(common) >= 2:
-                    relation = "same_product"
-                    properties["common_words"] = list(common)
+            # UNIQUEMENT les types de documents complémentaires (relation structurelle)
+            complementary_types = {
+                ('conditions_generales', 'notice_information'): 'explains',
+                ('notice_information', 'conditions_generales'): 'summarizes',
+                ('conditions_generales', 'tableau_garanties'): 'detailed_by',
+                ('tableau_garanties', 'conditions_generales'): 'details',
+                ('bareme', 'tableau_garanties'): 'pricing_for',
+                ('tableau_garanties', 'bareme'): 'priced_by',
+            }
             
-            # Critère 2: Même convention collective
-            if not relation and doc1.get('convention') and doc2.get('convention'):
-                if doc1['convention'].lower() == doc2['convention'].lower():
-                    relation = "same_convention"
-                    properties["convention"] = doc1['convention']
+            type_pair = (doc1.get('document_type', ''), doc2.get('document_type', ''))
+            if type_pair in complementary_types:
+                relation = complementary_types[type_pair]
+                properties["document_types"] = list(type_pair)
             
-            # Critère 3: Types de documents complémentaires
-            if not relation:
-                complementary_types = {
-                    ('conditions_generales', 'notice_information'): 'explains',
-                    ('notice_information', 'conditions_generales'): 'summarizes',
-                    ('conditions_generales', 'tableau_garanties'): 'detailed_by',
-                    ('tableau_garanties', 'conditions_generales'): 'details',
-                    ('notice_information', 'tableau_garanties'): 'complemented_by',
-                    ('tableau_garanties', 'notice_information'): 'complements',
-                    ('bareme', 'conditions_generales'): 'pricing_for',
-                    ('conditions_generales', 'bareme'): 'priced_by',
-                    ('bareme', 'tableau_garanties'): 'pricing_for',
-                    ('tableau_garanties', 'bareme'): 'priced_by',
-                }
-                type_pair = (doc1.get('document_type', ''), doc2.get('document_type', ''))
-                if type_pair in complementary_types:
-                    relation = complementary_types[type_pair]
-                    properties["document_types"] = list(type_pair)
-            
-            # Critère 4: Similarité dans le nom de fichier
-            if not relation:
-                filename1 = doc1.get('label', '').lower()
-                filename2 = doc2.get('label', '').lower()
-                # Extraire les mots significatifs (> 3 caractères)
-                words1 = set(w for w in re.split(r'[_\-\s\.]+', filename1) if len(w) > 3)
-                words2 = set(w for w in re.split(r'[_\-\s\.]+', filename2) if len(w) > 3)
-                common = words1 & words2
-                # Ignorer les mots génériques
-                generic_words = {'2020', '2021', '2022', '2023', '2024', '2025', 'ccn', 'prev', 'sante', 'ref', 'bareme', 'ccpma', 'oda', 'regime'}
-                meaningful_common = common - generic_words
-                if len(meaningful_common) >= 1:
-                    relation = "related_filename"
-                    properties["common_words"] = list(meaningful_common)
-            
-            # Note: On ne crée PAS de relation "same_type" automatique 
-            # car cela génère trop de relations (O(n²)) pour peu de valeur ajoutée.
-            # Les documents de même type sont déjà liés via leurs garanties communes.
-            
-            # Créer l'edge si une relation a été trouvée
+            # Créer l'edge si une relation structurelle a été trouvée
             if relation:
-                supabase.table("kg_edges").insert({
-                    "organization_id": organization_id,
-                    "source_node_id": doc1['node_id'],
-                    "target_node_id": doc2['node_id'],
-                    "relation_type": relation,
-                    "properties": json.dumps(properties),
-                    "created_at": datetime.now(timezone.utc).isoformat()
-                }).execute()
-                edges_created += 1
-                print(f"[KG] Created relation {relation} between {doc1['node_id']} and {doc2['node_id']}")
+                # Éviter les doublons
+                edge_key = f"{doc1['node_id']}-{doc2['node_id']}-{relation}"
+                if edge_key not in created_relations:
+                    supabase.table("kg_edges").insert({
+                        "organization_id": organization_id,
+                        "source_node_id": doc1['node_id'],
+                        "target_node_id": doc2['node_id'],
+                        "relation_type": relation,
+                        "properties": json.dumps(properties),
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }).execute()
+                    edges_created += 1
+                    created_relations.add(edge_key)
     
     # 6. Créer les nœuds garanties groupés par type
     coverage_types = {}
@@ -4123,42 +4015,73 @@ async def run_pipeline_internal(job_id: str):
     # Marquer progression - 50%
     supabase.table("pipeline_jobs").update({"progress_percent": 50}).eq("id", job_id).execute()
     
-    # Analyser avec LLM pour extraire les garanties (si LLM disponible)
+    # =========================================================================
+    # ÉTAPE 2: Analyser avec LLM pour extraire les garanties
+    # TOUJOURS analyser, même si le texte était déjà extrait
+    # =========================================================================
     if LLM_AVAILABLE and LLM_MODEL:
+        print(f"[WORKER] Analyse LLM du document {filename}...")
         try:
-            # Utiliser le texte fraîchement extrait, pas celui en DB qui pourrait être vide
-            text_to_analyze = extracted_text[:15000] if extracted_text else doc.get("extracted_text", "")[:15000]
-            result = await asyncio.to_thread(analyze_document_with_llm, text_to_analyze, filename)
+            # Utiliser le texte extrait (fraîchement ou existant)
+            text_to_analyze = extracted_text if extracted_text else doc.get("extracted_text", "")
             
-            # Sauvegarder les garanties
-            guarantees_saved = 0
-            for g in result.get("guarantees", []):
-                try:
-                    # Construire la description complète
-                    description_parts = []
-                    if g.get("description"):
-                        description_parts.append(str(g["description"]))
-                    if g.get("beneficiaries"):
-                        description_parts.append(f"Bénéficiaires: {g['beneficiaries']}")
-                    if g.get("conditions"):
-                        description_parts.append(f"Conditions: {g['conditions']}")
-                    description = " | ".join(description_parts)[:5000] if description_parts else None
-                    
-                    # Nettoyer les données pour correspondre au schéma de la table
-                    guarantee_data = {
-                        "document_id": document_id,
-                        "organization_id": organization_id,
-                        "name": str(g.get("name", "Garantie"))[:255],
-                        "coverage_type": str(g.get("coverage_type", "autre"))[:50],
-                        "amount": str(g.get("base_amount", g.get("amount", "")))[:255],  # Utiliser 'amount' pas 'base_amount'
-                        "description": description,
-                        "waiting_period": str(g.get("waiting_period", ""))[:100] if g.get("waiting_period") else None,
-                        "created_at": datetime.now(timezone.utc).isoformat()
-                    }
-                    supabase.table("guarantees").insert(guarantee_data).execute()
-                    guarantees_saved += 1
-                except Exception as ge:
-                    print(f"[WORKER] Erreur insertion garantie: {ge}")
+            if not text_to_analyze or len(text_to_analyze) < 100:
+                print(f"[WORKER] Texte trop court pour analyse LLM ({len(text_to_analyze or '')} chars)")
+            else:
+                # Limiter à 30k caractères pour le modèle Pro
+                text_to_analyze = text_to_analyze[:30000]
+                print(f"[WORKER] Envoi de {len(text_to_analyze)} caractères au LLM...")
+                
+                result = await asyncio.to_thread(analyze_document_with_llm, text_to_analyze, filename)
+                
+                # Sauvegarder les métadonnées du document
+                metadata = result.get("metadata", {})
+                if metadata:
+                    update_data = {"updated_at": datetime.now(timezone.utc).isoformat()}
+                    if metadata.get("document_type"):
+                        update_data["document_type"] = metadata["document_type"]
+                    if metadata.get("product_name"):
+                        update_data["product_name"] = metadata["product_name"][:255]
+                    if metadata.get("convention_collective"):
+                        update_data["convention_collective"] = metadata["convention_collective"][:100]
+                    supabase.table("documents").update(update_data).eq("id", document_id).execute()
+                    print(f"[WORKER] Métadonnées mises à jour: {update_data}")
+                
+                # Sauvegarder l'analyse complète
+                supabase.table("documents").update({
+                    "analysis": json.dumps(result, ensure_ascii=False)[:50000],
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }).eq("id", document_id).execute()
+                
+                # Sauvegarder les garanties
+                guarantees_saved = 0
+                for g in result.get("guarantees", []):
+                    try:
+                        # Construire la description complète
+                        description_parts = []
+                        if g.get("description"):
+                            description_parts.append(str(g["description"]))
+                        if g.get("beneficiaries"):
+                            description_parts.append(f"Bénéficiaires: {g['beneficiaries']}")
+                        if g.get("conditions"):
+                            description_parts.append(f"Conditions: {g['conditions']}")
+                        description = " | ".join(description_parts)[:5000] if description_parts else None
+                        
+                        # Nettoyer les données pour correspondre au schéma de la table
+                        guarantee_data = {
+                            "document_id": document_id,
+                            "organization_id": organization_id,
+                            "name": str(g.get("name", "Garantie"))[:255],
+                            "coverage_type": str(g.get("coverage_type", "autre"))[:50],
+                            "amount": str(g.get("base_amount", g.get("amount", "")))[:255],  # Utiliser 'amount' pas 'base_amount'
+                            "description": description,
+                            "waiting_period": str(g.get("waiting_period", ""))[:100] if g.get("waiting_period") else None,
+                            "created_at": datetime.now(timezone.utc).isoformat()
+                        }
+                        supabase.table("guarantees").insert(guarantee_data).execute()
+                        guarantees_saved += 1
+                    except Exception as ge:
+                        print(f"[WORKER] Erreur insertion garantie: {ge}")
             
             print(f"[WORKER] {guarantees_saved} garanties sauvegardées sur {len(result.get('guarantees', []))}")
             supabase.table("pipeline_jobs").update({"progress_percent": 75}).eq("id", job_id).execute()
@@ -4629,8 +4552,230 @@ async def rerun_all_jobs(background_tasks: BackgroundTasks, organization_id: Opt
 
 
 # =============================================================================
+# ROUTES - NETTOYAGE ET RÉINITIALISATION
+# =============================================================================
+
+@app.post("/api/organization/{organization_id}/cleanup-all")
+async def cleanup_organization_data(organization_id: str, keep_documents: bool = False):
+    """
+    Nettoie TOUTES les données d'une organisation pour un fresh start.
+    
+    Args:
+        organization_id: ID de l'organisation à nettoyer
+        keep_documents: Si True, garde les documents mais supprime garanties/KG/DT
+        
+    Ordre de suppression important pour les contraintes FK.
+    """
+    try:
+        print(f"[CLEANUP] Starting full cleanup for org {organization_id[:8]}...")
+        stats = {}
+        
+        # 1. Supprimer les validations humaines
+        try:
+            result = supabase.table("human_validations").delete().eq("organization_id", organization_id).execute()
+            stats["human_validations"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["human_validations"] = f"error: {e}"
+        
+        # 2. Supprimer les garanties
+        try:
+            result = supabase.table("guarantees").delete().eq("organization_id", organization_id).execute()
+            stats["guarantees"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["guarantees"] = f"error: {e}"
+        
+        # 3. Supprimer les edges KG (avant les nodes)
+        try:
+            result = supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
+            stats["kg_edges"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["kg_edges"] = f"error: {e}"
+        
+        # 4. Supprimer les nodes KG
+        try:
+            result = supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
+            stats["kg_nodes"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["kg_nodes"] = f"error: {e}"
+        
+        # 5. Supprimer les nodes DT
+        try:
+            result = supabase.table("decision_tree_nodes").delete().eq("organization_id", organization_id).execute()
+            stats["dt_nodes"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["dt_nodes"] = f"error: {e}"
+        
+        # 6. Supprimer les pipeline jobs
+        try:
+            result = supabase.table("pipeline_jobs").delete().eq("organization_id", organization_id).execute()
+            stats["pipeline_jobs"] = len(result.data) if result.data else 0
+        except Exception as e:
+            stats["pipeline_jobs"] = f"error: {e}"
+        
+        # 7. Supprimer les documents et fichiers Storage (si demandé)
+        if not keep_documents:
+            try:
+                # Récupérer les chemins des fichiers
+                docs = supabase.table("documents").select("file_path").eq("organization_id", organization_id).execute()
+                file_paths = [d["file_path"] for d in (docs.data or []) if d.get("file_path")]
+                
+                # Supprimer les fichiers du Storage
+                storage_deleted = 0
+                for path in file_paths:
+                    try:
+                        supabase.storage.from_("documents").remove([path])
+                        storage_deleted += 1
+                    except:
+                        pass
+                stats["storage_files"] = storage_deleted
+                
+                # Supprimer les documents en DB
+                result = supabase.table("documents").delete().eq("organization_id", organization_id).execute()
+                stats["documents"] = len(result.data) if result.data else 0
+            except Exception as e:
+                stats["documents"] = f"error: {e}"
+        else:
+            # Reset extracted_text et analysis pour forcer la ré-extraction
+            try:
+                result = supabase.table("documents").update({
+                    "extracted_text": None,
+                    "analysis": None,
+                    "document_type": None,
+                    "product_name": None
+                }).eq("organization_id", organization_id).execute()
+                stats["documents_reset"] = len(result.data) if result.data else 0
+            except Exception as e:
+                stats["documents_reset"] = f"error: {e}"
+        
+        print(f"[CLEANUP] Completed: {stats}")
+        
+        return {
+            "success": True,
+            "message": "Nettoyage complet terminé" if not keep_documents else "Nettoyage terminé (documents conservés)",
+            "deleted": stats,
+            "next_step": "Vous pouvez maintenant réimporter vos documents" if not keep_documents else "Utilisez /api/pipelines/rerun-all pour relancer l'analyse"
+        }
+        
+    except Exception as e:
+        print(f"[CLEANUP] Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/organization/{organization_id}/reprocess-all")
+async def reprocess_all_documents(organization_id: str, background_tasks: BackgroundTasks):
+    """
+    Relance le traitement complet de tous les documents d'une organisation.
+    
+    Étapes:
+    1. Reset les documents (extracted_text, analysis)
+    2. Supprime les garanties, KG, DT existants
+    3. Crée de nouveaux jobs de pipeline
+    4. Lance le traitement en arrière-plan
+    """
+    try:
+        # 1. Compter les documents
+        docs = supabase.table("documents").select("id, filename").eq("organization_id", organization_id).execute()
+        doc_count = len(docs.data or [])
+        
+        if doc_count == 0:
+            return {"success": False, "error": "Aucun document trouvé pour cette organisation"}
+        
+        # 2. Cleanup des données existantes (garder les documents)
+        print(f"[REPROCESS] Cleaning up existing data...")
+        
+        # Supprimer les anciennes garanties
+        supabase.table("guarantees").delete().eq("organization_id", organization_id).execute()
+        
+        # Supprimer KG
+        supabase.table("kg_edges").delete().eq("organization_id", organization_id).execute()
+        supabase.table("kg_nodes").delete().eq("organization_id", organization_id).execute()
+        
+        # Supprimer DT
+        supabase.table("decision_tree_nodes").delete().eq("organization_id", organization_id).execute()
+        
+        # Supprimer les anciens jobs
+        supabase.table("pipeline_jobs").delete().eq("organization_id", organization_id).execute()
+        
+        # 3. Reset les documents pour forcer la ré-analyse
+        supabase.table("documents").update({
+            "analysis": None  # On garde extracted_text pour éviter de re-télécharger
+        }).eq("organization_id", organization_id).execute()
+        
+        # 4. Créer les nouveaux jobs
+        jobs_created = 0
+        for doc in (docs.data or []):
+            job_data = {
+                "id": str(uuid.uuid4()),
+                "document_id": doc["id"],
+                "organization_id": organization_id,
+                "status": "pending",
+                "step": "waiting",
+                "progress_percent": 0,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            try:
+                supabase.table("pipeline_jobs").insert(job_data).execute()
+                jobs_created += 1
+            except Exception as e:
+                print(f"[REPROCESS] Job creation error for {doc.get('filename')}: {e}")
+        
+        # 5. Lancer le traitement en arrière-plan
+        background_tasks.add_task(process_pending_batch)
+        
+        return {
+            "success": True,
+            "message": f"Retraitement lancé pour {jobs_created} documents",
+            "documents_count": doc_count,
+            "jobs_created": jobs_created,
+            "info": "Les jobs s'exécutent en arrière-plan. Vérifiez l'onglet Pipelines pour suivre la progression."
+        }
+        
+    except Exception as e:
+        print(f"[REPROCESS] Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# =============================================================================
 # ROUTES - VALIDATION HUMAINE
 # =============================================================================
+
+@app.post("/api/rebuild-kg-dt")
+async def force_rebuild_kg_dt(organization_id: str):
+    """
+    Force la reconstruction du Knowledge Graph et de l'Arbre de Décision.
+    À utiliser après un rerun-all quand tous les jobs sont terminés.
+    """
+    try:
+        print(f"[REBUILD] Force rebuild KG/DT for org {organization_id[:8]}...")
+        
+        # Compter les garanties pour le diagnostic
+        guarantees = supabase.table("guarantees").select("id").eq("organization_id", organization_id).execute()
+        guarantee_count = len(guarantees.data or [])
+        
+        # Rebuild KG
+        await rebuild_organization_kg(organization_id)
+        
+        # Rebuild DT
+        await rebuild_organization_dt(organization_id)
+        
+        # Compter les résultats
+        kg_nodes = supabase.table("kg_nodes").select("id").eq("organization_id", organization_id).execute()
+        kg_edges = supabase.table("kg_edges").select("id").eq("organization_id", organization_id).execute()
+        dt_nodes = supabase.table("decision_tree_nodes").select("id").eq("organization_id", organization_id).execute()
+        
+        return {
+            "success": True,
+            "message": "KG et DT reconstruits",
+            "guarantees_found": guarantee_count,
+            "kg_nodes": len(kg_nodes.data or []),
+            "kg_edges": len(kg_edges.data or []),
+            "dt_nodes": len(dt_nodes.data or [])
+        }
+        
+    except Exception as e:
+        print(f"[REBUILD] Erreur: {e}")
+        return {"success": False, "error": str(e)}
+
 
 @app.get("/api/human-validations")
 async def list_human_validations(
