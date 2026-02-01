@@ -1626,28 +1626,21 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
                 "content": request.user_message[:5000],
                 "timestamp": now
             }
-            result1 = supabase.table("session_logs").insert(user_log).execute()
+            supabase.table("session_logs").insert(user_log).execute()
             print(f"[Session {session_id[:8]}] User log OK")
         except Exception as e1:
             print(f"[Session {session_id[:8]}] User log ERROR: {e1}")
         
-        # Réponse du bot - SIMPLIFIÉ pour debug
+        # Réponse du bot - ULTRA SIMPLIFIÉ
         try:
+            # On utilise exactement le même format que user_log qui marche
             bot_log = {
                 "session_id": session_id,
                 "organization_id": request.organization_id,
-                "content": (llm_response or "")[:5000],
+                "content": f"[BOT] {(llm_response or '')[:4990]}",
                 "timestamp": now
             }
-            result2 = supabase.table("session_logs").insert(bot_log).execute()
-            
-            # Si insert OK, mettre à jour avec le score
-            if result2.data:
-                log_id = result2.data[0]["id"]
-                supabase.table("session_logs").update({
-                    "certitude_score": round(float(confidence_score), 4),
-                    "metadata": {"role": "assistant", "profile_completeness": profile_completeness}
-                }).eq("id", log_id).execute()
+            supabase.table("session_logs").insert(bot_log).execute()
             print(f"[Session {session_id[:8]}] Bot log OK")
         except Exception as e2:
             print(f"[Session {session_id[:8]}] Bot log ERROR: {type(e2).__name__}: {str(e2)[:200]}")
