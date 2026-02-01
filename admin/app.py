@@ -549,13 +549,22 @@ def calculate_confidence_score(response: str, context: str, user_question: str, 
             score -= 0.05
     
     # ================================================================
-    # 7. PLAFONNEMENT SELON LE TYPE DE QUESTION
+    # 7. PÉNALITÉ SANS PROFIL COMPLET
+    # ================================================================
+    # Sans profil, le score max est limité car on ne peut pas personnaliser
+    if not profile_provided:
+        score *= 0.7  # Réduction de 30% sans profil
+        factors.append("NoProfil:-30%")
+    
+    # ================================================================
+    # 8. PLAFONNEMENT SELON LE TYPE DE QUESTION
     # ================================================================
     if is_off_topic:
         # Question hors sujet = max 50%
         final_score = min(0.50, max(0.15, score))
     else:
-        final_score = max(0.15, min(0.95, score))
+        # Score normal entre 15% et 90% (pas 95%)
+        final_score = max(0.15, min(0.90, score))
     
     print(f"[Confidence] Score: {final_score:.2f} | Factors: {factors}")
     return final_score
@@ -1529,18 +1538,22 @@ Pour une réponse personnalisée, veuillez contacter notre service client au 01 
             # Message utilisateur (avec version anonymisée pour audit RGPD)
             supabase.table("session_logs").insert({
                 "session_id": session_id,
+                "organization_id": request.organization_id,
                 "log_type": "user_message",
+                "role": "user",
                 "content": request.user_message,
-                "anonymized_content": anonymized_message,  # Version envoyée au LLM
+                "content_anonymized": anonymized_message,  # Version envoyée au LLM
                 "timestamp": now
             }).execute()
             
             # Réponse du bot (avec version avant dé-anonymisation)
             supabase.table("session_logs").insert({
                 "session_id": session_id,
+                "organization_id": request.organization_id,
                 "log_type": "bot_response",
+                "role": "assistant",
                 "content": llm_response,
-                "anonymized_content": llm_response_anonymized,  # Réponse brute du LLM
+                "content_anonymized": llm_response_anonymized,  # Réponse brute du LLM
                 "certitude_score": confidence_score,
                 "timestamp": now
             }).execute()
@@ -1635,22 +1648,32 @@ async def list_sessions(
         result = query.order("started_at", desc=True).limit(limit).execute()
         sessions = result.data or []
         
+        # Récupérer tous les users et orgs en une seule requête
+        user_ids = list(set(s.get("user_id") for s in sessions if s.get("user_id")))
+        org_ids = list(set(s.get("organization_id") for s in sessions if s.get("organization_id")))
+        
+        # Batch lookup pour les utilisateurs
+        users_map = {}
+        if user_ids:
+            try:
+                users = supabase.table("users").select("id, email").in_("id", user_ids).execute()
+                users_map = {u["id"]: u.get("email", "Anonyme") for u in (users.data or [])}
+            except:
+                pass
+        
+        # Batch lookup pour les organisations
+        orgs_map = {}
+        if org_ids:
+            try:
+                orgs = supabase.table("organizations").select("id, name").in_("id", org_ids).execute()
+                orgs_map = {o["id"]: o.get("name", "-") for o in (orgs.data or [])}
+            except:
+                pass
+        
+        # Enrichir les sessions
         for s in sessions:
-            if s.get("user_id"):
-                try:
-                    user = supabase.table("users").select("email").eq("id", s["user_id"]).single().execute()
-                    s["user_email"] = user.data.get("email") if user.data else "Anonyme"
-                except:
-                    s["user_email"] = "Anonyme"
-            else:
-                s["user_email"] = "Anonyme"
-                
-            if s.get("organization_id"):
-                try:
-                    org = supabase.table("organizations").select("name").eq("id", s["organization_id"]).single().execute()
-                    s["organization_name"] = org.data.get("name") if org.data else "-"
-                except:
-                    s["organization_name"] = "-"
+            s["user_email"] = users_map.get(s.get("user_id"), "Anonyme")
+            s["organization_name"] = orgs_map.get(s.get("organization_id"), "-")
         
         return {"sessions": sessions, "total": len(sessions)}
     except Exception as e:
