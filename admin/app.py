@@ -1845,71 +1845,65 @@ async def test_session_log(session_id: str, organization_id: str):
         session = supabase.table("conversation_sessions").select("id").eq("id", session_id).execute()
         results["steps"].append({
             "step": "check_session",
-            "success": len(session.data or []) > 0,
-            "data": session.data
+            "success": len(session.data or []) > 0
         })
     except Exception as e:
         results["steps"].append({"step": "check_session", "error": str(e)})
         return results
     
-    # Étape 2: Essayer d'insérer avec tous les champs
-    test_log = {
-        "id": str(uuid.uuid4()),
-        "session_id": session_id,
-        "organization_id": organization_id,
-        "log_type": "test_diagnostic",
-        "level": "info",
-        "role": "system",
-        "content": f"Test log at {now}",
-        "timestamp": now,
-        "metadata": {"test": True}
-    }
+    # Étape 2: Test avec role=user (comme dans le chat)
     try:
-        result = supabase.table("session_logs").insert(test_log).execute()
-        results["steps"].append({
-            "step": "insert_full",
-            "success": True,
-            "inserted": result.data
-        })
-        results["success"] = True
+        user_log = {
+            "session_id": session_id,
+            "organization_id": organization_id,
+            "role": "user",
+            "content": f"Test user at {now}",
+            "timestamp": now
+        }
+        r1 = supabase.table("session_logs").insert(user_log).execute()
+        results["steps"].append({"step": "insert_user", "success": True, "id": r1.data[0]["id"] if r1.data else None})
     except Exception as e:
-        results["steps"].append({
-            "step": "insert_full",
-            "success": False,
-            "error": str(e),
-            "error_type": type(e).__name__
-        })
+        results["steps"].append({"step": "insert_user", "error": str(e)})
+    
+    # Étape 3: Test avec role=assistant et certitude_score
+    try:
+        bot_log = {
+            "session_id": session_id,
+            "organization_id": organization_id,
+            "role": "assistant",
+            "content": f"Test bot response at {now}",
+            "certitude_score": 0.75,
+            "timestamp": now
+        }
+        r2 = supabase.table("session_logs").insert(bot_log).execute()
+        results["steps"].append({"step": "insert_bot_with_role", "success": True, "id": r2.data[0]["id"] if r2.data else None})
+    except Exception as e:
+        results["steps"].append({"step": "insert_bot_with_role", "error": str(e)})
         
-        # Étape 3: Fallback - essayer avec un minimum de champs
+        # Fallback: sans role
         try:
-            minimal_log = {
+            bot_log2 = {
                 "session_id": session_id,
                 "organization_id": organization_id,
-                "content": "Minimal test",
-                "timestamp": now
+                "content": f"Test bot (no role) at {now}",
+                "certitude_score": 0.50,
+                "timestamp": now,
+                "metadata": {"role": "assistant"}
             }
-            result2 = supabase.table("session_logs").insert(minimal_log).execute()
-            results["steps"].append({
-                "step": "insert_minimal",
-                "success": True,
-                "inserted": result2.data
-            })
-            results["success"] = True
+            r3 = supabase.table("session_logs").insert(bot_log2).execute()
+            results["steps"].append({"step": "insert_bot_no_role", "success": True, "id": r3.data[0]["id"] if r3.data else None})
         except Exception as e2:
-            results["steps"].append({
-                "step": "insert_minimal",
-                "success": False,
-                "error": str(e2)
-            })
+            results["steps"].append({"step": "insert_bot_no_role", "error": str(e2)})
     
-    # Étape 4: Lire les logs après insert
+    # Étape 4: Compter les logs
     try:
-        logs = supabase.table("session_logs").select("*").eq("session_id", session_id).order("timestamp", desc=True).limit(5).execute()
+        logs = supabase.table("session_logs").select("id, role, certitude_score").eq("session_id", session_id).order("timestamp", desc=True).limit(10).execute()
         results["steps"].append({
             "step": "read_logs",
             "count": len(logs.data or []),
             "logs": logs.data
         })
+        results["success"] = True
     except Exception as e:
         results["steps"].append({"step": "read_logs", "error": str(e)})
     
