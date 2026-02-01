@@ -334,9 +334,9 @@ class SupabaseClient:
         organization_id: str,
         node_type: Optional[str] = None,
         name: Optional[str] = None,
-        limit: int = 1000
+        limit: int = 10000
     ) -> List[dict]:
-        """Récupère les nœuds KG"""
+        """Récupère les nœuds KG (limite augmentée à 10000)"""
         query = self.client.table("kg_nodes").select("*").eq("organization_id", organization_id).eq("is_active", True)
         if node_type:
             query = query.eq("node_type", node_type)
@@ -429,9 +429,10 @@ class SupabaseClient:
         organization_id: str,
         source_node_id: Optional[str] = None,
         target_node_id: Optional[str] = None,
-        relation_type: Optional[str] = None
+        relation_type: Optional[str] = None,
+        limit: int = 10000
     ) -> List[dict]:
-        """Récupère les relations KG"""
+        """Récupère les relations KG (limite augmentée à 10000)"""
         query = self.client.table("kg_edges").select("*").eq("organization_id", organization_id).eq("is_active", True)
         if source_node_id:
             query = query.eq("source_node_id", source_node_id)
@@ -439,7 +440,7 @@ class SupabaseClient:
             query = query.eq("target_node_id", target_node_id)
         if relation_type:
             query = query.eq("relation_type", relation_type)
-        result = query.execute()
+        result = query.limit(limit).execute()
         return result.data or []
     
     def get_full_knowledge_graph(self, organization_id: str) -> dict:
