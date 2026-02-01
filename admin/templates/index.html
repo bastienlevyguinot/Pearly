@@ -1014,19 +1014,23 @@
                         <div class="card-header">🎨 Légende</div>
                         <div class="card-body">
                             <div class="d-flex align-items-center mb-2">
-                                <span style="display:inline-block;width:20px;height:20px;background:#FF6B6B;border-radius:50%;margin-right:10px;"></span>
-                                <span>Racine (Accueil)</span>
+                                <span style="display:inline-block;width:20px;height:20px;background:#FF6B6B;border-radius:4px;margin-right:10px;" title="Produit d'assurance"></span>
+                                <span><strong>Produit</strong> <small class="text-muted">(Contrat)</small></span>
                             </div>
                             <div class="d-flex align-items-center mb-2">
-                                <span style="display:inline-block;width:20px;height:15px;background:#4ECDC4;margin-right:10px;"></span>
-                                <span>Question</span>
+                                <span style="display:inline-block;width:20px;height:15px;background:#4ECDC4;margin-right:10px;" title="Catégorie de garanties"></span>
+                                <span><strong>Catégorie</strong> <small class="text-muted">(Santé, Prévoyance...)</small></span>
                             </div>
                             <div class="d-flex align-items-center mb-2">
-                                <span style="display:inline-block;width:20px;height:15px;background:#45B7D1;border-radius:50%;margin-right:10px;"></span>
-                                <span>Réponse</span>
+                                <span style="display:inline-block;width:16px;height:16px;background:#95D5B2;border-radius:50%;margin-right:10px;" title="Garantie ou prestation"></span>
+                                <span><strong>Garantie</strong> <small class="text-muted">(Remboursement)</small></span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span style="display:inline-block;width:20px;height:15px;background:#45B7D1;border-radius:50%;margin-right:10px;" title="Règle ou condition"></span>
+                                <span><strong>Règle</strong> <small class="text-muted">(Condition métier)</small></span>
                             </div>
                             <hr>
-                            <small class="text-muted">💡 Cliquez et glissez pour naviguer. Utilisez la molette pour zoomer.</small>
+                            <small class="text-muted">💡 Cliquez pour naviguer. Molette = zoom.</small>
                         </div>
                     </div>
                 </div>
@@ -2866,27 +2870,66 @@
                 document.getElementById('dt-nodes-count').textContent = `${data.total || 0} nœuds, ${(data.edges || []).length} liens`;
                 document.getElementById('dt-source').textContent = data.source || '-';
                 
-                // Couleurs par type de nœud
+                // Couleurs par type de nœud - adaptées au domaine assurance
                 const getNodeColor = (group) => {
                     switch(group) {
-                        case 'root': return { background: '#FF6B6B', border: '#C0392B', font: '#fff' };
-                        case 'question': return { background: '#4ECDC4', border: '#16A085', font: '#fff' };
-                        case 'answer': return { background: '#45B7D1', border: '#2980B9', font: '#fff' };
-                        default: return { background: '#95A5A6', border: '#7F8C8D', font: '#fff' };
+                        case 'root': 
+                        case 'product': 
+                            return { background: '#FF6B6B', border: '#C0392B', font: '#fff' };
+                        case 'category': 
+                            return { background: '#4ECDC4', border: '#16A085', font: '#fff' };
+                        case 'guarantee': 
+                            return { background: '#95D5B2', border: '#40916C', font: '#1B4332' };
+                        case 'policy':
+                        case 'rule':
+                        case 'condition':
+                            return { background: '#45B7D1', border: '#2980B9', font: '#fff' };
+                        case 'question': 
+                            return { background: '#F9C74F', border: '#F9844A', font: '#333' };
+                        case 'answer': 
+                        case 'result': 
+                            return { background: '#90BE6D', border: '#43AA8B', font: '#fff' };
+                        default: 
+                            return { background: '#95A5A6', border: '#7F8C8D', font: '#fff' };
                     }
                 };
                 
-                // Créer les nœuds avec couleurs distinctes
+                // Créer les nœuds avec couleurs et formes adaptées au type
                 const visNodes = (data.nodes || []).map((node, i) => {
                     const colors = getNodeColor(node.group);
+                    // Formes différentes selon le type
+                    const getShape = (group) => {
+                        switch(group) {
+                            case 'root': case 'product': return 'diamond';
+                            case 'category': return 'box';
+                            case 'guarantee': return 'dot';
+                            case 'policy': case 'rule': case 'condition': return 'hexagon';
+                            case 'question': return 'box';
+                            case 'answer': case 'result': return 'ellipse';
+                            default: return 'dot';
+                        }
+                    };
+                    // Taille selon importance
+                    const getSize = (group) => {
+                        switch(group) {
+                            case 'root': case 'product': return 35;
+                            case 'category': return 25;
+                            case 'guarantee': return 15;
+                            default: return 20;
+                        }
+                    };
+                    // Label plus lisible
+                    let label = node.label || node.id || `Node ${i}`;
+                    if (label.length > 25) label = label.substring(0, 22) + '...';
+                    
                     return {
                         id: node.id || i,
-                        label: (node.id || `Node ${i}`).substring(0, 20),
-                        shape: node.group === 'root' ? 'diamond' : (node.group === 'question' ? 'box' : 'ellipse'),
+                        label: label,
+                        shape: getShape(node.group),
                         color: { background: colors.background, border: colors.border },
                         font: { color: colors.font, size: 11, face: 'Arial' },
-                        title: `<b>${node.id}</b><br/>${(node.title || '').substring(0, 200)}...`,
-                        size: node.group === 'root' ? 30 : 20
+                        title: `<b>${node.label || node.id}</b><br/><i>${node.group || 'nœud'}</i><br/>${(node.title || '').substring(0, 250)}`,
+                        size: getSize(node.group)
                     };
                 });
                 

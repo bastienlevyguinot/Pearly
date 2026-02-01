@@ -214,8 +214,43 @@ DEFAULT_DT_TREE = {
 # Les noms de fichiers doivent rester identiques entre DB et Storage.
 # =============================================================================
 
+# Cache simple pour les contextes du chat (évite les requêtes répétées)
+# Le cache expire après 5 minutes pour refléter les mises à jour des documents
+from functools import lru_cache
+from time import time
 
-def get_kg_context(organization_id: str) -> str:
+_context_cache = {}
+CONTEXT_CACHE_TTL = 300  # 5 minutes
+
+
+def get_cached_context(organization_id: str, context_type: str, fetch_func):
+    """Cache générique pour les contextes du chat"""
+    cache_key = f"{organization_id}:{context_type}"
+    now = time()
+    
+    if cache_key in _context_cache:
+        cached_data, cached_time = _context_cache[cache_key]
+        if now - cached_time < CONTEXT_CACHE_TTL:
+            return cached_data
+    
+    # Cache expiré ou inexistant, récupérer les données
+    data = fetch_func(organization_id)
+    _context_cache[cache_key] = (data, now)
+    return data
+
+
+def invalidate_context_cache(organization_id: str = None):
+    """Invalide le cache pour une organisation ou tout le cache"""
+    global _context_cache
+    if organization_id:
+        keys_to_remove = [k for k in _context_cache if k.startswith(f"{organization_id}:")]
+        for k in keys_to_remove:
+            del _context_cache[k]
+    else:
+        _context_cache = {}
+
+
+def _fetch_kg_context(organization_id: str) -> str:
     """Récupère le contexte du Knowledge Graph pour une organisation"""
     try:
         nodes = supabase.table("kg_nodes").select("*").eq("organization_id", organization_id).execute().data or []
@@ -245,7 +280,12 @@ def get_kg_context(organization_id: str) -> str:
         return f"Erreur KG: {e}"
 
 
-def get_guarantees_context(organization_id: str) -> str:
+def get_kg_context(organization_id: str) -> str:
+    """Version cachée de _fetch_kg_context"""
+    return get_cached_context(organization_id, "kg", _fetch_kg_context)
+
+
+def _fetch_guarantees_context(organization_id: str) -> str:
     """Récupère les garanties pour une organisation"""
     try:
         guarantees = supabase.table("guarantees").select("*").eq("organization_id", organization_id).execute().data or []
@@ -276,7 +316,12 @@ def get_guarantees_context(organization_id: str) -> str:
         return f"Erreur garanties: {e}"
 
 
-def get_documents_content(organization_id: str) -> str:
+def get_guarantees_context(organization_id: str) -> str:
+    """Version cachée de _fetch_guarantees_context"""
+    return get_cached_context(organization_id, "guarantees", _fetch_guarantees_context)
+
+
+def _fetch_documents_content(organization_id: str) -> str:
     """Récupère le contenu textuel des documents pour le contexte LLM"""
     try:
         docs = supabase.table("documents").select("*").eq("organization_id", organization_id).execute().data or []
@@ -309,13 +354,28 @@ def get_documents_content(organization_id: str) -> str:
         return ""
 
 
+def get_documents_content(organization_id: str) -> str:
+    """Version cachée de _fetch_documents_content"""
+    return get_cached_context(organization_id, "documents", _fetch_documents_content)
+
+
+def _fetch_decision_tree_raw(organization_id: str) -> list:
+    """Récupère les nœuds bruts du DT pour cache"""
+    try:
+        return supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute().data or []
+    except:
+        return []
+
+
 def get_decision_tree_context(organization_id: str, user_profile: dict = None) -> str:
     """
     Récupère l'arbre de décision et l'applique au profil utilisateur.
     Retourne les règles applicables et les décisions.
+    Utilise le cache pour les données brutes.
     """
     try:
-        dt_nodes = supabase.table("decision_tree_nodes").select("*").eq("organization_id", organization_id).execute().data or []
+        # Utiliser le cache pour les données brutes
+        dt_nodes = get_cached_context(organization_id, "dt_raw", _fetch_decision_tree_raw)
         
         if not dt_nodes:
             return ""
@@ -5082,6 +5142,10 @@ async def force_rebuild_kg_dt(organization_id: str):
         
         # Rebuild DT
         await rebuild_organization_dt(organization_id)
+        
+        # Invalider le cache du chat pour cette organisation
+        invalidate_context_cache(organization_id)
+        print(f"[REBUILD] Cache invalidé pour org {organization_id[:8]}")
         
         # Compter les résultats
         kg_nodes = supabase.table("kg_nodes").select("id").eq("organization_id", organization_id).execute()
