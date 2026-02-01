@@ -2490,16 +2490,15 @@ async def rebuild_organization_kg(organization_id: str):
                 words2 = set(w for w in re.split(r'[_\-\s\.]+', filename2) if len(w) > 3)
                 common = words1 & words2
                 # Ignorer les mots génériques
-                generic_words = {'2020', '2021', '2022', '2023', '2024', '2025', 'ccn', 'prev', 'sante', 'ref', 'bareme'}
+                generic_words = {'2020', '2021', '2022', '2023', '2024', '2025', 'ccn', 'prev', 'sante', 'ref', 'bareme', 'ccpma', 'oda', 'regime'}
                 meaningful_common = common - generic_words
                 if len(meaningful_common) >= 1:
                     relation = "related_filename"
                     properties["common_words"] = list(meaningful_common)
             
-            # Critère 5: Tous les documents de même type sont liés
-            if not relation and doc1.get('document_type') == doc2.get('document_type') and doc1.get('document_type'):
-                relation = "same_type"
-                properties["document_type"] = doc1['document_type']
+            # Note: On ne crée PAS de relation "same_type" automatique 
+            # car cela génère trop de relations (O(n²)) pour peu de valeur ajoutée.
+            # Les documents de même type sont déjà liés via leurs garanties communes.
             
             # Créer l'edge si une relation a été trouvée
             if relation:
@@ -4171,6 +4170,138 @@ async def process_all_pending_jobs(background_tasks: BackgroundTasks):
     background_tasks.add_task(process_pending_batch)
     
     return {"message": f"Traitement de {count} jobs lancé en arrière-plan", "count": count}
+
+
+@app.get("/api/pipelines/diagnostic")
+async def diagnostic_pipelines(organization_id: Optional[str] = None):
+    """
+    Diagnostic complet de l'état des pipelines, garanties, KG et DT.
+    Utile pour comprendre pourquoi le DT est vide ou le KG incomplet.
+    """
+    try:
+        result = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "organization_id": organization_id
+        }
+        
+        # 1. Compter les jobs par statut
+        query = supabase.table("pipeline_jobs").select("status, error_message")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        jobs = query.execute().data or []
+        
+        jobs_by_status = {}
+        recent_errors = []
+        for job in jobs:
+            status = job.get("status", "unknown")
+            jobs_by_status[status] = jobs_by_status.get(status, 0) + 1
+            if job.get("error_message"):
+                recent_errors.append(job["error_message"][:200])
+        
+        result["jobs"] = {
+            "total": len(jobs),
+            "by_status": jobs_by_status,
+            "recent_errors": recent_errors[:5]
+        }
+        
+        # 2. Compter les documents par statut
+        query = supabase.table("documents").select("status")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        docs = query.execute().data or []
+        
+        docs_by_status = {}
+        for doc in docs:
+            status = doc.get("status", "unknown")
+            docs_by_status[status] = docs_by_status.get(status, 0) + 1
+        
+        result["documents"] = {
+            "total": len(docs),
+            "by_status": docs_by_status
+        }
+        
+        # 3. Compter les garanties
+        query = supabase.table("guarantees").select("id, coverage_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        guarantees = query.execute().data or []
+        
+        guarantees_by_type = {}
+        for g in guarantees:
+            ctype = g.get("coverage_type", "autre")
+            guarantees_by_type[ctype] = guarantees_by_type.get(ctype, 0) + 1
+        
+        result["guarantees"] = {
+            "total": len(guarantees),
+            "by_coverage_type": guarantees_by_type
+        }
+        
+        # 4. Compter KG nodes et edges
+        query = supabase.table("kg_nodes").select("node_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        kg_nodes = query.execute().data or []
+        
+        nodes_by_type = {}
+        for n in kg_nodes:
+            ntype = n.get("node_type", "unknown")
+            nodes_by_type[ntype] = nodes_by_type.get(ntype, 0) + 1
+        
+        query = supabase.table("kg_edges").select("relation_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        kg_edges = query.execute().data or []
+        
+        edges_by_type = {}
+        for e in kg_edges:
+            rtype = e.get("relation_type", "unknown")
+            edges_by_type[rtype] = edges_by_type.get(rtype, 0) + 1
+        
+        result["kg"] = {
+            "total_nodes": len(kg_nodes),
+            "nodes_by_type": nodes_by_type,
+            "total_edges": len(kg_edges),
+            "edges_by_type": edges_by_type
+        }
+        
+        # 5. Compter DT nodes
+        query = supabase.table("decision_tree_nodes").select("node_type")
+        if organization_id:
+            query = query.eq("organization_id", organization_id)
+        dt_nodes = query.execute().data or []
+        
+        dt_by_type = {}
+        for n in dt_nodes:
+            ntype = n.get("node_type", "unknown")
+            dt_by_type[ntype] = dt_by_type.get(ntype, 0) + 1
+        
+        result["decision_tree"] = {
+            "total_nodes": len(dt_nodes),
+            "nodes_by_type": dt_by_type
+        }
+        
+        # 6. Diagnostic
+        issues = []
+        if jobs_by_status.get("pending", 0) > 0:
+            issues.append(f"⏳ {jobs_by_status['pending']} jobs en attente - le worker tourne-t-il ?")
+        if jobs_by_status.get("failed", 0) > 0:
+            issues.append(f"❌ {jobs_by_status['failed']} jobs échoués - vérifier les erreurs")
+        if len(guarantees) == 0 and len(docs) > 0:
+            issues.append("⚠️ Aucune garantie extraite - le DT sera vide")
+        if len(dt_nodes) < 5 and len(guarantees) > 0:
+            issues.append("⚠️ DT très petit malgré des garanties - reconstruire le DT")
+        if len(kg_edges) > len(kg_nodes) * 10:
+            issues.append(f"⚠️ Beaucoup de relations KG ({len(kg_edges)}) - possible duplication")
+        
+        result["diagnostic"] = {
+            "issues": issues if issues else ["✅ Tout semble normal"],
+            "recommendation": "Attendre la fin des jobs pending puis reconstruire KG/DT" if jobs_by_status.get("pending", 0) > 0 else "Tout est à jour"
+        }
+        
+        return result
+        
+    except Exception as e:
+        return {"error": str(e), "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
 @app.post("/api/pipelines/rerun-all")
